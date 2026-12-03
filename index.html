@@ -625,7 +625,7 @@
 
   function donatePayPal(amount) {
     const cleanAmount = Number(amount).toFixed(2).replace(/\.00$/, "");
-    const url = `https://www.paypal.com/paypalme/${PAYPAL_ME_fussballwm2018}/${cleanAmount}EUR`;
+    const url = `https://www.paypal.com/paypalme/${PayPal.me@fussballwm2018}/${cleanAmount}EUR`;
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
