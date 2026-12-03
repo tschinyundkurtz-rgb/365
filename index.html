@@ -1,350 +1,646 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROJEKT // ECLIPSE - Streng Geheim</title>
-    <style>
-        /* Grundlegende Einstellungen & Farben */
-        :root {
-            --bg-black: #050508;
-            --card-bg: #0d0d14;
-            --neon-pink: #ff007f;
-            --dark-pink: #8a0045;
-            --text-light: #e0e0e8;
-            --text-muted: #7a7a8c;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>365 TAGE BITTERE WAHRHEIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Sugo';
+    src: local('Sugo'), local('Sugo Pro Display'), local('Sugo Display');
+    font-weight: 700;
+    font-style: normal;
+  }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Courier New', Courier, monospace;
-        }
+  :root {
+    --bg-black: #000000;
+    --card-black: #080808;
+    --field-black: #000000;
+    --pink: #FF1493;
+    --pink-bright: #FF2AA1;
+    --pink-glow: rgba(255, 20, 147, 0.35);
+    --white: #FFFFFF;
+    --text-muted: #F0F0F0;
+    --font-display: 'Sugo', 'Antonio', 'Oswald', Impact, sans-serif;
+  }
 
-        body {
-            background-color: var(--bg-black);
-            color: var(--text-light);
-            overflow-x: hidden;
-            line-height: 1.6;
-            background-image: radial-gradient(circle at 50% 30%, rgba(255, 0, 127, 0.12) 0%, transparent 60%);
-        }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-        /* Navigation */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            border-bottom: 1px solid rgba(255, 0, 127, 0.2);
-            background: rgba(5, 5, 8, 0.9);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+  body {
+    background-color: var(--bg-black);
+    color: var(--white);
+    font-family: var(--font-display);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 16px;
+    letter-spacing: 0.04em;
+  }
 
-        .logo {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: var(--neon-pink);
-            text-shadow: 0 0 10px var(--neon-pink);
-            letter-spacing: 3px;
-        }
+  .wrapper {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
 
-        .nav-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            margin-left: 25px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            transition: color 0.3s, text-shadow 0.3s;
-        }
+  header {
+    text-align: center;
+    border: 3px solid var(--pink);
+    background-color: var(--card-black);
+    padding: 20px 16px;
+    box-shadow: 0 0 24px var(--pink-glow);
+  }
 
-        .nav-links a:hover {
-            color: var(--neon-pink);
-            text-shadow: 0 0 8px var(--neon-pink);
-        }
+  .badge {
+    display: inline-block;
+    background-color: var(--pink);
+    color: var(--bg-black);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+  }
 
-        /* Hero Bereich */
-        .hero {
-            height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 20px;
-        }
+  h1 {
+    font-size: clamp(2.1rem, 6vw, 3.3rem);
+    line-height: 1.05;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
 
-        .status-badge {
-            border: 1px solid var(--neon-pink);
-            color: var(--neon-pink);
-            padding: 5px 15px;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
-            animation: pulse 2s infinite;
-        }
+  h1 span {
+    color: var(--pink);
+  }
 
-        h1 {
-            font-size: 3.5rem;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-            text-shadow: 0 0 15px rgba(255, 0, 127, 0.6);
-        }
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: var(--card-black);
+    border: 2px solid var(--pink);
+    padding: 12px 14px;
+  }
 
-        .subtitle {
-            max-width: 600px;
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            margin-bottom: 35px;
-        }
+  .nav-btn {
+    background-color: var(--bg-black);
+    color: var(--white);
+    border: 2px solid var(--pink);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.15s, color 0.15s;
+  }
 
-        .btn-glow {
-            background: transparent;
-            color: var(--neon-pink);
-            border: 2px solid var(--neon-pink);
-            padding: 15px 35px;
-            font-size: 1rem;
-            font-weight: bold;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4), inset 0 0 10px rgba(255, 0, 127, 0.2);
-            transition: all 0.3s ease;
-        }
+  .nav-btn:hover:not(:disabled) {
+    background-color: var(--pink);
+    color: var(--bg-black);
+  }
 
-        .btn-glow:hover {
-            background: var(--neon-pink);
-            color: var(--bg-black);
-            box-shadow: 0 0 30px var(--neon-pink);
-        }
+  .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: #666666;
+  }
 
-        /* Missions-Karten Bereich */
-        .section {
-            padding: 80px 8%;
-        }
+  .day-indicator {
+    text-align: center;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+  }
 
-        .section-title {
-            text-align: center;
-            font-size: 1.8rem;
-            color: var(--neon-pink);
-            letter-spacing: 4px;
-            margin-bottom: 50px;
-            text-transform: uppercase;
-        }
+  .day-indicator small {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--pink);
+    letter-spacing: 0.08em;
+  }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
+  .card {
+    background-color: var(--card-black);
+    border: 3px solid var(--pink);
+    padding: 26px 22px;
+    box-shadow: 0 0 28px var(--pink-glow);
+  }
 
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 0, 127, 0.25);
-            padding: 30px;
-            position: relative;
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-        }
+  .section-label {
+    color: var(--pink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+    display: block;
+  }
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--neon-pink);
-            box-shadow: 0 5px 25px rgba(255, 0, 127, 0.25);
-        }
+  .riddle-text {
+    font-size: clamp(1.5rem, 4vw, 2.05rem);
+    line-height: 1.28;
+    color: var(--white);
+    margin-bottom: 22px;
+  }
 
-        .card-number {
-            color: var(--neon-pink);
-            font-size: 0.85rem;
-            margin-bottom: 10px;
-            display: block;
-        }
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 
-        .card h3 {
-            margin-bottom: 15px;
-            letter-spacing: 2px;
-        }
+  input[type="text"],
+  input[type="number"] {
+    width: 100%;
+    background-color: var(--field-black);
+    color: var(--white);
+    border: 3px solid var(--pink);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 14px 16px;
+    outline: none;
+    letter-spacing: 0.05em;
+  }
 
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+  input::placeholder {
+    color: #B8B8B8;
+    opacity: 1;
+  }
 
-        .redacted {
-            background-color: var(--neon-pink);
-            color: var(--neon-pink);
-            padding: 0 4px;
-            user-select: none;
-            transition: background 0.3s, color 0.3s;
-        }
+  input:focus {
+    border-color: var(--white);
+    box-shadow: 0 0 14px var(--pink);
+  }
 
-        .card:hover .redacted {
-            background-color: transparent;
-            color: var(--neon-pink);
-        }
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
 
-        /* Rätsel / Terminal Bereich */
-        .terminal-box {
-            max-width: 650px;
-            margin: 0 auto;
-            background: #08080c;
-            border: 1px solid var(--neon-pink);
-            padding: 30px;
-            box-shadow: 0 0 25px rgba(255, 0, 127, 0.15);
-            text-align: center;
-        }
+  .btn-primary {
+    flex: 2;
+    min-width: 180px;
+    background-color: var(--pink);
+    color: var(--bg-black);
+    border: 3px solid var(--pink);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    padding: 14px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.15s;
+  }
 
-        .riddle-text {
-            font-style: italic;
-            color: var(--text-light);
-            margin: 20px 0;
-            padding: 15px;
-            border-left: 3px solid var(--neon-pink);
-            background: rgba(255, 0, 127, 0.05);
-        }
+  .btn-primary:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--bg-black);
+  }
 
-        .input-group {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
+  .btn-secondary {
+    flex: 1;
+    min-width: 120px;
+    background-color: var(--bg-black);
+    color: var(--white);
+    border: 3px solid var(--white);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 14px 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
 
-        input[type="text"] {
-            background: var(--bg-black);
-            border: 1px solid var(--neon-pink);
-            color: var(--neon-pink);
-            padding: 12px 15px;
-            font-size: 1rem;
-            outline: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+  .btn-secondary:hover {
+    background-color: var(--white);
+    color: var(--bg-black);
+  }
 
-        #feedback {
-            margin-top: 20px;
-            font-weight: bold;
-            min-height: 24px;
-        }
+  .feedback {
+    margin-top: 14px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--pink);
+    min-height: 1.5em;
+  }
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid rgba(255, 0, 127, 0.2);
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
+  .hint-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background-color: var(--bg-black);
+    border: 2px dashed var(--white);
+    color: var(--white);
+    font-size: 1.2rem;
+    display: none;
+  }
 
-        /* Animationen */
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
+  /* Aufgedeckter Spruch */
+  .truth-box {
+    display: none;
+    margin-top: 10px;
+    padding: 24px 20px;
+    background-color: var(--bg-black);
+    border: 3px solid var(--white);
+  }
 
-        @media (max-width: 600px) {
-            h1 { font-size: 2.2rem; }
-            .nav-links { display: none; }
-        }
-    </style>
+  .truth-quote {
+    font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+    line-height: 1.25;
+    color: var(--white);
+    border-left: 6px solid var(--pink);
+    padding-left: 16px;
+    margin: 12px 0 18px 0;
+  }
+
+  .next-day-note {
+    font-size: 1.15rem;
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Gesperrter zukünftiger Tag */
+  .locked-box {
+    display: none;
+    text-align: center;
+    padding: 20px 10px;
+  }
+
+  .locked-title {
+    font-size: 2.1rem;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .locked-desc {
+    font-size: 1.35rem;
+    color: var(--white);
+    margin-bottom: 18px;
+    line-height: 1.35;
+  }
+
+  .countdown {
+    display: inline-block;
+    background-color: var(--bg-black);
+    border: 3px solid var(--pink);
+    color: var(--white);
+    font-size: 2rem;
+    font-weight: 700;
+    padding: 12px 24px;
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+  }
+
+  /* PayPal Spenden-Bereich */
+  .donate-card {
+    background-color: var(--card-black);
+    border: 3px solid var(--pink);
+    padding: 22px 20px;
+    text-align: center;
+  }
+
+  .donate-title {
+    font-size: 1.55rem;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .donate-sub {
+    font-size: 1.1rem;
+    color: var(--pink);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .donate-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .donate-btn {
+    background-color: var(--bg-black);
+    color: var(--white);
+    border: 3px solid var(--pink);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    padding: 12px 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+
+  .donate-btn:hover {
+    background-color: var(--pink);
+    color: var(--bg-black);
+  }
+
+  .donate-custom {
+    display: flex;
+    gap: 10px;
+  }
+
+  .donate-custom input {
+    flex: 1;
+    font-size: 1.35rem;
+    padding: 10px 14px;
+    text-align: center;
+  }
+
+  .donate-custom button {
+    flex: 1.4;
+    background-color: var(--pink);
+    color: var(--bg-black);
+    border: 3px solid var(--pink);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    padding: 10px 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  .donate-custom button:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+  }
+
+  footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #CCCCCC;
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 480px) {
+    .donate-custom {
+      flex-direction: column;
+    }
+  }
+</style>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">[// ECLIPSE]</div>
-        <div class="nav-links">
-            <a href="#akten">Geheimakten</a>
-            <a href="#zugang">Zugangscode</a>
+<div class="wrapper">
+  <header>
+    <div class="badge">365 TAGE REALITÄTSSCHOCK</div>
+    <h1>DIE <span>BITTERE</span> WAHRHEIT</h1>
+  </header>
+
+  <nav class="nav-bar">
+    <button class="nav-btn" id="prevBtn" onclick="changeDay(-1)">&#9664; ZURÜCK</button>
+    <div class="day-indicator" id="dayIndicator">
+      TAG 1 / 365
+      <small id="statusLabel">HEUTE</small>
+    </div>
+    <button class="nav-btn" id="nextBtn" onclick="changeDay(1)">VOR &#9654;</button>
+  </nav>
+
+  <main class="card">
+    <!-- Bereich 1: Aktives Rätsel -->
+    <div id="riddleSection">
+      <span class="section-label" id="riddleHeader">TAGESRÄTSEL #1</span>
+      <div class="riddle-text" id="riddleText"></div>
+
+      <div class="input-group">
+        <input type="text" id="answerInput" placeholder="LÖSUNGSWORT EINGEBEN..." autocomplete="off" onkeypress="if(event.key==='Enter') checkAnswer()">
+        <div class="btn-row">
+          <button class="btn-primary" onclick="checkAnswer()">WAHRHEIT ENTSPERREN</button>
+          <button class="btn-secondary" onclick="toggleHint()">HINWEIS</button>
         </div>
-    </nav>
+      </div>
 
-    <!-- Hauptbereich -->
-    <header class="hero">
-        <div class="status-badge">● VERSCHLÜSSELTE VERBINDUNG AKTIV</div>
-        <h1>PROJEKT ECLIPSE</h1>
-        <p class="subtitle">
-            Nicht alles, was im Dunkeln verborgen liegt, will gefunden werden. 
-            Nur wer die Zeichen deutet, erhält Zutritt zur wahren Mission.
-        </p>
-        <a href="#zugang" class="btn-glow">Mission Entschlüsseln</a>
-    </header>
+      <div class="hint-box" id="hintBox"></div>
+      <div class="feedback" id="feedbackMsg"></div>
+    </div>
 
-    <!-- Geheimakten Bereich -->
-    <section id="akten" class="section">
-        <h2 class="section-title">// KLASSIFIZIERTE FRAGMENTE</h2>
-        <div class="grid">
-            <div class="card">
-                <span class="card-number">AKTE #01 // ORT</span>
-                <h3>DER SCHATTENPUNKT</h3>
-                <p>
-                    Die Übergabe erfolgt um Mitternacht bei den Koordinaten 
-                    <span class="redacted">48.2082° N, 16.3738° E</span>. 
-                    Bewege den Cursor über den Text, um die Sperre zu umgehen.
-                </p>
-            </div>
-            <div class="card">
-                <span class="card-number">AKTE #02 // ZIEL</span>
-                <h3>ARTEFAKT NULL</h3>
-                <p>
-                    Ein Objekt ohne Ursprung. Es sendet alle 13 Minuten ein Signal auf der Frequenz 
-                    <span class="redacted">99.4 MHz PINK-NOISE</span>.
-                </p>
-            </div>
-            <div class="card">
-                <span class="card-number">AKTE #03 // WARNUNG</span>
-                <h3>KEINE SPUREN</h3>
-                <p>
-                    Sobald du diese Seite schließt, wird dein digitaler Fußabdruck durch 
-                    <span class="redacted">PROTOKOLL PHANTOM</span> gelöscht.
-                </p>
-            </div>
-        </div>
-    </section>
+    <!-- Bereich 2: Aufgedeckter demotivierender Spruch -->
+    <div class="truth-box" id="truthSection">
+      <span class="section-label">DEINE TÄGLICHE DOSIS REALITÄT</span>
+      <div class="truth-quote" id="truthQuote"></div>
+      <div class="next-day-note" id="nextDayNote">MORGEN WARTET DER NÄCHSTE SCHLAG INS GESICHT.</div>
+    </div>
 
-    <!-- Interaktives Rätsel / Terminal -->
-    <section id="zugang" class="section">
-        <h2 class="section-title">// TERMINAL ZUGANG</h2>
-        <div class="terminal-box">
-            <p>Löse das Rätsel, um das geheime Dossier freizuschalten:</p>
-            <div class="riddle-text">
-                „Ich folge dir bei Licht, doch in völliger Dunkelheit verschwinde ich. 
-                Ich habe keine Farbe, bin aber der Grund, warum wir im Verborgenen agieren. Was bin ich?“
-                <br><small style="color: var(--neon-pink);">(Englisches Wort, 6 Buchstaben)</small>
-            </div>
-            
-            <div class="input-group">
-                <input type="text" id="codeInput" placeholder="CODE EINGEBEN...">
-                <button class="btn-glow" onclick="checkCode()">PRÜFEN</button>
-            </div>
-            <div id="feedback"></div>
-        </div>
-    </section>
+    <!-- Bereich 3: Gesperrter zukünftiger Tag -->
+    <div class="locked-box" id="lockedSection">
+      <div class="locked-title">ZUGANG GESPERRT</div>
+      <p class="locked-desc">Dieser Tag liegt noch in der Zukunft. Keine Sorge – deine nächste Enttäuschung kommt pünktlich um Mitternacht.</p>
+      <div class="countdown" id="countdownTimer">00:00:00</div>
+      <br>
+      <button class="btn-primary" onclick="jumpToToday()">ZURÜCK ZUM HEUTIGEN TAG</button>
+    </div>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-        SYSTEMSTATUS: UNBEKANNT // KEINE LOGS GESPEICHERT // 2026
-    </footer>
+  <!-- PayPal Spenden-Bereich -->
+  <section class="donate-card">
+    <div class="donate-title">FREIWILLIGES SCHMERZENSGELD</div>
+    <div class="donate-sub">WENN DIR DIE WAHRHEIT WEHGETAN HAT, UNTERSTÜTZE DIESES PROJEKT PER PAYPAL:</div>
 
-    <script>
-        function checkCode() {
-            const input = document.getElementById('codeInput').value.trim().toUpperCase();
-            const feedback = document.getElementById('feedback');
+    <div class="donate-presets">
+      <button class="donate-btn" onclick="donatePayPal(1)">1 EURO</button>
+      <button class="donate-btn" onclick="donatePayPal(3)">3 EURO</button>
+      <button class="donate-btn" onclick="donatePayPal(5)">5 EURO</button>
+    </div>
 
-            if (input === 'SHADOW') {
-                feedback.style.color = '#00ffcc';
-                feedback.innerHTML = '✓ ZUGRIFF GEWÄHRT: Willkommen im inneren Zirkel, Agent. Treffpunkt: Sektor 7.';
-            } else {
-                feedback.style.color = '#ff007f';
-                feedback.innerHTML = '✕ ZUGRIFF VERWEIGERT: Falscher Code. Spur wird verfolgt...';
-            }
-        }
-    </script>
+    <div class="donate-custom">
+      <input type="number" id="customAmount" min="1" step="0.50" placeholder="FREIER BETRAG IN €">
+      <button onclick="donateCustom()">MIT PAYPAL SPENDEN</button>
+    </div>
+  </section>
+</div>
 
+<footer>
+  JEDEN TAG EIN NEUES RÄTSEL &bull; KEIN MOTIVATIONS-BULLSHIT
+</footer>
+
+<script>
+  // HIER DEINEN ECHTEN PAYPAL.ME-NAMEN EINTRAGEN:
+  const PAYPAL_ME_USER = "DEIN_PAYPAL_NAME";
+
+  const DAYS_DATA = [{"q": "Je mehr man davon wegnimmt, desto größer wird es. Was ist es?", "a": "loch", "h": "Du findest es oft in Socken, Straßen oder Budgets.", "s": "Deine Zukunftsaussicht ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Was gehört dir, wird aber von anderen viel häufiger benutzt als von dir selbst?", "a": "name", "h": "Man ruft dich damit.", "s": "Dein Bauchgefühl glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Ich habe Städte, aber keine Häuser. Ich habe Berge, aber keine Bäume. Ich habe Wasser, aber keine Fische. Was bin ich?", "a": "landkarte", "h": "Hilft bei der Orientierung, wenn das Navi ausfällt.", "s": "Dein heutiger Einsatz ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Was wird nass, während es trocknet?", "a": "handtuch", "h": "Hängt meistens im Badezimmer.", "s": "Dein Ehrgeiz hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Welche Frage kann man niemals ehrlich mit ‚Ja‘ beantworten?", "a": "schlaefst du", "h": "Wer antwortet, ist wach.", "s": "Dein Durchhaltevermögen hat das Niveau einer kaputten Parkuhr."}, {"q": "Was hat einen Hals, aber keinen Kopf?", "a": "flasche", "h": "Daraus trinkt man.", "s": "Dein heutiger Einsatz lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Was geht durch alle Türen, ohne sie jemals zu öffnen oder zu schließen?", "a": "schluesselloch", "h": "Man schaut manchmal hindurch.", "s": "Deine Kreativität wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Was hat Zähne, kann aber nicht beißen?", "a": "kamm", "h": "Liegt neben der Haarbürste.", "s": "Dein Optimismus erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Je mehr es trocknet, desto nasser wird es. Was ist das?", "a": "handtuch", "h": "Kommt nach dem Duschen zum Einsatz.", "s": "Selbst auf einer einsamen Insel würdest du es schaffen, dir selbst auf die Nerven zu gehen."}, {"q": "Was fällt, ohne sich jemals wehzutun?", "a": "regen", "h": "Kommt aus den Wolken.", "s": "Dein Selbstbewusstsein hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Was hat viele Schlüssel, öffnet aber kein einziges Schloss?", "a": "klavier", "h": "Ein Musikinstrument mit schwarzen und weißen Tasten.", "s": "Deine Kreativität lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Was läuft und läuft und hat doch keine Beine?", "a": "zeit", "h": "Sie vergeht, ob du willst oder nicht.", "s": "Dein heutiger Einsatz erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Welcher Ring ist nicht rund?", "a": "boxring", "h": "Dort teilt man Schläge aus.", "s": "Deine Disziplin wurde offenbar im Schlussverkauf erworben."}, {"q": "Was hat ein Auge, kann aber nichts sehen?", "a": "nadel", "h": "Wird zum Nähen verwendet.", "s": "Deine Lernkurve hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Was wird immer kürzer, je länger es lebt?", "a": "kerze", "h": "Brennt auf dem Tisch.", "s": "Deine Kreativität hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Was hat vier Beine am Morgen, zwei am Mittag und drei am Abend?", "a": "mensch", "h": "Das klassische Rätsel der Sphinx.", "s": "Deine Menschenkenntnis ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Was kann man brechen, ohne es jemals anzufassen?", "a": "versprechen", "h": "Man gibt es jemandem.", "s": "Deine Karriereleiter ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Was steigt immer, fällt aber niemals?", "a": "alter", "h": "Wird jedes Jahr an deinem Geburtstag mehr.", "s": "Dein Selbstbewusstsein ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Was ist voller Löcher und hält trotzdem Wasser?", "a": "schwamm", "h": "Liegt in der Küche oder Dusche.", "s": "Deine Ausstrahlung ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Welches Wort wird kürzer, wenn man zwei Buchstaben anhängt?", "a": "kurz", "h": "Häng ‚-er‘ hinten dran.", "s": "Dein Selbstbewusstsein funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Was hat Blätter, aber keine Äste und keinen Stamm?", "a": "buch", "h": "Man liest darin.", "s": "Deine Lebensplanung ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Was hat einen Daumen und vier Finger, lebt aber nicht?", "a": "handschuh", "h": "Wärmt im Winter.", "s": "Deine Lernkurve wurde offenbar im Schlussverkauf erworben."}, {"q": "Was gehört zum Leben, endet aber alles?", "a": "tod", "h": "Kommt garantiert am Schluss.", "s": "Dein Ehrgeiz ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Was läuft um das ganze Haus herum, bewegt sich aber keinen Millimeter?", "a": "zaun", "h": "Grenzt das Grundstück ab.", "s": "Dein Kontostand glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Welcher Zahn beißt nie?", "a": "loewenzahn", "h": "Eine gelbe Wiesenblume.", "s": "Dein Selbstbewusstsein ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Was kann man fangen, aber nicht werfen?", "a": "erkaeltung", "h": "Bringt Schnupfen und Husten.", "s": "Dein Selbstbewusstsein glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Was hat kein Fleisch, keine Federn, keine Schuppen, keine Knochen und hat doch Finger und Daumen?", "a": "handschuh", "h": "Zieht man über die Hände.", "s": "Deine Menschenkenntnis wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Was gehört dir allein, aber alle anderen sprechen es öfter aus als du?", "a": "name", "h": "Steht auf deinem Ausweis.", "s": "Deine Lernkurve ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Welche Bank hat kein Geld?", "a": "parkbank", "h": "Steht im Grünen zum Sitzen.", "s": "Dein Selbstbewusstsein erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Was hat zwei Zeiger, aber keine Hände?", "a": "uhr", "h": "Hängt an der Wand.", "s": "Deine Ausstrahlung überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Was hat einen Kopf, einen Schwanz, ist braun und hat keine Beine?", "a": "muenze", "h": "Klimpert im Geldbeutel.", "s": "Dein Optimismus hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Was wird größer, wenn man es auf den Kopf stellt?", "a": "sechs", "h": "Eine Ziffer, die zur Neun wird.", "s": "Schicksal ist nur ein schickes Wort für deine schlechten Entscheidungen."}, {"q": "Welcher Baum hat keine Blätter?", "a": "purzelbaum", "h": "Eine turnerische Rolle.", "s": "Dein Durchhaltevermögen lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Was hat keinen Anfang und kein Ende?", "a": "kreis", "h": "Eine runde geometrische Form.", "s": "Dein Zeitmanagement ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Was geht nach oben und nach unten, bleibt aber immer an derselben Stelle?", "a": "treppe", "h": "Verbindet zwei Stockwerke.", "s": "Dein Kontostand hat das Niveau einer kaputten Parkuhr."}, {"q": "Was hat Ohren, kann aber nichts hören?", "a": "tasse", "h": "Man hält sie am Henkel.", "s": "Deine Belastbarkeit ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Welcher Hut passt auf keinen Kopf?", "a": "fingerhut", "h": "Schützt beim Nähen.", "s": "Dein Durchhaltevermögen ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Was hat Flügel, fliegt aber nicht?", "a": "nase", "h": "Sitzt mitten im Gesicht.", "s": "Dein Zeitmanagement ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Was kann man nicht sehen, nicht hören, nicht fühlen, aber ohne es kann niemand leben?", "a": "luft", "h": "Wir atmen sie ein.", "s": "Mach dir keine Sorgen um die Zukunft – deine Gegenwart ist schon katastrophal genug."}, {"q": "Welcher Stuhl hat keine Beine?", "a": "dachstuhl", "h": "Trägt die Ziegel eines Hauses.", "s": "Falls du nach einem Zeichen suchst, endlich aufzugeben: Hier ist es."}, {"q": "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", "a": "kohle", "h": "Braucht man zum Grillen.", "s": "Deine Lernkurve überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Was hat ein Bett, schläft aber nie?", "a": "fluss", "h": "Fließt ins Meer.", "s": "Deine Menschenkenntnis funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Welcher Peter macht immer Krach?", "a": "trompeter", "h": "Spielt ein Blechblasinstrument.", "s": "Dein Kontostand wurde offenbar im Schlussverkauf erworben."}, {"q": "Was hat keine Füße, läuft aber trotzdem davon?", "a": "milch", "h": "Passiert auf dem Herd, wenn man nicht aufpasst.", "s": "Dein Optimismus ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Welcher Vogel kann nicht fliegen?", "a": "spassvogel", "h": "Macht ständig Witze.", "s": "Dein Bauchgefühl wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Was brennt Tag und Nacht und verbrennt doch nicht?", "a": "brennnessel", "h": "Eine Pflanze, die auf der Haut juckt.", "s": "Deine Lernkurve ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Welche Schnecke hat kein Haus?", "a": "nacktschnecke", "h": "Kriecht durch den Garten.", "s": "Dein heutiger Einsatz ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Was hat ein Herz, das nicht schlägt?", "a": "artischocke", "h": "Ein Gemüse.", "s": "Erfolg ist wie ein Furz: Nur der eigene ist erträglich, allen anderen wird davon schlecht."}, {"q": "Welcher Stein ist im Wasser immer nass?", "a": "jeder", "h": "Logisch im Wasser.", "s": "Deine Ausstrahlung lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Was sieht dir immer ähnlich, sagt aber kein Wort?", "a": "spiegelbild", "h": "Siehst du morgens im Bad.", "s": "Deine Zukunftsaussicht lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Welcher Monat hat 28 Tage?", "a": "alle", "h": "Jeder Monat hat mindestens 28 Tage.", "s": "Deine Lebensplanung funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", "a": "atem", "h": "Luft anhalten.", "s": "Die Hoffnung stirbt zuletzt – aber bei dir liegt sie bereits auf der Intensivstation."}, {"q": "Welcher Schlüssel öffnet keine Tür?", "a": "notenschluessel", "h": "Steht am Anfang einer Notenzeile.", "s": "Deine Geduld hat das Niveau einer kaputten Parkuhr."}, {"q": "Was hat vier Räder und Fliegen?", "a": "muellwagen", "h": "Holt den Abfall ab.", "s": "Deine Lebensplanung ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Welches Tier trägt seinen Schwanz im Gesicht?", "a": "elefant", "h": "Der Rüssel.", "s": "Deine Zuverlässigkeit lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Was ist am Ende jedes Regenbogens?", "a": "n", "h": "Der letzte Buchstabe des Wortes.", "s": "Dein Zeitmanagement hat das Niveau einer kaputten Parkuhr."}, {"q": "Welche Maus frisst keinen Käse?", "a": "computermaus", "h": "Liegt auf dem Schreibtisch.", "s": "Deine Geduld funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Was hat tausend Nadeln und kann doch nicht nähen?", "a": "igel", "h": "Ein stacheliges Tier.", "s": "Dein Bauchgefühl ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Welcher Hahn kräht nicht?", "a": "wasserhahn", "h": "In Küche und Bad.", "s": "Manchmal bist du einfach nur das schlechte Beispiel, vor dem andere gewarnt werden."}, {"q": "Was kommt einmal in einer Minute, zweimal in einem Moment, aber nie in tausend Jahren vor?", "a": "m", "h": "Schau auf die Buchstaben.", "s": "Deine Menschenkenntnis erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Welcher Schuh drückt nie?", "a": "handschuh", "h": "Gehört an die Hand.", "s": "Dein Durchhaltevermögen hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Was hat einen Rücken, aber keinen Bauch?", "a": "stuhl", "h": "Darauf sitzt man.", "s": "Dein heutiger Einsatz hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Welche Birne kann man nicht essen?", "a": "gluehbirne", "h": "Sorgt für Licht.", "s": "Deine Zuverlässigkeit ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Was ist das Gegenteil von ‚immer‘?", "a": "nie", "h": "Ein kurzes Wort mit drei Buchstaben.", "s": "Deine Geduld ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Wie viele Erbsen passen in ein leeres Glas?", "a": "eine", "h": "Danach ist es nicht mehr leer.", "s": "Dein Zeitmanagement hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Zahlen-Check #1: Was ergibt 7 + 8?", "a": "15", "h": "Einfache Addition von 7 und 8.", "s": "Dein Bauchgefühl erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Kopfrechnen #2: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Dein Durchhaltevermögen funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Zahlenreihe #3: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Deine Zuverlässigkeit wurde offenbar im Schlussverkauf erworben."}, {"q": "Spiegelwort #4: Wie heißt das Wort ‚DRAMA‘ rückwärts geschrieben?", "a": "amard", "h": "Lies es von rechts nach links.", "s": "Deine Lebensplanung ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Minus-Test #5: Was bleibt übrig bei 55 minus 5?", "a": "50", "h": "Ziehe 5 von 55 ab.", "s": "Deine Lebensplanung glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Zahlen-Check #6: Was ergibt 22 + 14?", "a": "36", "h": "Einfache Addition von 22 und 14.", "s": "Falls du heute noch nichts geleistet hast: Keine Sorge, niemand hat etwas anderes erwartet."}, {"q": "Kopfrechnen #7: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Dein Talent hat das Niveau einer kaputten Parkuhr."}, {"q": "Zahlenreihe #8: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Niemand ist vollkommen – aber du treibst diese Regel wirklich auf die Spitze."}, {"q": "Spiegelwort #9: Wie heißt das Wort ‚ANGST‘ rückwärts geschrieben?", "a": "tsgna", "h": "Lies es von rechts nach links.", "s": "Dein Durchhaltevermögen hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Minus-Test #10: Was bleibt übrig bei 50 minus 5?", "a": "45", "h": "Ziehe 5 von 50 ab.", "s": "Deine Geduld lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Zahlen-Check #11: Was ergibt 12 + 20?", "a": "32", "h": "Einfache Addition von 12 und 20.", "s": "Dein Talent funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Kopfrechnen #12: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Deine Zuverlässigkeit erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Zahlenreihe #13: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Deine Zuverlässigkeit ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Spiegelwort #14: Wie heißt das Wort ‚FRUST‘ rückwärts geschrieben?", "a": "tsurf", "h": "Lies es von rechts nach links.", "s": "Deine Zuverlässigkeit funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Minus-Test #15: Was bleibt übrig bei 45 minus 5?", "a": "40", "h": "Ziehe 5 von 45 ab.", "s": "Dein Bauchgefühl wurde offenbar im Schlussverkauf erworben."}, {"q": "Zahlen-Check #16: Was ergibt 27 + 7?", "a": "34", "h": "Einfache Addition von 27 und 7.", "s": "Deine Lernkurve erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Kopfrechnen #17: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Dein Durchhaltevermögen wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Zahlenreihe #18: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Deine Lebensplanung lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Spiegelwort #19: Wie heißt das Wort ‚NEID‘ rückwärts geschrieben?", "a": "dien", "h": "Lies es von rechts nach links.", "s": "Dein Ehrgeiz glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Minus-Test #20: Was bleibt übrig bei 40 minus 5?", "a": "35", "h": "Ziehe 5 von 40 ab.", "s": "Dein Durchhaltevermögen ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Zahlen-Check #21: Was ergibt 17 + 13?", "a": "30", "h": "Einfache Addition von 17 und 13.", "s": "Deine Lernkurve wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Kopfrechnen #22: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Dein Bauchgefühl ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Zahlenreihe #23: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Deine Karriereleiter glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Spiegelwort #24: Wie heißt das Wort ‚CHAOS‘ rückwärts geschrieben?", "a": "soahc", "h": "Lies es von rechts nach links.", "s": "Deine Geduld glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Minus-Test #25: Was bleibt übrig bei 35 minus 5?", "a": "30", "h": "Ziehe 5 von 35 ab.", "s": "Deine Zuverlässigkeit ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Zahlen-Check #26: Was ergibt 7 + 19?", "a": "26", "h": "Einfache Addition von 7 und 19.", "s": "Dein Zeitmanagement ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Kopfrechnen #27: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Scheitern ist nur eine Chance, noch einmal genauso jämmerlich von vorn zu beginnen."}, {"q": "Zahlenreihe #28: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Deine Ausstrahlung ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Spiegelwort #29: Wie heißt das Wort ‚PANIK‘ rückwärts geschrieben?", "a": "kinap", "h": "Lies es von rechts nach links.", "s": "Dein heutiger Einsatz ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Minus-Test #30: Was bleibt übrig bei 30 minus 5?", "a": "25", "h": "Ziehe 5 von 30 ab.", "s": "Deine Disziplin hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Zahlen-Check #31: Was ergibt 22 + 6?", "a": "28", "h": "Einfache Addition von 22 und 6.", "s": "Deine Disziplin hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Kopfrechnen #32: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Deine Disziplin funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Zahlenreihe #33: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Dein Optimismus ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Spiegelwort #34: Wie heißt das Wort ‚SPOTT‘ rückwärts geschrieben?", "a": "ttops", "h": "Lies es von rechts nach links.", "s": "Deine Menschenkenntnis ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Minus-Test #35: Was bleibt übrig bei 25 minus 5?", "a": "20", "h": "Ziehe 5 von 25 ab.", "s": "Teamwork ist wichtig: So hat man immer jemanden, dem man das eigene Versagen in die Schuhe schieben kann."}, {"q": "Zahlen-Check #36: Was ergibt 12 + 12?", "a": "24", "h": "Einfache Addition von 12 und 12.", "s": "Dein Zeitmanagement hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Kopfrechnen #37: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Belastbarkeit hat das Niveau einer kaputten Parkuhr."}, {"q": "Zahlenreihe #38: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Deine Kreativität hat das Niveau einer kaputten Parkuhr."}, {"q": "Spiegelwort #39: Wie heißt das Wort ‚PECH‘ rückwärts geschrieben?", "a": "hcep", "h": "Lies es von rechts nach links.", "s": "Deine Kreativität erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Minus-Test #40: Was bleibt übrig bei 20 minus 5?", "a": "15", "h": "Ziehe 5 von 20 ab.", "s": "Dein Talent ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Zahlen-Check #41: Was ergibt 27 + 18?", "a": "45", "h": "Einfache Addition von 27 und 18.", "s": "Deine Ausstrahlung ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Kopfrechnen #42: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Deine Lernkurve hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Zahlenreihe #43: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Deine Menschenkenntnis ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Spiegelwort #44: Wie heißt das Wort ‚ZORN‘ rückwärts geschrieben?", "a": "nroz", "h": "Lies es von rechts nach links.", "s": "Dein Selbstbewusstsein ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Minus-Test #45: Was bleibt übrig bei 55 minus 5?", "a": "50", "h": "Ziehe 5 von 55 ab.", "s": "Dein Talent glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Zahlen-Check #46: Was ergibt 17 + 5?", "a": "22", "h": "Einfache Addition von 17 und 5.", "s": "Wenn Dummheit wehtun würde, bräuchtest du eine Dauerinfusion."}, {"q": "Kopfrechnen #47: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Deine Belastbarkeit lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Zahlenreihe #48: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Deine Karriereleiter funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Spiegelwort #49: Wie heißt das Wort ‚ELEND‘ rückwärts geschrieben?", "a": "dnele", "h": "Lies es von rechts nach links.", "s": "Deine Karriereleiter hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Minus-Test #50: Was bleibt übrig bei 50 minus 5?", "a": "45", "h": "Ziehe 5 von 50 ab.", "s": "Dein Ehrgeiz reicht gerade noch dafür, die Fernbedienung ohne Aufstehen zu erreichen."}, {"q": "Zahlen-Check #51: Was ergibt 7 + 11?", "a": "18", "h": "Einfache Addition von 7 und 11.", "s": "Deine Disziplin wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Kopfrechnen #52: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Karriereleiter ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Zahlenreihe #53: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Der Weg zum Erfolg ist wegen dauerhafter Unfähigkeit leider gesperrt."}, {"q": "Spiegelwort #54: Wie heißt das Wort ‚STRESS‘ rückwärts geschrieben?", "a": "sserts", "h": "Lies es von rechts nach links.", "s": "Deine Zukunftsaussicht hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Minus-Test #55: Was bleibt übrig bei 45 minus 5?", "a": "40", "h": "Ziehe 5 von 45 ab.", "s": "Dein Kontostand hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Zahlen-Check #56: Was ergibt 22 + 17?", "a": "39", "h": "Einfache Addition von 22 und 17.", "s": "Deine Belastbarkeit funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Kopfrechnen #57: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Dein Zeitmanagement wurde offenbar im Schlussverkauf erworben."}, {"q": "Zahlenreihe #58: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Glaube an dich selbst! Es muss ja schließlich irgendjemand tun, wenn es sonst schon keiner macht."}, {"q": "Spiegelwort #59: Wie heißt das Wort ‚FLUCH‘ rückwärts geschrieben?", "a": "hculf", "h": "Lies es von rechts nach links.", "s": "Deine Lebensplanung wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Minus-Test #60: Was bleibt übrig bei 40 minus 5?", "a": "35", "h": "Ziehe 5 von 40 ab.", "s": "Deine Lernkurve lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Zahlen-Check #61: Was ergibt 12 + 4?", "a": "16", "h": "Einfache Addition von 12 und 4.", "s": "Es gibt keine dummen Fragen – nur dumme Menschen, die sie stellen."}, {"q": "Kopfrechnen #62: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Dein Bauchgefühl überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlenreihe #63: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Deine Karriereleiter wurde offenbar im Schlussverkauf erworben."}, {"q": "Spiegelwort #64: Wie heißt das Wort ‚DRAMA‘ rückwärts geschrieben?", "a": "amard", "h": "Lies es von rechts nach links.", "s": "Deine Lebensplanung hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Minus-Test #65: Was bleibt übrig bei 35 minus 5?", "a": "30", "h": "Ziehe 5 von 35 ab.", "s": "Dein Bauchgefühl funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Zahlen-Check #66: Was ergibt 27 + 10?", "a": "37", "h": "Einfache Addition von 27 und 10.", "s": "Deine Ausstrahlung wurde offenbar im Schlussverkauf erworben."}, {"q": "Kopfrechnen #67: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Dein Optimismus ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Zahlenreihe #68: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Deine Work-Life-Balance besteht darin, auf der Arbeit zu schlafen und im Privatleben zu verzweifeln."}, {"q": "Spiegelwort #69: Wie heißt das Wort ‚ANGST‘ rückwärts geschrieben?", "a": "tsgna", "h": "Lies es von rechts nach links.", "s": "Dein Selbstbewusstsein lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Minus-Test #70: Was bleibt übrig bei 30 minus 5?", "a": "25", "h": "Ziehe 5 von 30 ab.", "s": "Dein Bauchgefühl hat das Niveau einer kaputten Parkuhr."}, {"q": "Zahlen-Check #71: Was ergibt 17 + 16?", "a": "33", "h": "Einfache Addition von 17 und 16.", "s": "Jeder Tag ist ein neues Geschenk – leider hast du den Kassenbon zum Umtauschen verloren."}, {"q": "Kopfrechnen #72: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Deine Karriereleiter lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Zahlenreihe #73: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Dein Ehrgeiz ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Spiegelwort #74: Wie heißt das Wort ‚FRUST‘ rückwärts geschrieben?", "a": "tsurf", "h": "Lies es von rechts nach links.", "s": "Deine Karriereleiter erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Minus-Test #75: Was bleibt übrig bei 25 minus 5?", "a": "20", "h": "Ziehe 5 von 25 ab.", "s": "Deine Zukunftsaussicht ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Zahlen-Check #76: Was ergibt 7 + 3?", "a": "10", "h": "Einfache Addition von 7 und 3.", "s": "Deine Geduld erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Kopfrechnen #77: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Deine Geduld überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlenreihe #78: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Der einzige Grund, warum du noch nicht gefeuert wurdest, ist die Angst vor der Einarbeitung eines noch größeren Idioten."}, {"q": "Spiegelwort #79: Wie heißt das Wort ‚NEID‘ rückwärts geschrieben?", "a": "dien", "h": "Lies es von rechts nach links.", "s": "Dein Talent überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Minus-Test #80: Was bleibt übrig bei 20 minus 5?", "a": "15", "h": "Ziehe 5 von 20 ab.", "s": "Dein Kontostand wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Zahlen-Check #81: Was ergibt 22 + 9?", "a": "31", "h": "Einfache Addition von 22 und 9.", "s": "Deine Lebensplanung ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Kopfrechnen #82: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Du hast das Potenzial, Großes zu erreichen. Leider nutzt du es für peinliche Ausreden."}, {"q": "Zahlenreihe #83: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Deine Geduld wurde offenbar im Schlussverkauf erworben."}, {"q": "Spiegelwort #84: Wie heißt das Wort ‚CHAOS‘ rückwärts geschrieben?", "a": "soahc", "h": "Lies es von rechts nach links.", "s": "Deine Ausstrahlung ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Minus-Test #85: Was bleibt übrig bei 55 minus 5?", "a": "50", "h": "Ziehe 5 von 55 ab.", "s": "Deine Zukunftsaussicht ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Zahlen-Check #86: Was ergibt 12 + 15?", "a": "27", "h": "Einfache Addition von 12 und 15.", "s": "Selbst wenn du das Rennen der Ratten gewinnst, bleibst du am Ende trotzdem eine Ratte."}, {"q": "Kopfrechnen #87: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Gib niemals auf! Außer natürlich, es ist völlig aussichtslos. So wie bei dir."}, {"q": "Zahlenreihe #88: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Deine Geduld ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Spiegelwort #89: Wie heißt das Wort ‚PANIK‘ rückwärts geschrieben?", "a": "kinap", "h": "Lies es von rechts nach links.", "s": "Dein Zeitmanagement erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Minus-Test #90: Was bleibt übrig bei 50 minus 5?", "a": "45", "h": "Ziehe 5 von 50 ab.", "s": "Dein Bankkonto und dein Selbstbewusstsein teilen sich denselben Kontostand."}, {"q": "Zahlen-Check #91: Was ergibt 27 + 21?", "a": "48", "h": "Einfache Addition von 27 und 21.", "s": "Deine Menschenkenntnis hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Kopfrechnen #92: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Deine Kreativität überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlenreihe #93: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Wenn du denkst, es geht nicht mehr, kommt von irgendwo ein neuer Tiefschlag her."}, {"q": "Spiegelwort #94: Wie heißt das Wort ‚SPOTT‘ rückwärts geschrieben?", "a": "ttops", "h": "Lies es von rechts nach links.", "s": "Deine Lebensplanung überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Minus-Test #95: Was bleibt übrig bei 45 minus 5?", "a": "40", "h": "Ziehe 5 von 45 ab.", "s": "Dein Optimismus hat das Niveau einer kaputten Parkuhr."}, {"q": "Zahlen-Check #96: Was ergibt 17 + 8?", "a": "25", "h": "Einfache Addition von 17 und 8.", "s": "Deine Zukunftsaussicht wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Kopfrechnen #97: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Kreativität hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Zahlenreihe #98: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Hör auf, dir selbst im Weg zu stehen – andere stehen schon Schlange, um dich zu überholen."}, {"q": "Spiegelwort #99: Wie heißt das Wort ‚PECH‘ rückwärts geschrieben?", "a": "hcep", "h": "Lies es von rechts nach links.", "s": "Deine Disziplin glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Minus-Test #100: Was bleibt übrig bei 40 minus 5?", "a": "35", "h": "Ziehe 5 von 40 ab.", "s": "Dein Talent ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Zahlen-Check #101: Was ergibt 7 + 14?", "a": "21", "h": "Einfache Addition von 7 und 14.", "s": "Deine Geduld ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Kopfrechnen #102: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Dein Ehrgeiz hat das Niveau einer kaputten Parkuhr."}, {"q": "Zahlenreihe #103: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Deine Kreativität ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Spiegelwort #104: Wie heißt das Wort ‚ZORN‘ rückwärts geschrieben?", "a": "nroz", "h": "Lies es von rechts nach links.", "s": "Dein Selbstbewusstsein ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Minus-Test #105: Was bleibt übrig bei 35 minus 5?", "a": "30", "h": "Ziehe 5 von 35 ab.", "s": "Dein Bauchgefühl lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Zahlen-Check #106: Was ergibt 22 + 20?", "a": "42", "h": "Einfache Addition von 22 und 20.", "s": "Deine Belastbarkeit erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Kopfrechnen #107: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Dein Optimismus überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlenreihe #108: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Deine Motivation ist wie ein Einhorn: Alle reden davon, aber gesehen hat sie noch niemand."}, {"q": "Spiegelwort #109: Wie heißt das Wort ‚ELEND‘ rückwärts geschrieben?", "a": "dnele", "h": "Lies es von rechts nach links.", "s": "Dein Optimismus ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Minus-Test #110: Was bleibt übrig bei 30 minus 5?", "a": "25", "h": "Ziehe 5 von 30 ab.", "s": "Deine Lernkurve funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Zahlen-Check #111: Was ergibt 12 + 7?", "a": "19", "h": "Einfache Addition von 12 und 7.", "s": "Deine Lernkurve ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Kopfrechnen #112: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Dein Durchhaltevermögen wurde offenbar im Schlussverkauf erworben."}, {"q": "Zahlenreihe #113: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Karma hat kein Verfallsdatum – und bei dir bereits eine ganze Akte angelegt."}, {"q": "Spiegelwort #114: Wie heißt das Wort ‚STRESS‘ rückwärts geschrieben?", "a": "sserts", "h": "Lies es von rechts nach links.", "s": "Deine Zukunftsaussicht ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Minus-Test #115: Was bleibt übrig bei 25 minus 5?", "a": "20", "h": "Ziehe 5 von 25 ab.", "s": "Deine Disziplin ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Zahlen-Check #116: Was ergibt 27 + 13?", "a": "40", "h": "Einfache Addition von 27 und 13.", "s": "Dein Zeitmanagement wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Kopfrechnen #117: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Deine Karriereleiter hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Zahlenreihe #118: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Selbst dein Spiegelbild dreht sich weg, sobald du das Badezimmer verlässt."}, {"q": "Spiegelwort #119: Wie heißt das Wort ‚FLUCH‘ rückwärts geschrieben?", "a": "hculf", "h": "Lies es von rechts nach links.", "s": "Deine Zuverlässigkeit hat das Niveau einer kaputten Parkuhr."}, {"q": "Minus-Test #120: Was bleibt übrig bei 20 minus 5?", "a": "15", "h": "Ziehe 5 von 20 ab.", "s": "Du bist nicht faul, du befindest dich lediglich im dauerhaften Energiesparmodus ohne Nutzen."}, {"q": "Zahlen-Check #121: Was ergibt 17 + 19?", "a": "36", "h": "Einfache Addition von 17 und 19.", "s": "Deine Disziplin ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Kopfrechnen #122: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Aufgeben ist keine Option, wenn man gar nicht erst angefangen hat."}, {"q": "Zahlenreihe #123: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Deine Komfortzone ist mittlerweile ein Hochsicherheitsgefängnis für deine Ambitionen."}, {"q": "Spiegelwort #124: Wie heißt das Wort ‚DRAMA‘ rückwärts geschrieben?", "a": "amard", "h": "Lies es von rechts nach links.", "s": "Deine Ausstrahlung glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Minus-Test #125: Was bleibt übrig bei 55 minus 5?", "a": "50", "h": "Ziehe 5 von 55 ab.", "s": "Dein Kontostand überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlen-Check #126: Was ergibt 7 + 6?", "a": "13", "h": "Einfache Addition von 7 und 6.", "s": "Wenn das Leben dir Zitronen gibt, hast du wahrscheinlich vergessen, sie zu bezahlen, und wirst gleich verhaftet."}, {"q": "Kopfrechnen #127: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Du bist der Grund, warum auf Shampooflaschen eine Gebrauchsanweisung steht."}, {"q": "Zahlenreihe #128: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Dein heutiger Einsatz wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Spiegelwort #129: Wie heißt das Wort ‚ANGST‘ rückwärts geschrieben?", "a": "tsgna", "h": "Lies es von rechts nach links.", "s": "Deine Lebensplanung hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Minus-Test #130: Was bleibt übrig bei 50 minus 5?", "a": "45", "h": "Ziehe 5 von 50 ab.", "s": "Deine Menschenkenntnis wurde offenbar im Schlussverkauf erworben."}, {"q": "Zahlen-Check #131: Was ergibt 22 + 12?", "a": "34", "h": "Einfache Addition von 22 und 12.", "s": "Träume nicht dein Leben, denn selbst deine Albträume haben höhere Ansprüche."}, {"q": "Kopfrechnen #132: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Dein Ehrgeiz wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Zahlenreihe #133: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Deine Lebensplanung hat das Niveau einer kaputten Parkuhr."}, {"q": "Spiegelwort #134: Wie heißt das Wort ‚FRUST‘ rückwärts geschrieben?", "a": "tsurf", "h": "Lies es von rechts nach links.", "s": "Deine Ausstrahlung wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Minus-Test #135: Was bleibt übrig bei 45 minus 5?", "a": "40", "h": "Ziehe 5 von 45 ab.", "s": "Dein Durchhaltevermögen überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlen-Check #136: Was ergibt 12 + 18?", "a": "30", "h": "Einfache Addition von 12 und 18.", "s": "Deine Menschenkenntnis hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Kopfrechnen #137: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Dein Kontostand ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Zahlenreihe #138: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Dein Ehrgeiz lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Spiegelwort #139: Wie heißt das Wort ‚NEID‘ rückwärts geschrieben?", "a": "dien", "h": "Lies es von rechts nach links.", "s": "Du bist nicht der Hauptdarsteller in diesem Film, sondern der Statist, der in der ersten Szene stolpert."}, {"q": "Minus-Test #140: Was bleibt übrig bei 40 minus 5?", "a": "35", "h": "Ziehe 5 von 40 ab.", "s": "Deine Belastbarkeit überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlen-Check #141: Was ergibt 27 + 5?", "a": "32", "h": "Einfache Addition von 27 und 5.", "s": "Dein Selbstbewusstsein ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Kopfrechnen #142: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Dein Optimismus lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Zahlenreihe #143: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Wer hoch fliegt, kann tief fallen. Bei deiner Flughöhe reicht allerdings schon eine Bordsteinkante."}, {"q": "Spiegelwort #144: Wie heißt das Wort ‚CHAOS‘ rückwärts geschrieben?", "a": "soahc", "h": "Lies es von rechts nach links.", "s": "Dein Zeitmanagement ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Minus-Test #145: Was bleibt übrig bei 35 minus 5?", "a": "30", "h": "Ziehe 5 von 35 ab.", "s": "Deine Belastbarkeit ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Zahlen-Check #146: Was ergibt 17 + 11?", "a": "28", "h": "Einfache Addition von 17 und 11.", "s": "Dein Zeitmanagement funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Kopfrechnen #147: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Dein heutiger Einsatz ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Zahlenreihe #148: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Dein Optimismus funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Spiegelwort #149: Wie heißt das Wort ‚PANIK‘ rückwärts geschrieben?", "a": "kinap", "h": "Lies es von rechts nach links.", "s": "Du bist wie eine Wolke: Wenn du verschwindest, wird es ein richtig schöner Tag."}, {"q": "Minus-Test #150: Was bleibt übrig bei 30 minus 5?", "a": "25", "h": "Ziehe 5 von 30 ab.", "s": "Dein Talent ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Zahlen-Check #151: Was ergibt 7 + 17?", "a": "24", "h": "Einfache Addition von 7 und 17.", "s": "Auch ein blindes Huhn findet mal ein Korn – du würdest vermutlich darüber stolpern und dir den Schnabel brechen."}, {"q": "Kopfrechnen #152: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Dein Kontostand hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Zahlenreihe #153: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Dein Talent wurde offenbar im Schlussverkauf erworben."}, {"q": "Spiegelwort #154: Wie heißt das Wort ‚SPOTT‘ rückwärts geschrieben?", "a": "ttops", "h": "Lies es von rechts nach links.", "s": "Dein heutiger Einsatz hat das Niveau einer kaputten Parkuhr."}, {"q": "Minus-Test #155: Was bleibt übrig bei 25 minus 5?", "a": "20", "h": "Ziehe 5 von 25 ab.", "s": "Deine Menschenkenntnis lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Zahlen-Check #156: Was ergibt 22 + 4?", "a": "26", "h": "Einfache Addition von 22 und 4.", "s": "Dein Ehrgeiz ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Kopfrechnen #157: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Jede Leiche auf dem Mount Everest war einmal eine extrem motivierte Person."}, {"q": "Zahlenreihe #158: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Deine Kreativität ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Spiegelwort #159: Wie heißt das Wort ‚PECH‘ rückwärts geschrieben?", "a": "hcep", "h": "Lies es von rechts nach links.", "s": "Deine Zukunftsaussicht überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Minus-Test #160: Was bleibt übrig bei 20 minus 5?", "a": "15", "h": "Ziehe 5 von 20 ab.", "s": "Deine Belastbarkeit wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Zahlen-Check #161: Was ergibt 12 + 10?", "a": "22", "h": "Einfache Addition von 12 und 10.", "s": "Dein heutiger Einsatz hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Kopfrechnen #162: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Dein Ehrgeiz überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlenreihe #163: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Deine Zuverlässigkeit ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Spiegelwort #164: Wie heißt das Wort ‚ZORN‘ rückwärts geschrieben?", "a": "nroz", "h": "Lies es von rechts nach links.", "s": "Dein Zeitmanagement lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Minus-Test #165: Was bleibt übrig bei 55 minus 5?", "a": "50", "h": "Ziehe 5 von 55 ab.", "s": "Dein Kontostand ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Zahlen-Check #166: Was ergibt 27 + 16?", "a": "43", "h": "Einfache Addition von 27 und 16.", "s": "Dein heutiger Einsatz wurde offenbar im Schlussverkauf erworben."}, {"q": "Kopfrechnen #167: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Dein Kontostand ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Zahlenreihe #168: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Dein Ehrgeiz erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Spiegelwort #169: Wie heißt das Wort ‚ELEND‘ rückwärts geschrieben?", "a": "dnele", "h": "Lies es von rechts nach links.", "s": "Dein Durchhaltevermögen ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Minus-Test #170: Was bleibt übrig bei 50 minus 5?", "a": "45", "h": "Ziehe 5 von 50 ab.", "s": "Deine Menschenkenntnis ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Zahlen-Check #171: Was ergibt 17 + 3?", "a": "20", "h": "Einfache Addition von 17 und 3.", "s": "Dein Lebenslauf liest sich wie eine Warnung auf einer Zigarettenschachtel."}, {"q": "Kopfrechnen #172: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Karriereleiter ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Zahlenreihe #173: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Dein Optimismus glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Spiegelwort #174: Wie heißt das Wort ‚STRESS‘ rückwärts geschrieben?", "a": "sserts", "h": "Lies es von rechts nach links.", "s": "Licht am Ende des Tunnels? Meistens ist es nur der entgegenkommende Zug."}, {"q": "Minus-Test #175: Was bleibt übrig bei 45 minus 5?", "a": "40", "h": "Ziehe 5 von 45 ab.", "s": "Dein Durchhaltevermögen glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Zahlen-Check #176: Was ergibt 7 + 9?", "a": "16", "h": "Einfache Addition von 7 und 9.", "s": "Deine Ausstrahlung erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Kopfrechnen #177: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Am Ende wird alles gut. Und wenn es noch nicht gut ist, bist du einfach noch nicht am Ende."}, {"q": "Zahlenreihe #178: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Deine Geduld ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Spiegelwort #179: Wie heißt das Wort ‚FLUCH‘ rückwärts geschrieben?", "a": "hculf", "h": "Lies es von rechts nach links.", "s": "Deine Zukunftsaussicht wurde offenbar im Schlussverkauf erworben."}, {"q": "Minus-Test #180: Was bleibt übrig bei 40 minus 5?", "a": "35", "h": "Ziehe 5 von 40 ab.", "s": "Dein Optimismus wurde offenbar im Schlussverkauf erworben."}, {"q": "Zahlen-Check #181: Was ergibt 22 + 15?", "a": "37", "h": "Einfache Addition von 22 und 15.", "s": "Dein Selbstbewusstsein hat das Niveau einer kaputten Parkuhr."}, {"q": "Kopfrechnen #182: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Deine Belastbarkeit hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Zahlenreihe #183: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Deine Belastbarkeit glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Spiegelwort #184: Wie heißt das Wort ‚DRAMA‘ rückwärts geschrieben?", "a": "amard", "h": "Lies es von rechts nach links.", "s": "Deine Ausstrahlung hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Minus-Test #185: Was bleibt übrig bei 35 minus 5?", "a": "30", "h": "Ziehe 5 von 35 ab.", "s": "Deine Geduld hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Zahlen-Check #186: Was ergibt 12 + 21?", "a": "33", "h": "Einfache Addition von 12 und 21.", "s": "Dein Bauchgefühl ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Kopfrechnen #187: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Geduld hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Zahlenreihe #188: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Deine Zuverlässigkeit wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Spiegelwort #189: Wie heißt das Wort ‚ANGST‘ rückwärts geschrieben?", "a": "tsgna", "h": "Lies es von rechts nach links.", "s": "Dein Zeitmanagement glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Minus-Test #190: Was bleibt übrig bei 30 minus 5?", "a": "25", "h": "Ziehe 5 von 30 ab.", "s": "Es ist völlig okay, wenn du heute nichts schaffst. Morgen schaffst du schließlich auch nichts."}, {"q": "Zahlen-Check #191: Was ergibt 27 + 8?", "a": "35", "h": "Einfache Addition von 27 und 8.", "s": "Du bist nicht alt, du bist nur schon sehr lange dabei, nichts auf die Reihe zu bekommen."}, {"q": "Kopfrechnen #192: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Wenn Plan A nicht funktioniert: Das Alphabet hat noch 25 weitere Buchstaben, an denen du scheitern kannst."}, {"q": "Zahlenreihe #193: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Der frühe Vogel fängt den Wurm, aber die zweite Maus bekommt den Käse. Du bist leider das Stück Käse."}, {"q": "Spiegelwort #194: Wie heißt das Wort ‚FRUST‘ rückwärts geschrieben?", "a": "tsurf", "h": "Lies es von rechts nach links.", "s": "Dein Optimismus ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Minus-Test #195: Was bleibt übrig bei 25 minus 5?", "a": "20", "h": "Ziehe 5 von 25 ab.", "s": "Dein heutiger Einsatz glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Zahlen-Check #196: Was ergibt 17 + 14?", "a": "31", "h": "Einfache Addition von 17 und 14.", "s": "Dein Ehrgeiz funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Kopfrechnen #197: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Deine Kreativität glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Zahlenreihe #198: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Deine Lernkurve ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Spiegelwort #199: Wie heißt das Wort ‚NEID‘ rückwärts geschrieben?", "a": "dien", "h": "Lies es von rechts nach links.", "s": "Dein Durchhaltevermögen ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Minus-Test #200: Was bleibt übrig bei 20 minus 5?", "a": "15", "h": "Ziehe 5 von 20 ab.", "s": "Dein Talent lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Zahlen-Check #201: Was ergibt 7 + 20?", "a": "27", "h": "Einfache Addition von 7 und 20.", "s": "Dein Talent erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Kopfrechnen #202: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Zukunftsaussicht funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Zahlenreihe #203: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Deine Kreativität ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Spiegelwort #204: Wie heißt das Wort ‚CHAOS‘ rückwärts geschrieben?", "a": "soahc", "h": "Lies es von rechts nach links.", "s": "Dein heutiger Einsatz funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Minus-Test #205: Was bleibt übrig bei 55 minus 5?", "a": "50", "h": "Ziehe 5 von 55 ab.", "s": "Deine Menschenkenntnis ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Zahlen-Check #206: Was ergibt 22 + 7?", "a": "29", "h": "Einfache Addition von 22 und 7.", "s": "Deine Lernkurve hat das Niveau einer kaputten Parkuhr."}, {"q": "Kopfrechnen #207: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Dein Optimismus hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Zahlenreihe #208: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Deine Kreativität ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Spiegelwort #209: Wie heißt das Wort ‚PANIK‘ rückwärts geschrieben?", "a": "kinap", "h": "Lies es von rechts nach links.", "s": "Dein Ehrgeiz wurde offenbar im Schlussverkauf erworben."}, {"q": "Minus-Test #210: Was bleibt übrig bei 50 minus 5?", "a": "45", "h": "Ziehe 5 von 50 ab.", "s": "Dein Selbstbewusstsein wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Zahlen-Check #211: Was ergibt 12 + 13?", "a": "25", "h": "Einfache Addition von 12 und 13.", "s": "Du hast heute wieder alles gegeben – leider war das erschreckend wenig."}, {"q": "Kopfrechnen #212: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Dein Talent hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Zahlenreihe #213: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Deine Lernkurve glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Spiegelwort #214: Wie heißt das Wort ‚SPOTT‘ rückwärts geschrieben?", "a": "ttops", "h": "Lies es von rechts nach links.", "s": "Dein Zeitmanagement überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Minus-Test #215: Was bleibt übrig bei 45 minus 5?", "a": "40", "h": "Ziehe 5 von 45 ab.", "s": "Deine Zukunftsaussicht erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Zahlen-Check #216: Was ergibt 27 + 19?", "a": "46", "h": "Einfache Addition von 27 und 19.", "s": "Deine Disziplin ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Kopfrechnen #217: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Wer zuletzt lacht, hat den Witz wahrscheinlich einfach nicht verstanden. Genau wie du."}, {"q": "Zahlenreihe #218: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Dein Zeitmanagement ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Spiegelwort #219: Wie heißt das Wort ‚PECH‘ rückwärts geschrieben?", "a": "hcep", "h": "Lies es von rechts nach links.", "s": "Deine Belastbarkeit wurde offenbar im Schlussverkauf erworben."}, {"q": "Minus-Test #220: Was bleibt übrig bei 40 minus 5?", "a": "35", "h": "Ziehe 5 von 40 ab.", "s": "Dein Talent wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Zahlen-Check #221: Was ergibt 17 + 6?", "a": "23", "h": "Einfache Addition von 17 und 6.", "s": "Deine Zuverlässigkeit hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Kopfrechnen #222: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Deine Menschenkenntnis überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlenreihe #223: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Deine Zuverlässigkeit überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Spiegelwort #224: Wie heißt das Wort ‚ZORN‘ rückwärts geschrieben?", "a": "nroz", "h": "Lies es von rechts nach links.", "s": "Deine Zukunftsaussicht hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Minus-Test #225: Was bleibt übrig bei 35 minus 5?", "a": "30", "h": "Ziehe 5 von 35 ab.", "s": "Deine Geduld wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Zahlen-Check #226: Was ergibt 7 + 12?", "a": "19", "h": "Einfache Addition von 7 und 12.", "s": "Deine Lebensplanung ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Kopfrechnen #227: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Deine Ideen sind wie Luftballons: bunt, aufgeblasen und beim kleinsten Kontakt mit der Realität geplatzt."}, {"q": "Zahlenreihe #228: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Dein Talent ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Spiegelwort #229: Wie heißt das Wort ‚ELEND‘ rückwärts geschrieben?", "a": "dnele", "h": "Lies es von rechts nach links.", "s": "Dein Selbstbewusstsein hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Minus-Test #230: Was bleibt übrig bei 30 minus 5?", "a": "25", "h": "Ziehe 5 von 30 ab.", "s": "Deine Karriereleiter ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Zahlen-Check #231: Was ergibt 22 + 18?", "a": "40", "h": "Einfache Addition von 22 und 18.", "s": "Dein Kontostand ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Kopfrechnen #232: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Lebensplanung wurde offenbar im Schlussverkauf erworben."}, {"q": "Zahlenreihe #233: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Dein Kontostand erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Spiegelwort #234: Wie heißt das Wort ‚STRESS‘ rückwärts geschrieben?", "a": "sserts", "h": "Lies es von rechts nach links.", "s": "Deine Menschenkenntnis hat das Niveau einer kaputten Parkuhr."}, {"q": "Minus-Test #235: Was bleibt übrig bei 25 minus 5?", "a": "20", "h": "Ziehe 5 von 25 ab.", "s": "Dein Bauchgefühl hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Zahlen-Check #236: Was ergibt 12 + 5?", "a": "17", "h": "Einfache Addition von 12 und 5.", "s": "Dein Bauchgefühl ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Kopfrechnen #237: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Nichts ist unmöglich – außer dass du deine Vorsätze länger als drei Tage durchhältst."}, {"q": "Zahlenreihe #238: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Deine Belastbarkeit hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Spiegelwort #239: Wie heißt das Wort ‚FLUCH‘ rückwärts geschrieben?", "a": "hculf", "h": "Lies es von rechts nach links.", "s": "Deine Kreativität funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Minus-Test #240: Was bleibt übrig bei 20 minus 5?", "a": "15", "h": "Ziehe 5 von 20 ab.", "s": "Deine Ausstrahlung funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Zahlen-Check #241: Was ergibt 27 + 11?", "a": "38", "h": "Einfache Addition von 27 und 11.", "s": "Deine Disziplin überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Kopfrechnen #242: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Du bist der Beweis dafür, dass die Evolution auch mal einen Rückwärtsgang einlegt."}, {"q": "Zahlenreihe #243: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Man kann nicht alles haben. Wo solltest du den ganzen Plunder in deiner Bruchbude auch hinstellen?"}, {"q": "Spiegelwort #244: Wie heißt das Wort ‚DRAMA‘ rückwärts geschrieben?", "a": "amard", "h": "Lies es von rechts nach links.", "s": "Dein Selbstbewusstsein wurde offenbar im Schlussverkauf erworben."}, {"q": "Minus-Test #245: Was bleibt übrig bei 55 minus 5?", "a": "50", "h": "Ziehe 5 von 55 ab.", "s": "Deine Zuverlässigkeit glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Zahlen-Check #246: Was ergibt 17 + 17?", "a": "34", "h": "Einfache Addition von 17 und 17.", "s": "Dein Kontostand ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Kopfrechnen #247: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Ausstrahlung hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Zahlenreihe #248: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Dein Ehrgeiz ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Spiegelwort #249: Wie heißt das Wort ‚ANGST‘ rückwärts geschrieben?", "a": "tsgna", "h": "Lies es von rechts nach links.", "s": "Wenn du bis zum Hals in der Scheiße steckst, solltest du wenigstens nicht den Kopf hängen lassen."}, {"q": "Minus-Test #250: Was bleibt übrig bei 50 minus 5?", "a": "45", "h": "Ziehe 5 von 50 ab.", "s": "Dein Kontostand funktioniert ungefähr so zuverlässig wie ein Regenschirm aus Papier."}, {"q": "Zahlen-Check #251: Was ergibt 7 + 4?", "a": "11", "h": "Einfache Addition von 7 und 4.", "s": "Wenn du denkst, niemand interessiert sich für dich, versuch mal, eine Rate nicht zu bezahlen."}, {"q": "Kopfrechnen #252: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Deine Geduld ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Zahlenreihe #253: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Deine Menschenkenntnis glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Spiegelwort #254: Wie heißt das Wort ‚FRUST‘ rückwärts geschrieben?", "a": "tsurf", "h": "Lies es von rechts nach links.", "s": "Die beste Zeit, einen Baum zu pflanzen, war vor zwanzig Jahren. Die zweitbeste Zeit ist egal, du gießt ihn ja doch nicht."}, {"q": "Minus-Test #255: Was bleibt übrig bei 45 minus 5?", "a": "40", "h": "Ziehe 5 von 45 ab.", "s": "Dein Talent hat ungefähr so viel Zukunft wie ein Schneemann in der Sahara."}, {"q": "Zahlen-Check #256: Was ergibt 22 + 10?", "a": "32", "h": "Einfache Addition von 22 und 10.", "s": "Deine Kreativität ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Kopfrechnen #257: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Deine Karriereleiter überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Zahlenreihe #258: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Deine Karriereleiter wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Spiegelwort #259: Wie heißt das Wort ‚NEID‘ rückwärts geschrieben?", "a": "dien", "h": "Lies es von rechts nach links.", "s": "Du bist das menschliche Äquivalent zu einem Montagsauto."}, {"q": "Minus-Test #260: Was bleibt übrig bei 40 minus 5?", "a": "35", "h": "Ziehe 5 von 40 ab.", "s": "Dein Kontostand lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Zahlen-Check #261: Was ergibt 12 + 16?", "a": "28", "h": "Einfache Addition von 12 und 16.", "s": "Deine Belastbarkeit ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Kopfrechnen #262: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Zukunftsaussicht ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}, {"q": "Zahlenreihe #263: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Deine Karriereleiter hat das Niveau einer kaputten Parkuhr."}, {"q": "Spiegelwort #264: Wie heißt das Wort ‚CHAOS‘ rückwärts geschrieben?", "a": "soahc", "h": "Lies es von rechts nach links.", "s": "Deine Disziplin ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Minus-Test #265: Was bleibt übrig bei 35 minus 5?", "a": "30", "h": "Ziehe 5 von 35 ab.", "s": "Dein heutiger Einsatz ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Zahlen-Check #266: Was ergibt 27 + 3?", "a": "30", "h": "Einfache Addition von 27 und 3.", "s": "Deine Belastbarkeit ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Kopfrechnen #267: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Deine Karriereleiter ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Zahlenreihe #268: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Deine Zukunftsaussicht hat das Niveau einer kaputten Parkuhr."}, {"q": "Spiegelwort #269: Wie heißt das Wort ‚PANIK‘ rückwärts geschrieben?", "a": "kinap", "h": "Lies es von rechts nach links.", "s": "Deine Lebensplanung erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Minus-Test #270: Was bleibt übrig bei 30 minus 5?", "a": "25", "h": "Ziehe 5 von 30 ab.", "s": "Du bist einzigartig – genauso nutzlos wie alle anderen auch."}, {"q": "Zahlen-Check #271: Was ergibt 17 + 9?", "a": "26", "h": "Einfache Addition von 17 und 9.", "s": "Deine Ausstrahlung hat das Niveau einer kaputten Parkuhr."}, {"q": "Kopfrechnen #272: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Deine Zuverlässigkeit ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Zahlenreihe #273: Wie lautet die nächste Zahl? 5, 10, 15, 20, ?", "a": "25", "h": "Es kommt immer +5 dazu.", "s": "Dein Durchhaltevermögen ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Spiegelwort #274: Wie heißt das Wort ‚SPOTT‘ rückwärts geschrieben?", "a": "ttops", "h": "Lies es von rechts nach links.", "s": "Deine Disziplin hat das Niveau einer kaputten Parkuhr."}, {"q": "Minus-Test #275: Was bleibt übrig bei 25 minus 5?", "a": "20", "h": "Ziehe 5 von 25 ab.", "s": "Deine Lernkurve ist der Hauptgrund, warum niemand mehr freiwillig mit dir plant."}, {"q": "Zahlen-Check #276: Was ergibt 7 + 15?", "a": "22", "h": "Einfache Addition von 7 und 15.", "s": "Deine Zukunftsaussicht glänzt vor allem durch vollständige Abwesenheit."}, {"q": "Kopfrechnen #277: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Dein Bauchgefühl hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Zahlenreihe #278: Wie lautet die nächste Zahl? 10, 14, 18, 22, ?", "a": "26", "h": "Es kommt immer +4 dazu.", "s": "Dein Selbstbewusstsein überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Spiegelwort #279: Wie heißt das Wort ‚PECH‘ rückwärts geschrieben?", "a": "hcep", "h": "Lies es von rechts nach links.", "s": "Dein Ehrgeiz hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Minus-Test #280: Was bleibt übrig bei 20 minus 5?", "a": "15", "h": "Ziehe 5 von 20 ab.", "s": "Hinter jedem erfolgreichen Menschen steht jemand, der sich fragt, wie so viel Inkompetenz befördert werden konnte."}, {"q": "Zahlen-Check #281: Was ergibt 22 + 21?", "a": "43", "h": "Einfache Addition von 22 und 21.", "s": "Deine Kreativität wurde offenbar im Schlussverkauf erworben."}, {"q": "Kopfrechnen #282: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Dein Optimismus wirkt wie ein Software-Update, das alles nur noch schlimmer macht."}, {"q": "Zahlenreihe #283: Wie lautet die nächste Zahl? 15, 18, 21, 24, ?", "a": "27", "h": "Es kommt immer +3 dazu.", "s": "Deine Disziplin lässt selbst hartgesottene Pessimisten verzweifeln."}, {"q": "Spiegelwort #284: Wie heißt das Wort ‚ZORN‘ rückwärts geschrieben?", "a": "nroz", "h": "Lies es von rechts nach links.", "s": "Deine Disziplin erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Minus-Test #285: Was bleibt übrig bei 55 minus 5?", "a": "50", "h": "Ziehe 5 von 55 ab.", "s": "Wenn dir jemand sagt, du kannst alles schaffen, lügt er dir schamlos ins Gesicht."}, {"q": "Zahlen-Check #286: Was ergibt 12 + 8?", "a": "20", "h": "Einfache Addition von 12 und 8.", "s": "Es gibt immer jemanden, der es besser kann als du – und der macht es wahrscheinlich gerade."}, {"q": "Kopfrechnen #287: Was ist 10 mal 8?", "a": "80", "h": "Multipliziere 10 mit 8.", "s": "Lächle! Morgen wird es noch schlimmer."}, {"q": "Zahlenreihe #288: Wie lautet die nächste Zahl? 5, 7, 9, 11, ?", "a": "13", "h": "Es kommt immer +2 dazu.", "s": "Dein Durchhaltevermögen erinnert stark an eine Baustelle ohne Bauarbeiter."}, {"q": "Spiegelwort #289: Wie heißt das Wort ‚ELEND‘ rückwärts geschrieben?", "a": "dnele", "h": "Lies es von rechts nach links.", "s": "Deine Zuverlässigkeit hält dem ersten Kontakt mit der Realität keine fünf Sekunden stand."}, {"q": "Minus-Test #290: Was bleibt übrig bei 50 minus 5?", "a": "45", "h": "Ziehe 5 von 50 ab.", "s": "Manche Menschen hinterlassen Spuren. Du hinterlässt meistens nur Fragezeichen."}, {"q": "Zahlen-Check #291: Was ergibt 27 + 14?", "a": "41", "h": "Einfache Addition von 27 und 14.", "s": "Dein Ehrgeiz ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Kopfrechnen #292: Was ist 6 mal 5?", "a": "30", "h": "Multipliziere 6 mit 5.", "s": "Deine Belastbarkeit ist ein Lehrstück darüber, wie man es auf keinen Fall machen sollte."}, {"q": "Zahlenreihe #293: Wie lautet die nächste Zahl? 10, 17, 24, 31, ?", "a": "38", "h": "Es kommt immer +7 dazu.", "s": "Du hast ein Gesicht für das Radio und eine Stimme für Stummfilme."}, {"q": "Spiegelwort #294: Wie heißt das Wort ‚STRESS‘ rückwärts geschrieben?", "a": "sserts", "h": "Lies es von rechts nach links.", "s": "Dein heutiger Einsatz überzeugt nicht einmal mehr deine eigenen Ausreden."}, {"q": "Minus-Test #295: Was bleibt übrig bei 45 minus 5?", "a": "40", "h": "Ziehe 5 von 45 ab.", "s": "Deine Disziplin ist ein Mahnmal für verpasste Gelegenheiten."}, {"q": "Zahlen-Check #296: Was ergibt 17 + 20?", "a": "37", "h": "Einfache Addition von 17 und 20.", "s": "Dein Talent ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Kopfrechnen #297: Was ist 2 mal 2?", "a": "4", "h": "Multipliziere 2 mit 2.", "s": "Deine Ausstrahlung ist so stabil wie ein Kartenhaus im Orkan."}, {"q": "Zahlenreihe #298: Wie lautet die nächste Zahl? 15, 21, 27, 33, ?", "a": "39", "h": "Es kommt immer +6 dazu.", "s": "Dein Schutzengel hat mittlerweile wegen Überlastung gekündigt."}, {"q": "Spiegelwort #299: Wie heißt das Wort ‚FLUCH‘ rückwärts geschrieben?", "a": "hculf", "h": "Lies es von rechts nach links.", "s": "Wenn das Leben ein Spiel ist, hast du eindeutig auf dem höchsten Schwierigkeitsgrad ohne Anleitung gestartet."}, {"q": "Minus-Test #300: Was bleibt übrig bei 40 minus 5?", "a": "35", "h": "Ziehe 5 von 40 ab.", "s": "Dein Bauchgefühl ist der beste Beweis dafür, dass Scheitern eine Kunstform sein kann."}];
+
+  function getTodayDayIndex() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const diff = now - start;
+    const oneDay = 1000 * 60 * 60 * 24;
+    let dayOfYear = Math.floor(diff / oneDay);
+    if (dayOfYear < 1) dayOfYear = 1;
+    if (dayOfYear > 365) dayOfYear = 365;
+    return dayOfYear - 1; // 0 bis 364
+  }
+
+  const todayIndex = getTodayDayIndex();
+  let currentIndex = todayIndex;
+  let solvedDays = JSON.parse(localStorage.getItem("bittere_wahrheit_solved") || "{}");
+
+  function normalizeText(str) {
+    return str
+      .trim()
+      .toLowerCase()
+      .replace(/ä/g, "ae")
+      .replace(/ö/g, "oe")
+      .replace(/ü/g, "ue")
+      .replace(/ß/g, "ss");
+  }
+
+  function renderDay() {
+    const dayNum = currentIndex + 1;
+    document.getElementById("dayIndicator").firstChild.textContent = `TAG ${dayNum} / 365 `;
+
+    const statusLabel = document.getElementById("statusLabel");
+    if (currentIndex === todayIndex) {
+      statusLabel.textContent = "HEUTE AKTUELL";
+    } else if (currentIndex < todayIndex) {
+      statusLabel.textContent = "ARCHIV (VERGANGENER TAG)";
+    } else {
+      statusLabel.textContent = "GESPERRT (ZUKUNFT)";
+    }
+
+    document.getElementById("prevBtn").disabled = (currentIndex <= 0);
+    document.getElementById("nextBtn").disabled = (currentIndex >= 364);
+
+    const riddleSection = document.getElementById("riddleSection");
+    const truthSection = document.getElementById("truthSection");
+    const lockedSection = document.getElementById("lockedSection");
+    const hintBox = document.getElementById("hintBox");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    hintBox.style.display = "none";
+    feedbackMsg.textContent = "";
+    document.getElementById("answerInput").value = "";
+
+    // Zukünftiger Tag gesperrt
+    if (currentIndex > todayIndex) {
+      riddleSection.style.display = "none";
+      truthSection.style.display = "none";
+      lockedSection.style.display = "block";
+      return;
+    }
+
+    lockedSection.style.display = "none";
+    const entry = DAYS_DATA[currentIndex];
+
+    if (solvedDays[currentIndex]) {
+      riddleSection.style.display = "none";
+      truthSection.style.display = "block";
+      document.getElementById("truthQuote").textContent = `„${entry.s}“`;
+      document.getElementById("nextDayNote").textContent =
+        currentIndex === todayIndex
+          ? "FÜR HEUTE BIST DU FERTIG. MORGEN GIBT ES DIE NÄCHSTE DEMOTIVATION."
+          : "ARCHIV-EINTRAG BEREITS GELÖST.";
+    } else {
+      riddleSection.style.display = "block";
+      truthSection.style.display = "none";
+      document.getElementById("riddleHeader").textContent = `TAGESRÄTSEL #${dayNum}`;
+      document.getElementById("riddleText").textContent = entry.q;
+      hintBox.textContent = `HINWEIS: ${entry.h}`;
+    }
+  }
+
+  function checkAnswer() {
+    const input = normalizeText(document.getElementById("answerInput").value);
+    const expected = normalizeText(DAYS_DATA[currentIndex].a);
+    const feedback = document.getElementById("feedbackMsg");
+
+    if (!input) {
+      feedback.textContent = "GIB WENIGSTENS IRGENDWAS EIN, DU FAULPELZ.";
+      return;
+    }
+
+    if (input === expected) {
+      solvedDays[currentIndex] = true;
+      localStorage.setItem("bittere_wahrheit_solved", JSON.stringify(solvedDays));
+      renderDay();
+    } else {
+      const insults = [
+        "FALSCH. VERSUCH ES NOCHMAL – ODER LASS ES BLEIBEN.",
+        "DANEBEN. NICHT MAL DAS BEKOMMST DU HIN.",
+        "FALSCHE ANTWORT. DEIN GEHIRN MACHT WOHL SCHON FEIERABEND.",
+        "LEIDER NEIN. DU BESTÄTIGST ALLE VORURTEILE."
+      ];
+      feedback.textContent = insults[Math.floor(Math.random() * insults.length)];
+      document.getElementById("answerInput").value = "";
+    }
+  }
+
+  function toggleHint() {
+    const hintBox = document.getElementById("hintBox");
+    hintBox.style.display = hintBox.style.display === "block" ? "none" : "block";
+  }
+
+  function changeDay(delta) {
+    const next = currentIndex + delta;
+    if (next >= 0 && next <= 364) {
+      currentIndex = next;
+      renderDay();
+    }
+  }
+
+  function jumpToToday() {
+    currentIndex = todayIndex;
+    renderDay();
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+    const diff = tomorrow - now;
+
+    const hrs = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+    const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+    const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+
+    const timerEl = document.getElementById("countdownTimer");
+    if (timerEl) {
+      timerEl.textContent = `${hrs}:${mins}:${secs}`;
+    }
+  }
+
+  function donatePayPal(amount) {
+    const cleanAmount = Number(amount).toFixed(2).replace(/\.00$/, "");
+    const url = `https://www.paypal.com/paypalme/${PAYPAL_ME_USER}/${cleanAmount}EUR`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function donateCustom() {
+    const val = parseFloat(document.getElementById("customAmount").value);
+    if (isNaN(val) || val <= 0) {
+      alert("Bitte gib einen gültigen Betrag ab 1 Euro ein.");
+      return;
+    }
+    donatePayPal(val);
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+  renderDay();
+</script>
 </body>
 </html>
