@@ -3,26 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZUNTNER // SYSTEM: 365 BITTERE WAHRHEITEN</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>ZUNTNER // TERMINAL 365 – BITTERE WAHRHEITEN</title>
     <style>
         @font-face {
             font-family: 'Sugo';
-            src: local('Sugo'), local('Sugo Display'), local('Sugo-Display');
+            src: local('Sugo'), local('Sugo Display'), local('Sugo-Display'), local('Impact'), local('Arial Narrow');
             font-weight: normal;
             font-style: normal;
         }
 
         :root {
             --bg-black: #000000;
-            --panel-black: #08080a;
-            --box-black: #100008;
-            --neon-pink: #ff007f;
-            --neon-pink-bright: #ff2a95;
-            --text-white: #ffffff;
-            --text-gray: #d8d8d8;
+            --panel-black: #080808;
+            --pink: #ff007f;
+            --pink-dark: #99004d;
+            --pink-glow: rgba(255, 0, 127, 0.45);
+            --white: #ffffff;
+            --gray: #cccccc;
         }
 
         * {
@@ -33,98 +30,103 @@
 
         body {
             background-color: var(--bg-black);
-            color: var(--text-white);
-            font-family: 'Sugo', 'Bebas Neue', 'Oswald', sans-serif;
-            letter-spacing: 0.9px;
+            color: var(--white);
+            font-family: 'Sugo', 'Impact', 'Arial Narrow', 'Trebuchet MS', sans-serif;
+            letter-spacing: 1px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 18px 14px 50px;
+            background-image: radial-gradient(circle at 50% 0%, #240012 0%, #000000 70%);
         }
 
-        .terminal-wrapper {
+        .container {
             width: 100%;
-            max-width: 740px;
+            max-width: 780px;
             display: flex;
             flex-direction: column;
             gap: 16px;
         }
 
-        /* Top Status Bar */
-        .top-status-bar {
+        /* Top Status Leiste */
+        .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: var(--neon-pink);
-            color: var(--bg-black);
-            padding: 6px 14px;
-            font-weight: 700;
-            font-size: 1.05rem;
-            text-transform: uppercase;
             flex-wrap: wrap;
             gap: 8px;
-        }
-
-        /* Header with exact Logo */
-        .header-panel {
+            border: 2px solid var(--pink);
             background-color: var(--panel-black);
-            border: 3px solid var(--neon-pink);
-            padding: 20px 18px;
-            text-align: center;
-            box-shadow: 0 0 25px rgba(255, 0, 127, 0.3);
-        }
-
-        .logo-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 10px;
-        }
-
-        .zuntner-logo-img {
-            width: 110px;
-            height: 110px;
-            object-fit: contain;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .brand-title {
-            font-size: 3.1rem;
-            line-height: 0.95;
-            color: var(--text-white);
-            letter-spacing: 5px;
+            padding: 8px 14px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            color: var(--white);
             text-transform: uppercase;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--pink);
+            margin-right: 6px;
+            box-shadow: 0 0 8px var(--pink);
+        }
+
+        /* Header mit ZUNTNER Logo */
+        .header-box {
+            border: 3px solid var(--pink);
+            background-color: var(--bg-black);
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: 0 0 30px var(--pink-glow);
+            position: relative;
+        }
+
+        .logo-svg {
+            width: 115px;
+            height: auto;
+            display: block;
+            margin: 0 auto 10px;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 127, 0.5));
+        }
+
+        .brand-name {
+            font-size: 3.1rem;
+            line-height: 1;
+            color: var(--white);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
         }
 
         .brand-sub {
-            font-size: 1.45rem;
-            color: var(--neon-pink);
+            font-size: 1.35rem;
+            color: var(--pink);
+            letter-spacing: 3px;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-top: 6px;
+            margin-bottom: 14px;
         }
 
-        .demotivation-ticker {
-            margin-top: 14px;
+        .live-roast-banner {
+            background-color: #16000b;
+            border: 2px solid var(--pink);
             padding: 10px 14px;
-            background-color: var(--box-black);
-            border: 2px solid var(--neon-pink);
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.15rem;
-            color: var(--text-white);
+            font-family: 'Arial Narrow', Arial, sans-serif;
+            font-weight: bold;
+            font-size: 1.05rem;
+            color: var(--white);
+            letter-spacing: 0.5px;
         }
 
-        .demotivation-ticker span {
-            color: var(--neon-pink);
-            font-weight: 700;
-            margin-right: 6px;
+        .live-roast-banner span {
+            color: var(--pink);
             text-transform: uppercase;
+            margin-right: 6px;
         }
 
-        /* Stats Dashboard */
+        /* Statistik Dashboard */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -139,317 +141,309 @@
 
         .stat-box {
             background-color: var(--panel-black);
-            border: 2px solid var(--neon-pink);
+            border: 2px solid var(--pink);
             padding: 10px 8px;
             text-align: center;
         }
 
-        .stat-label {
-            font-size: 0.95rem;
-            color: var(--neon-pink);
-            text-transform: uppercase;
-        }
-
         .stat-val {
-            font-size: 1.7rem;
-            color: var(--text-white);
-            font-weight: 700;
-            margin-top: 2px;
+            font-size: 1.8rem;
+            color: var(--pink);
+            line-height: 1.1;
         }
 
-        /* Day Navigation */
-        .day-nav {
+        .stat-lbl {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.78rem;
+            color: var(--white);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* Tages-Navigation */
+        .nav-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             background-color: var(--panel-black);
-            border: 3px solid var(--neon-pink);
-            padding: 12px 15px;
-            gap: 10px;
+            border: 3px solid var(--pink);
+            padding: 12px 14px;
         }
 
-        .day-center {
-            text-align: center;
-        }
-
-        .day-badge {
+        .nav-title {
             font-size: 1.9rem;
-            color: var(--text-white);
-            line-height: 1;
+            color: var(--white);
+            letter-spacing: 2px;
         }
 
-        .day-badge span {
-            color: var(--neon-pink);
+        .nav-title span {
+            color: var(--pink);
         }
 
-        .day-date-info {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.95rem;
-            color: var(--text-gray);
-            margin-top: 3px;
-        }
-
-        .nav-btn {
+        .btn-nav {
             background-color: var(--bg-black);
-            color: var(--text-white);
-            border: 2px solid var(--neon-pink);
-            padding: 10px 16px;
+            color: var(--white);
+            border: 2px solid var(--pink);
+            padding: 8px 16px;
             font-family: inherit;
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             cursor: pointer;
             text-transform: uppercase;
             transition: 0.15s;
         }
 
-        .nav-btn:hover {
-            background-color: var(--neon-pink);
+        .btn-nav:hover {
+            background-color: var(--pink);
             color: var(--bg-black);
         }
 
-        /* Main Terminal Card */
-        .main-card {
-            background-color: var(--panel-black);
-            border: 3px solid var(--neon-pink);
+        /* Haupt-Terminal */
+        .terminal-card {
+            background-color: var(--bg-black);
+            border: 3px solid var(--pink);
             padding: 28px 22px;
             text-align: center;
-            box-shadow: 0 0 30px rgba(255, 0, 127, 0.25);
+            box-shadow: 0 0 28px rgba(255, 0, 127, 0.25);
         }
 
-        .system-tag {
+        .badge {
             display: inline-block;
-            background-color: var(--neon-pink);
+            background-color: var(--pink);
             color: var(--bg-black);
             font-size: 1.15rem;
-            font-weight: 700;
+            font-weight: bold;
             padding: 4px 16px;
             margin-bottom: 18px;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
         }
 
-        .question-text {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.95rem;
-            line-height: 1.3;
-            color: var(--text-white);
-            margin-bottom: 24px;
+        .question {
+            font-family: 'Arial Narrow', 'Trebuchet MS', sans-serif;
             font-weight: 700;
+            font-size: 1.85rem;
+            line-height: 1.3;
+            color: var(--white);
+            margin-bottom: 24px;
+            letter-spacing: 0.4px;
         }
 
-        .input-group {
+        .input-area {
             display: flex;
             flex-direction: column;
-            gap: 14px;
             align-items: center;
+            gap: 14px;
         }
 
         input[type="text"], input[type="number"] {
             width: 100%;
-            max-width: 450px;
-            background-color: var(--bg-black);
-            border: 3px solid var(--neon-pink);
-            color: var(--text-white);
-            padding: 14px;
+            max-width: 460px;
+            background-color: #050505;
+            border: 3px solid var(--pink);
+            color: var(--white);
+            padding: 14px 16px;
+            font-family: 'Arial Narrow', Arial, sans-serif;
             font-size: 1.45rem;
-            font-family: 'Oswald', sans-serif;
+            font-weight: bold;
             text-align: center;
             outline: none;
         }
 
-        input::placeholder {
-            color: #888888;
-        }
-
         input:focus {
-            box-shadow: 0 0 15px rgba(255, 0, 127, 0.6);
+            box-shadow: 0 0 16px var(--pink);
+            background-color: #120009;
         }
 
-        .btn-row {
+        input::placeholder {
+            color: #777777;
+        }
+
+        .action-row {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
         }
 
-        .btn-primary {
-            background-color: var(--neon-pink);
+        .btn-main {
+            background-color: var(--pink);
             color: var(--bg-black);
-            border: 3px solid var(--neon-pink);
+            border: 3px solid var(--pink);
             padding: 12px 28px;
             font-family: inherit;
             font-size: 1.45rem;
-            font-weight: 700;
+            font-weight: bold;
             cursor: pointer;
             text-transform: uppercase;
+            letter-spacing: 1.5px;
             transition: 0.15s;
         }
 
-        .btn-primary:hover {
-            background-color: var(--text-white);
-            border-color: var(--text-white);
+        .btn-main:hover {
+            background-color: var(--white);
+            border-color: var(--white);
             color: var(--bg-black);
         }
 
-        .btn-secondary {
+        .btn-alt {
             background-color: var(--bg-black);
-            color: var(--text-white);
-            border: 3px solid var(--text-white);
+            color: var(--white);
+            border: 3px solid var(--white);
             padding: 12px 22px;
             font-family: inherit;
             font-size: 1.35rem;
             cursor: pointer;
             text-transform: uppercase;
+            letter-spacing: 1.5px;
             transition: 0.15s;
         }
 
-        .btn-secondary:hover {
-            border-color: var(--neon-pink);
-            color: var(--neon-pink);
+        .btn-alt:hover {
+            border-color: var(--pink);
+            color: var(--pink);
         }
 
         .feedback-msg {
             margin-top: 16px;
-            font-family: 'Oswald', sans-serif;
+            font-family: 'Arial Narrow', Arial, sans-serif;
+            font-weight: bold;
             font-size: 1.3rem;
-            color: var(--neon-pink);
+            color: var(--pink);
             min-height: 28px;
-            font-weight: 600;
+            letter-spacing: 0.5px;
         }
 
-        /* Solved Truth Box */
-        .truth-box {
-            margin-top: 10px;
+        /* Gelöste Wahrheit */
+        .truth-container {
+            border: 3px solid var(--white);
+            background-color: #120009;
             padding: 26px 20px;
-            border: 3px solid var(--text-white);
-            background-color: var(--box-black);
+            margin-top: 8px;
         }
 
-        .truth-text {
-            font-family: 'Oswald', sans-serif;
+        .truth-quote {
+            font-family: 'Arial Narrow', 'Trebuchet MS', sans-serif;
+            font-weight: 700;
             font-size: 1.9rem;
             line-height: 1.35;
-            color: var(--text-white);
-            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.4px;
         }
 
-        /* Social Share Buttons with Logos (Only shown after solving) */
-        .social-section {
+        /* Social Media Leiste (nur nach Lösung sichtbar) */
+        .social-box {
             margin-top: 24px;
             padding-top: 18px;
-            border-top: 2px solid var(--neon-pink);
+            border-top: 2px solid var(--pink);
         }
 
-        .social-title {
-            font-size: 1.3rem;
-            color: var(--neon-pink);
-            margin-bottom: 12px;
+        .social-heading {
+            font-size: 1.35rem;
+            color: var(--pink);
             text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
         }
 
-        .social-grid {
+        .social-buttons {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             justify-content: center;
         }
 
-        .social-btn {
+        .soc-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             background-color: var(--bg-black);
-            color: var(--text-white);
-            border: 2px solid var(--neon-pink);
+            color: var(--white);
+            border: 2px solid var(--pink);
             padding: 9px 14px;
-            font-family: 'Oswald', sans-serif;
+            font-family: 'Arial Narrow', Arial, sans-serif;
+            font-weight: bold;
             font-size: 1.05rem;
             text-decoration: none;
             cursor: pointer;
             transition: 0.15s;
         }
 
-        .social-btn:hover {
-            background-color: var(--neon-pink);
+        .soc-btn:hover {
+            background-color: var(--pink);
             color: var(--bg-black);
         }
 
-        .social-btn svg {
+        .soc-btn svg {
             width: 18px;
             height: 18px;
             fill: currentColor;
         }
 
-        /* Locked Future View */
-        .locked-box {
-            padding: 20px 10px;
-        }
-
-        .countdown {
-            font-size: 2.9rem;
-            color: var(--neon-pink);
-            margin: 16px 0;
+        /* Zukunftssperre */
+        .countdown-display {
+            font-size: 3rem;
+            color: var(--pink);
+            margin: 18px 0;
             letter-spacing: 3px;
-            font-weight: 700;
         }
 
-        /* Terminal Protocol / Info Box */
-        .protocol-card {
+        /* System-Protokoll / Spielregeln */
+        .rules-card {
             background-color: var(--panel-black);
-            border: 2px solid var(--neon-pink);
+            border: 2px solid var(--pink);
             padding: 18px 20px;
-            font-family: 'Oswald', sans-serif;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--gray);
         }
 
-        .protocol-header {
-            font-family: 'Sugo', 'Bebas Neue', sans-serif;
-            font-size: 1.45rem;
-            color: var(--neon-pink);
+        .rules-card h3 {
+            font-family: 'Sugo', 'Impact', sans-serif;
+            font-size: 1.4rem;
+            color: var(--pink);
+            letter-spacing: 1.5px;
             margin-bottom: 8px;
             text-transform: uppercase;
-            border-bottom: 1px solid var(--neon-pink);
-            padding-bottom: 4px;
         }
 
-        .protocol-list {
+        .rules-card ul {
             list-style: none;
-            font-size: 1.05rem;
-            color: var(--text-gray);
-            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
-        .protocol-list li {
-            margin-bottom: 6px;
+        .rules-card li::before {
+            content: ">> ";
+            color: var(--pink);
+            font-weight: bold;
         }
 
-        .protocol-list li::before {
-            content: "[!] ";
-            color: var(--neon-pink);
-            font-weight: 700;
-        }
-
-        /* PayPal Box */
-        .paypal-card {
+        /* PayPal Schmerzensgeld */
+        .paypal-box {
             background-color: var(--panel-black);
-            border: 3px solid var(--neon-pink);
+            border: 3px solid var(--pink);
             padding: 22px 18px;
             text-align: center;
         }
 
-        .paypal-title {
+        .paypal-head {
             font-size: 1.7rem;
-            color: var(--text-white);
-            margin-bottom: 6px;
+            color: var(--white);
             text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
         }
 
-        .paypal-sub {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.1rem;
-            color: var(--text-gray);
+        .paypal-desc {
+            font-family: 'Arial Narrow', Arial, sans-serif;
+            font-size: 1.15rem;
+            color: var(--white);
             margin-bottom: 16px;
         }
 
-        .paypal-buttons {
+        .pp-presets {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
@@ -457,25 +451,24 @@
             margin-bottom: 14px;
         }
 
-        .pp-btn {
-            background-color: var(--neon-pink);
+        .pp-link {
+            background-color: var(--pink);
             color: var(--bg-black);
-            border: 2px solid var(--neon-pink);
+            border: 2px solid var(--pink);
             padding: 10px 24px;
             font-family: inherit;
             font-size: 1.45rem;
-            font-weight: 700;
-            cursor: pointer;
+            font-weight: bold;
             text-decoration: none;
             transition: 0.15s;
         }
 
-        .pp-btn:hover {
-            background-color: var(--text-white);
-            border-color: var(--text-white);
+        .pp-link:hover {
+            background-color: var(--white);
+            border-color: var(--white);
         }
 
-        .custom-pp {
+        .pp-custom-row {
             display: flex;
             gap: 10px;
             justify-content: center;
@@ -483,7 +476,7 @@
             flex-wrap: wrap;
         }
 
-        .custom-pp input {
+        .pp-custom-row input {
             width: 150px;
             padding: 10px;
             font-size: 1.25rem;
@@ -496,468 +489,310 @@
 </head>
 <body>
 
-<div class="terminal-wrapper">
-    <!-- Top System Bar -->
-    <div class="top-status-bar">
-        <span>SYSTEM: ZUNTNER-OS // ZUGANG BESCHRÄNKT</span>
-        <span id="live-date-display">DATUM: --.--.----</span>
+<div class="container">
+    <!-- Top Terminal Status -->
+    <div class="top-bar">
+        <div><span class="status-dot"></span>SYSTEM: ZUNTNER-OS v6.66 // GNADENLOS</div>
+        <div id="live-date">DATUM: --.--.----</div>
     </div>
 
-    <!-- Header with exact uploaded ZUNTNER Logo -->
-    <header class="header-panel">
-        <div class="logo-container">
-            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPUAAADvCAYAAAAq/JKYAAAFbklEQVR4nO3d3XITRxSF0aNU3v+VnQugMEkMmpn+3b3WvSkZz6fdkkFTBQAAAAAAAEt73fmij4+Pj9YPhDyv1+vW9cUzomYa0fchapYh8jZEzbJEfo+o2YLA3ydqtiTyr/01+wHAHR/fzX4cKxI1WxP3fzl+E+f0o7mlJs7p6y1qYp0at6iJd1rcouYYp4Qtao5ywmqLmiMlxy1qjpYYtqg5Xtpqixq+Swlb1PBJQtiihn/Z/TguavjCrmGLGn5jx7BFDX+wW9iihjfsFLao4U27hC1quGCHsEUNF63+Ky9Rw02rhi1qCCNqeGDFo7ioIYyooYGV1lrU0MgqYYsaGlohbFFDY7PDFjV0MDNsUUMYUUMns9Za1NDRjLBFDZ2NDlvUEEbUMMDItRY1hBE1DDJqrUUNA40IW9QQ5nXni2b/29YrXq/Xre+R9+10Payi53X5d68/mHN8dYGKfQ7Hb7p5fTL7saym5xOepWaIz2Fb8L4sNcNZ7296PbmJmmnE3Yeome7kuHustahZxslxtyRqlnNa2K3XWtQsyWrfJ2qWdkrYLdda1CzPal8jaraRHnartRY1W0kPuwVRsx1h/56o2VJq2C2O4KJmW6lhPyVqtibs/xI1LObpEVzUbM9a/0rURBD2Tz548IKdvu//c8KFv/vP6LO7Py9L/aakiyXZCU9cfyLqN7lY2IWoiXP6E7CoYVF3X/KJmkgnr7WoiXVq2KKGMKKGMKIm2u5H8DtvlokawoiaeLuv9VWihjCihjDuT80RTjqCW2oII2oII2oII2oII2oII2oII2oII2oII2oII2oII2oII2oII2oII2oII2oII2oII2oII2oII2qOcco9xn1GGUf4EfSOYV/9fDVLDWFETbwd1/kJUUMYUUMYUUMYURPttNfTVaKGpd25XZCoIYyoiXXi0btK1IQ6NegqUUMcURMnZaXv3lNb1BBG1ERJWeknRA1hRE0MK/2NqImQFvTdN8mqRE2AtKCfEjWEETVbS1zpJ0fvKlGzscSgWxA1WxL010TNdpKDfnr0rhI1m0kOuhVRsw1Bv0fULG3nO2vMImqWd0rQLV5PV7mXFos6JeQeLDXLOTHoVitdZalZyIkx9yBqphNzW6JmCiH/1PLoXSVqBhLyGKKmGxH/WeuVrhL1UUR2Br/Sgkl6rHSVqGGKXkFXiRriiBoG67nSVaKGOKKGgXqvdJWoYZgRQVeJGuKIGgYYtdJVooY4oobORq50laihq9FBV4kaupkRdJWooYtZQVeJGuKIGhqbudJVooamZgddJWpoZoWgq0QNTawSdJWo4bGVgq4SNTyyWtBVoobbVgy6StRwy6pBV/ncb7hk5Zh/sNRwwQ43RBA1XPTx3ezH8RVRw02rhi1qeGDFsEUND60WtqihgZXCFjU0skrYooaGVghb1NDY7LBFDR3MDFvUEEbU0MmstRY1dDQjbFFDZ6PDFjWEETUMMHKtRQ2DjApb1BBG1DDQiLUWNQzWO2xRQxhRwwQ919pHBB9i1kfbzv4fSyey1IeYFdfrX2Y8hlX1+plYaob6HLYV78NSM4317vPEJmqmO/143jpsUbOUU8NuSdQs5+TVbkHULOuksFsewUXN0qz2daJmCyeE3WqtRc02rPZ7RA0LabHWomY71vr3RM2WHMW/Jmq2lhj20yO4qCGMqNmetf6VqImQGPZdoiaGsL8RNVGELWpY1t3X1aImzulrLWoII2oinbzWoiZWQth3XleLGsKImmgJa32VqCGMqCGMqIm3+xH86ptlooYwooYwouYIux/BrxA1hBH1m9xLmV1ER93yyLX78W33x9+CvwMAAAAAAAAAAAAAAAC6+AdmeBGggZ8yJAAAAABJRU5ErkJggg==" alt="ZUNTNER Logo" class="zuntner-logo-img">
-            <div class="brand-title">ZUNTNER</div>
-            <div class="brand-sub">365 Bittere Wahrheiten &amp; Realitäts-Checks</div>
-        </div>
-        <div class="demotivation-ticker">
-            <span>WARNUNG:</span> <strong id="header-demotivation">Hoffnung ist nur der erste Schritt zur garantierten Enttäuschung.</strong>
+    <!-- Header mit ZUNTNER Logo & Sofort-Demotivation -->
+    <header class="header-box">
+        <svg class="logo-svg" viewBox="0 0 140 138" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="ZUNTNER Logo"><g fill="#ffffff"><rect x="1" y="0" width="85" height="1"/><rect x="0" y="1" width="93" height="1"/><rect x="0" y="2" width="97" height="1"/><rect x="0" y="3" width="101" height="1"/><rect x="0" y="4" width="103" height="1"/><rect x="0" y="5" width="106" height="1"/><rect x="0" y="6" width="108" height="1"/><rect x="0" y="7" width="110" height="1"/><rect x="0" y="8" width="111" height="1"/><rect x="0" y="9" width="113" height="1"/><rect x="0" y="10" width="115" height="1"/><rect x="0" y="11" width="116" height="1"/><rect x="0" y="12" width="117" height="1"/><rect x="0" y="13" width="119" height="1"/><rect x="0" y="14" width="120" height="1"/><rect x="0" y="15" width="121" height="1"/><rect x="0" y="16" width="122" height="1"/><rect x="0" y="17" width="123" height="1"/><rect x="0" y="18" width="124" height="1"/><rect x="0" y="19" width="125" height="1"/><rect x="0" y="20" width="126" height="1"/><rect x="0" y="21" width="126" height="1"/><rect x="0" y="22" width="127" height="1"/><rect x="0" y="23" width="128" height="1"/><rect x="0" y="24" width="129" height="1"/><rect x="0" y="25" width="129" height="1"/><rect x="0" y="26" width="130" height="1"/><rect x="0" y="27" width="131" height="1"/><rect x="0" y="28" width="131" height="1"/><rect x="0" y="29" width="27" height="1"/><rect x="86" y="29" width="46" height="1"/><rect x="0" y="30" width="27" height="1"/><rect x="90" y="30" width="42" height="1"/><rect x="0" y="31" width="27" height="1"/><rect x="92" y="31" width="41" height="1"/><rect x="0" y="32" width="27" height="1"/><rect x="95" y="32" width="39" height="1"/><rect x="0" y="33" width="27" height="1"/><rect x="96" y="33" width="38" height="1"/><rect x="0" y="34" width="27" height="1"/><rect x="98" y="34" width="36" height="1"/><rect x="0" y="35" width="27" height="1"/><rect x="99" y="35" width="36" height="1"/><rect x="0" y="36" width="27" height="1"/><rect x="100" y="36" width="35" height="1"/><rect x="0" y="37" width="27" height="1"/><rect x="102" y="37" width="34" height="1"/><rect x="0" y="38" width="27" height="1"/><rect x="103" y="38" width="33" height="1"/><rect x="0" y="39" width="27" height="1"/><rect x="103" y="39" width="33" height="1"/><rect x="0" y="40" width="27" height="1"/><rect x="104" y="40" width="33" height="1"/><rect x="0" y="41" width="27" height="1"/><rect x="105" y="41" width="32" height="1"/><rect x="0" y="42" width="27" height="1"/><rect x="106" y="42" width="31" height="1"/><rect x="0" y="43" width="27" height="1"/><rect x="39" y="43" width="30" height="1"/><rect x="107" y="43" width="31" height="1"/><rect x="0" y="44" width="27" height="1"/><rect x="39" y="44" width="30" height="1"/><rect x="107" y="44" width="31" height="1"/><rect x="0" y="45" width="27" height="1"/><rect x="39" y="45" width="30" height="1"/><rect x="108" y="45" width="30" height="1"/><rect x="0" y="46" width="27" height="1"/><rect x="39" y="46" width="30" height="1"/><rect x="108" y="46" width="30" height="1"/><rect x="0" y="47" width="27" height="1"/><rect x="39" y="47" width="30" height="1"/><rect x="109" y="47" width="30" height="1"/><rect x="0" y="48" width="27" height="1"/><rect x="39" y="48" width="30" height="1"/><rect x="109" y="48" width="30" height="1"/><rect x="0" y="49" width="27" height="1"/><rect x="39" y="49" width="30" height="1"/><rect x="110" y="49" width="29" height="1"/><rect x="0" y="50" width="27" height="1"/><rect x="39" y="50" width="30" height="1"/><rect x="110" y="50" width="29" height="1"/><rect x="0" y="51" width="27" height="1"/><rect x="39" y="51" width="30" height="1"/><rect x="0" y="52" width="27" height="1"/><rect x="39" y="52" width="30" height="1"/><rect x="0" y="53" width="27" height="1"/><rect x="39" y="53" width="30" height="1"/><rect x="0" y="54" width="27" height="1"/><rect x="39" y="54" width="30" height="1"/><rect x="0" y="55" width="27" height="1"/><rect x="39" y="55" width="30" height="1"/><rect x="0" y="56" width="27" height="1"/><rect x="39" y="56" width="30" height="1"/><rect x="0" y="57" width="27" height="1"/><rect x="39" y="57" width="30" height="1"/><rect x="0" y="58" width="27" height="1"/><rect x="39" y="58" width="30" height="1"/><rect x="0" y="59" width="27" height="1"/><rect x="39" y="59" width="30" height="1"/><rect x="0" y="60" width="27" height="1"/><rect x="39" y="60" width="30" height="1"/><rect x="0" y="61" width="27" height="1"/><rect x="39" y="61" width="30" height="1"/><rect x="0" y="62" width="27" height="1"/><rect x="39" y="62" width="30" height="1"/><rect x="0" y="63" width="27" height="1"/><rect x="39" y="63" width="30" height="1"/><rect x="0" y="64" width="27" height="1"/><rect x="39" y="64" width="30" height="1"/><rect x="110" y="64" width="29" height="1"/><rect x="0" y="65" width="27" height="1"/><rect x="39" y="65" width="30" height="1"/><rect x="110" y="65" width="29" height="1"/><rect x="0" y="66" width="27" height="1"/><rect x="39" y="66" width="30" height="1"/><rect x="109" y="66" width="30" height="1"/><rect x="0" y="67" width="27" height="1"/><rect x="39" y="67" width="30" height="1"/><rect x="109" y="67" width="30" height="1"/><rect x="0" y="68" width="27" height="1"/><rect x="39" y="68" width="30" height="1"/><rect x="109" y="68" width="30" height="1"/><rect x="0" y="69" width="27" height="1"/><rect x="39" y="69" width="30" height="1"/><rect x="108" y="69" width="31" height="1"/><rect x="0" y="70" width="27" height="1"/><rect x="39" y="70" width="30" height="1"/><rect x="108" y="70" width="30" height="1"/><rect x="0" y="71" width="27" height="1"/><rect x="39" y="71" width="30" height="1"/><rect x="107" y="71" width="31" height="1"/><rect x="0" y="72" width="27" height="1"/><rect x="39" y="72" width="30" height="1"/><rect x="107" y="72" width="31" height="1"/><rect x="0" y="73" width="27" height="1"/><rect x="39" y="73" width="30" height="1"/><rect x="106" y="73" width="32" height="1"/><rect x="0" y="74" width="27" height="1"/><rect x="39" y="74" width="30" height="1"/><rect x="106" y="74" width="31" height="1"/><rect x="0" y="75" width="27" height="1"/><rect x="39" y="75" width="30" height="1"/><rect x="105" y="75" width="32" height="1"/><rect x="0" y="76" width="27" height="1"/><rect x="39" y="76" width="30" height="1"/><rect x="104" y="76" width="33" height="1"/><rect x="0" y="77" width="27" height="1"/><rect x="39" y="77" width="30" height="1"/><rect x="103" y="77" width="34" height="1"/><rect x="0" y="78" width="27" height="1"/><rect x="39" y="78" width="30" height="1"/><rect x="102" y="78" width="34" height="1"/><rect x="0" y="79" width="27" height="1"/><rect x="39" y="79" width="30" height="1"/><rect x="101" y="79" width="35" height="1"/><rect x="0" y="80" width="27" height="1"/><rect x="39" y="80" width="30" height="1"/><rect x="100" y="80" width="36" height="1"/><rect x="0" y="81" width="27" height="1"/><rect x="39" y="81" width="30" height="1"/><rect x="99" y="81" width="36" height="1"/><rect x="0" y="82" width="27" height="1"/><rect x="39" y="82" width="30" height="1"/><rect x="97" y="82" width="38" height="1"/><rect x="0" y="83" width="27" height="1"/><rect x="39" y="83" width="30" height="1"/><rect x="95" y="83" width="39" height="1"/><rect x="0" y="84" width="27" height="1"/><rect x="39" y="84" width="30" height="1"/><rect x="93" y="84" width="41" height="1"/><rect x="0" y="85" width="27" height="1"/><rect x="39" y="85" width="30" height="1"/><rect x="90" y="85" width="43" height="1"/><rect x="0" y="86" width="27" height="1"/><rect x="39" y="86" width="31" height="1"/><rect x="84" y="86" width="49" height="1"/><rect x="0" y="87" width="27" height="1"/><rect x="39" y="87" width="93" height="1"/><rect x="0" y="88" width="27" height="1"/><rect x="39" y="88" width="93" height="1"/><rect x="0" y="89" width="27" height="1"/><rect x="39" y="89" width="92" height="1"/><rect x="0" y="90" width="27" height="1"/><rect x="39" y="90" width="92" height="1"/><rect x="0" y="91" width="27" height="1"/><rect x="39" y="91" width="91" height="1"/><rect x="0" y="92" width="27" height="1"/><rect x="39" y="92" width="90" height="1"/><rect x="0" y="93" width="27" height="1"/><rect x="39" y="93" width="90" height="1"/><rect x="0" y="94" width="27" height="1"/><rect x="39" y="94" width="89" height="1"/><rect x="0" y="95" width="27" height="1"/><rect x="39" y="95" width="88" height="1"/><rect x="0" y="96" width="27" height="1"/><rect x="39" y="96" width="87" height="1"/><rect x="0" y="97" width="27" height="1"/><rect x="39" y="97" width="86" height="1"/><rect x="0" y="98" width="27" height="1"/><rect x="39" y="98" width="85" height="1"/><rect x="0" y="99" width="27" height="1"/><rect x="39" y="99" width="84" height="1"/><rect x="0" y="100" width="27" height="1"/><rect x="39" y="100" width="83" height="1"/><rect x="0" y="101" width="27" height="1"/><rect x="39" y="101" width="82" height="1"/><rect x="0" y="102" width="27" height="1"/><rect x="39" y="102" width="83" height="1"/><rect x="0" y="103" width="27" height="1"/><rect x="39" y="103" width="84" height="1"/><rect x="0" y="104" width="27" height="1"/><rect x="39" y="104" width="85" height="1"/><rect x="0" y="105" width="27" height="1"/><rect x="39" y="105" width="86" height="1"/><rect x="0" y="106" width="27" height="1"/><rect x="39" y="106" width="87" height="1"/><rect x="0" y="107" width="27" height="1"/><rect x="39" y="107" width="88" height="1"/><rect x="0" y="108" width="27" height="1"/><rect x="39" y="108" width="89" height="1"/><rect x="0" y="109" width="27" height="1"/><rect x="39" y="109" width="89" height="1"/><rect x="0" y="110" width="27" height="1"/><rect x="39" y="110" width="90" height="1"/><rect x="0" y="111" width="27" height="1"/><rect x="39" y="111" width="91" height="1"/><rect x="0" y="112" width="27" height="1"/><rect x="39" y="112" width="92" height="1"/><rect x="0" y="113" width="27" height="1"/><rect x="39" y="113" width="92" height="1"/><rect x="0" y="114" width="27" height="1"/><rect x="39" y="114" width="93" height="1"/><rect x="0" y="115" width="27" height="1"/><rect x="39" y="115" width="30" height="1"/><rect x="85" y="115" width="47" height="1"/><rect x="0" y="116" width="27" height="1"/><rect x="39" y="116" width="30" height="1"/><rect x="91" y="116" width="42" height="1"/><rect x="0" y="117" width="27" height="1"/><rect x="39" y="117" width="30" height="1"/><rect x="93" y="117" width="41" height="1"/><rect x="0" y="118" width="27" height="1"/><rect x="39" y="118" width="30" height="1"/><rect x="96" y="118" width="38" height="1"/><rect x="0" y="119" width="27" height="1"/><rect x="39" y="119" width="30" height="1"/><rect x="97" y="119" width="38" height="1"/><rect x="0" y="120" width="27" height="1"/><rect x="39" y="120" width="30" height="1"/><rect x="99" y="120" width="36" height="1"/><rect x="0" y="121" width="27" height="1"/><rect x="39" y="121" width="30" height="1"/><rect x="100" y="121" width="36" height="1"/><rect x="0" y="122" width="27" height="1"/><rect x="39" y="122" width="30" height="1"/><rect x="101" y="122" width="35" height="1"/><rect x="0" y="123" width="27" height="1"/><rect x="39" y="123" width="30" height="1"/><rect x="103" y="123" width="33" height="1"/><rect x="0" y="124" width="27" height="1"/><rect x="39" y="124" width="30" height="1"/><rect x="104" y="124" width="33" height="1"/><rect x="0" y="125" width="27" height="1"/><rect x="39" y="125" width="30" height="1"/><rect x="105" y="125" width="32" height="1"/><rect x="0" y="126" width="27" height="1"/><rect x="39" y="126" width="30" height="1"/><rect x="105" y="126" width="32" height="1"/><rect x="0" y="127" width="27" height="1"/><rect x="39" y="127" width="30" height="1"/><rect x="106" y="127" width="32" height="1"/><rect x="0" y="128" width="27" height="1"/><rect x="39" y="128" width="30" height="1"/><rect x="107" y="128" width="31" height="1"/><rect x="0" y="129" width="27" height="1"/><rect x="39" y="129" width="30" height="1"/><rect x="107" y="129" width="31" height="1"/><rect x="0" y="130" width="27" height="1"/><rect x="39" y="130" width="30" height="1"/><rect x="108" y="130" width="31" height="1"/><rect x="0" y="131" width="27" height="1"/><rect x="39" y="131" width="30" height="1"/><rect x="108" y="131" width="31" height="1"/><rect x="0" y="132" width="27" height="1"/><rect x="39" y="132" width="30" height="1"/><rect x="109" y="132" width="30" height="1"/><rect x="0" y="133" width="27" height="1"/><rect x="39" y="133" width="30" height="1"/><rect x="109" y="133" width="30" height="1"/><rect x="0" y="134" width="27" height="1"/><rect x="39" y="134" width="30" height="1"/><rect x="110" y="134" width="29" height="1"/><rect x="0" y="135" width="27" height="1"/><rect x="39" y="135" width="30" height="1"/><rect x="110" y="135" width="30" height="1"/><rect x="0" y="136" width="27" height="1"/><rect x="39" y="136" width="30" height="1"/><rect x="110" y="136" width="30" height="1"/><rect x="0" y="137" width="27" height="1"/><rect x="39" y="137" width="30" height="1"/><rect x="111" y="137" width="29" height="1"/></g></svg>
+        <div class="brand-name">ZUNTNER</div>
+        <div class="brand-sub">365 Bittere Wahrheiten // Kein Mitleid</div>
+        <div class="live-roast-banner" id="banner-roast">
+            <span>REALITÄTS-CHECK:</span> Lade deine heutige Enttäuschung...
         </div>
     </header>
 
-    <!-- System Stats Dashboard -->
+    <!-- Statistik Dashboard -->
     <section class="stats-grid">
         <div class="stat-box">
-            <div class="stat-label">Gelöste Tage</div>
             <div class="stat-val" id="stat-solved">0 / 365</div>
+            <div class="stat-lbl">Wahrheiten ertragen</div>
         </div>
         <div class="stat-box">
-            <div class="stat-label">Fehlversuche</div>
             <div class="stat-val" id="stat-fails">0</div>
+            <div class="stat-lbl">Peinliche Fehlversuche</div>
         </div>
         <div class="stat-box">
-            <div class="stat-label">Restmotivation</div>
             <div class="stat-val">0,0 %</div>
+            <div class="stat-lbl">Rest-Motivation</div>
         </div>
         <div class="stat-box">
-            <div class="stat-label">Erfolgschance</div>
-            <div class="stat-val">KRITISCH</div>
+            <div class="stat-val" id="stat-remaining">365</div>
+            <div class="stat-lbl">Tage Rest-Elend</div>
         </div>
     </section>
 
-    <!-- Navigation -->
-    <nav class="day-nav">
-        <button class="nav-btn" onclick="changeDay(-1)">&#9664; Vorheriger Tag</button>
-        <div class="day-center">
-            <div class="day-badge">TAG <span id="day-number">1</span> / 365</div>
-            <div class="day-date-info" id="day-calendar-date">Kalendertag</div>
-        </div>
-        <button class="nav-btn" onclick="changeDay(1)">Nächster Tag &#9654;</button>
+    <!-- Tages-Navigation -->
+    <nav class="nav-bar">
+        <button class="btn-nav" onclick="changeDay(-1)">&#9664; Tag zurück</button>
+        <div class="nav-title">TAG <span id="day-num">1</span> / 365</div>
+        <button class="btn-nav" onclick="changeDay(1)">Tag vor &#9654;</button>
     </nav>
 
-    <!-- Main Terminal Content -->
-    <main class="main-card">
-        <!-- View 1: Riddle -->
-        <div id="riddle-view">
-            <div class="system-tag">Sicherheitsabfrage // Tages-Scherzfrage</div>
-            <div class="question-text" id="question-text">Lade Sicherheitsabfrage...</div>
+    <!-- Hauptbereich -->
+    <main class="terminal-card">
+        <!-- Ansicht 1: Scherzfrage -->
+        <div id="view-riddle">
+            <div class="badge">Zugangssperre // Tages-Scherzfrage</div>
+            <div class="question" id="question-text">Lade Frage...</div>
 
-            <div class="input-group">
-                <input type="text" id="answer-input" placeholder="Lösungswort hier eingeben..." onkeypress="if(event.key==='Enter') checkAnswer()">
-                <div class="btn-row">
-                    <button class="btn-primary" onclick="checkAnswer()">Wahrheit entsperren</button>
-                    <button class="btn-secondary" onclick="showHint()">Hinweis anfordern</button>
+            <div class="input-area">
+                <input type="text" id="answer-input" placeholder="Lösung eintippen (falls dein Hirn reicht)..." onkeypress="if(event.key==='Enter') checkAnswer()">
+                <div class="action-row">
+                    <button class="btn-main" onclick="checkAnswer()">Wahrheit freischalten</button>
+                    <button class="btn-alt" onclick="showHint()">Hinweis erbetteln</button>
                 </div>
             </div>
-            <div class="feedback-msg" id="feedback-text"></div>
+            <div class="feedback-msg" id="feedback-msg"></div>
         </div>
 
-        <!-- View 2: Solved Truth + Social Share Buttons -->
-        <div id="solved-view" class="hidden">
-            <div class="system-tag">Zugang gewährt // Bittere Wahrheit des Tages</div>
-            <div class="truth-box">
-                <div class="truth-text" id="truth-text"></div>
+        <!-- Ansicht 2: Gelöster Spruch + Social Media -->
+        <div id="view-solved" class="hidden">
+            <div class="badge">Zugang gewährt // Deine bittere Wahrheit</div>
+            <div class="truth-container">
+                <div class="truth-quote" id="truth-text"></div>
             </div>
 
-            <div class="social-section">
-                <div class="social-title">Diese Wahrheit auf Social Media teilen:</div>
-                <div class="social-grid">
-                    <a id="share-wa" class="social-btn" target="_blank" rel="noopener">
+            <div class="social-box">
+                <div class="social-heading">Dein Elend mit anderen teilen:</div>
+                <div class="social-buttons">
+                    <a id="btn-wa" class="soc-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24"><path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.77.46 3.49 1.34 5.01L2 22l5.13-1.34c1.47.8 3.13 1.22 4.9 1.22 5.52 0 10-4.48 10-10S17.55 2 12.03 2zm5.83 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
                         WhatsApp
                     </a>
-                    <a id="share-tg" class="social-btn" target="_blank" rel="noopener">
+                    <a id="btn-tg" class="soc-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24"><path d="M11.94 2C6.45 2 2 6.45 2 11.94c0 5.49 4.45 9.94 9.94 9.94 5.49 0 9.94-4.45 9.94-9.94C21.88 6.45 17.43 2 11.94 2zm4.88 6.8l-1.67 7.87c-.12.56-.45.7-.92.43l-2.54-1.87-1.22 1.18c-.14.14-.25.25-.51.25l.18-2.58 4.7-4.25c.2-.18-.05-.28-.32-.1l-5.81 3.66-2.5-.78c-.54-.17-.55-.54.11-.8l9.78-3.77c.45-.17.85.1.72.76z"/></svg>
                         Telegram
                     </a>
-                    <a id="share-x" class="social-btn" target="_blank" rel="noopener">
+                    <a id="btn-x" class="soc-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
                         X
                     </a>
-                    <a id="share-fb" class="social-btn" target="_blank" rel="noopener">
+                    <a id="btn-fb" class="soc-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
                         Facebook
                     </a>
-                    <button class="social-btn" onclick="copyForApp('Instagram')">
+                    <button class="soc-btn" onclick="copyShare('Instagram')">
                         <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
                         Instagram
                     </button>
-                    <button class="social-btn" onclick="copyForApp('TikTok')">
+                    <button class="soc-btn" onclick="copyShare('TikTok')">
                         <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
                         TikTok
                     </button>
-                    <a id="share-mail" class="social-btn">
+                    <a id="btn-mail" class="soc-btn">
                         <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         E-Mail
                     </a>
                 </div>
-                <div class="feedback-msg" id="copy-feedback"></div>
+                <div class="feedback-msg" id="copy-msg"></div>
             </div>
         </div>
 
-        <!-- View 3: Future Locked -->
-        <div id="locked-view" class="locked-box hidden">
-            <div class="system-tag">Zugang verweigert // Zukunft gesperrt</div>
-            <div class="question-text">Dieser Tag liegt in der Zukunft – genau wie deine angeblichen Erfolge. Komm morgen wieder.</div>
-            <div class="countdown" id="countdown-timer">00:00:00</div>
-            <button class="btn-primary" onclick="jumpToToday()">Zurück zum heutigen Elend</button>
+        <!-- Ansicht 3: Zukunftssperre -->
+        <div id="view-locked" class="hidden">
+            <div class="badge">Zukunft gesperrt // Zugriff verweigert</div>
+            <div class="question">Du scheiterst ja schon an der Gegenwart – die Zukunft bleibt bis Mitternacht dicht.</div>
+            <div class="countdown-display" id="countdown-clock">00:00:00</div>
+            <button class="btn-main" onclick="goToday()">Zurück zum heutigen Tag</button>
         </div>
     </main>
 
-    <!-- System Protocol & Info Box -->
-    <section class="protocol-card">
-        <div class="protocol-header">System-Protokoll &amp; Spielregeln</div>
-        <ul class="protocol-list">
-            <li><strong>365 Tage gnadenlose Realität:</strong> Jeden Tag wartet eine neue Scherzfrage auf dich. Erst nach der richtigen Antwort gibt das System die bittere Wahrheit frei.</li>
-            <li><strong>Keine Abkürzungen:</strong> Zukünftige Tage sind hart gesperrt. Du kannst deinem Schicksal nicht vorauseilen – warte bis Mitternacht auf die nächste Enttäuschung.</li>
-            <li><strong>Dauerhafte Speicherung:</strong> Dein Fortschritt und deine Fehlversuche werden lokal gespeichert, damit du jederzeit siehst, wie oft du gescheitert bist.</li>
+    <!-- System-Protokoll & Spielregeln -->
+    <section class="rules-card">
+        <h3>System-Protokoll // Bedingungen für dein Versagen</h3>
+        <ul>
+            <li>Jeden Kalendertag wird exakt eine neue Scherzfrage samt gnadenloser Wahrheit freigeschaltet.</li>
+            <li>Vorblättern in die Zukunft ist blockiert – du musst dein Elend Tag für Tag in Echtzeit absitzen.</li>
+            <li>Bereits ertragene Tage und deine peinlichen Fehlversuche werden dauerhaft in deinem Browser gespeichert.</li>
+            <li>Warnung: Dieses Terminal enthält 100 % schwarzen Humor und keinerlei Rücksicht auf dein zartes Ego.</li>
         </ul>
     </section>
 
-    <!-- PayPal Donation Box -->
-    <section class="paypal-card">
-        <div class="paypal-title">Freiwilliges Schmerzensgeld</div>
-        <div class="paypal-sub">Wenn dich die Wahrheit heute wieder eiskalt erwischt hat, unterstütze ZUNTNER via PayPal:</div>
-        <div class="paypal-buttons">
-            <a class="pp-btn" href="https://www.paypal.com/paypalme/fussballwm2018/1EUR" target="_blank" rel="noopener">1 €</a>
-            <a class="pp-btn" href="https://www.paypal.com/paypalme/fussballwm2018/3EUR" target="_blank" rel="noopener">3 €</a>
-            <a class="pp-btn" href="https://www.paypal.com/paypalme/fussballwm2018/5EUR" target="_blank" rel="noopener">5 €</a>
+    <!-- PayPal Schmerzensgeld -->
+    <section class="paypal-box">
+        <div class="paypal-head">Schmerzensgeld per PayPal dalassen</div>
+        <div class="paypal-desc">Hat dir die Wahrheit wehgetan? Dann zahl wenigstens freiwillig für deine Therapie:</div>
+        <div class="pp-presets">
+            <a class="pp-link" href="https://www.paypal.com/paypalme/fussballwm2018/1EUR" target="_blank" rel="noopener">1 €</a>
+            <a class="pp-link" href="https://www.paypal.com/paypalme/fussballwm2018/3EUR" target="_blank" rel="noopener">3 €</a>
+            <a class="pp-link" href="https://www.paypal.com/paypalme/fussballwm2018/5EUR" target="_blank" rel="noopener">5 €</a>
         </div>
-        <div class="custom-pp">
-            <input type="number" id="custom-amount" min="1" step="1" placeholder="Betrag €">
-            <button class="btn-secondary" onclick="donateCustom()">Freier Betrag</button>
+        <div class="pp-custom-row">
+            <input type="number" id="custom-pp-val" min="1" step="1" placeholder="Betrag in €">
+            <button class="btn-alt" onclick="payCustom()">Freier Betrag</button>
         </div>
     </section>
 </div>
 
 <script>
-    const headerQuotes = [
-        "Hoffnung ist nur der erste Schritt zur garantierten Enttäuschung.",
-        "Du bist einzigartig – genau wie acht Milliarden andere Menschen auch.",
-        "Jede Leiche auf dem Mount Everest war einmal eine extrem motivierte Person.",
-        "Licht am Ende des Tunnels? Meistens ist es nur der Gegenzug.",
-        "Gib niemals auf! Außer natürlich, es ist aussichtslos. So wie bei dir."
+    const daysData = [{"q": "Was wird immer größer, je mehr man davon wegnimmt?", "a": ["loch", "ein loch"], "h": "Man gräbt es in die Erde.", "t": "Du bist wie ein schwarzes Loch: Du saugst jedem im Raum die Lebensfreude aus, leistest selbst gar nichts und wunderst dich, warum dich niemand einlädt."}, {"q": "Welches Tier kann höher springen als ein Haus?", "a": ["alle", "jedes", "alle tiere", "jedes tier"], "h": "Häuser können nicht springen.", "t": "Selbst ein überfahrener Regenwurm hat bessere Karrierechancen als du in den nächsten zehn Jahren."}, {"q": "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", "a": ["name", "dein name", "mein name"], "h": "Man ruft dich damit.", "t": "Dein Name fällt im Freundeskreis eigentlich nur dann, wenn jemand ein abschreckendes Beispiel für verpasste Chancen braucht."}, {"q": "Was hat viele Zähne, kann aber nicht beißen?", "a": ["kamm", "ein kamm", "säge", "reißverschluss"], "h": "Liegt im Badezimmer.", "t": "Deine großen Lebenspläne sind wie ein zahnloser Dackel: Viel Gekläff, null Biss und am Ende pisst du dir selbst ans Bein."}, {"q": "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", "a": ["straße", "die straße", "strasse"], "h": "Autos fahren darauf.", "t": "Du trittst seit Jahren auf der Stelle, hast nichts erreicht und nennst diesen Stillstand auch noch stolz deine Persönlichkeit."}, {"q": "Was ist voll mit Löchern und hält trotzdem Wasser?", "a": ["schwamm", "ein schwamm"], "h": "Liegt an der Spüle.", "t": "Dein Lebenslauf hat mehr Löcher als ein vergammelter Schwamm, saugt aber leider nicht einmal einen Hauch von Kompetenz auf."}, {"q": "Welcher Hut passt auf keinen Kopf?", "a": ["fingerhut", "ein fingerhut"], "h": "Hilft beim Nähen.", "t": "Für deine großen Träume fehlt dir schlichtweg das geistige Format – da passt nicht einmal ein Fingerhut drauf."}, {"q": "Was wird nass, während es trocknet?", "a": ["handtuch", "ein handtuch", "badetuch"], "h": "Hängt im Bad.", "t": "Je mehr du dich im Leben abstrampelst, desto peinlicher gehst du vor allen anderen komplett unter."}, {"q": "Welche Frucht hat keine Kerne und wächst nicht auf Bäumen?", "a": ["ohrfeige", "eine ohrfeige"], "h": "Tut im Gesicht weh.", "t": "Das Leben schenkt dir keine süßen Früchte, sondern klatscht dir im Sekundentakt saftige Ohrfeigen ins Gesicht."}, {"q": "Was hat einen Hals, aber keinen Kopf?", "a": ["flasche", "eine flasche"], "h": "Man trinkt daraus.", "t": "Du hast zwar einen Kopf auf den Schultern, benutzt ihn aber seltener als eine leere Pfandflasche im Straßengraben."}, {"q": "Was läuft ohne Beine und fällt ohne Flügel?", "a": ["regen", "wasser", "schnee"], "h": "Kommt aus den Wolken.", "t": "Wenn es draußen Scheiße regnet, stehst du garantiert ohne Schirm, mit offenem Mund und fragst dich, wie das passieren konnte."}, {"q": "Welche Sprache spricht jeder auf der Welt?", "a": ["körpersprache", "lächeln", "weinen"], "h": "Ohne Worte.", "t": "Dein Gesicht spricht Bände – leider ist es ein grottenschlechter Roman über Mittelmäßigkeit ohne Happy End."}, {"q": "Was hat vier Beine, kann aber nicht laufen?", "a": ["tisch", "stuhl", "bett"], "h": "Steht im Zimmer.", "t": "Ein morscher Holztisch leistet an einem verregneten Dienstag mehr nützliche Arbeit als du in deinem gesamten bisherigen Leben."}, {"q": "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", "a": ["mount everest", "everest"], "h": "Er war schon immer da.", "t": "Du übersiehst das Offensichtliche selbst dann, wenn es dir nackt auf die Nase springt."}, {"q": "Was kann man brechen, ohne es anzufassen?", "a": ["versprechen", "ein versprechen", "herz", "schweigen"], "h": "Man gibt es jemandem.", "t": "Deine guten Vorsätze halten kürzer als deine Ausreden – und selbst die glaubt dir schon lange kein Mensch mehr."}, {"q": "Was hat ein Auge, kann aber nichts sehen?", "a": ["nadel", "nähnadel", "sturm", "hurrikan"], "h": "Man fädelt Garn ein.", "t": "Du bist komplett blind für deine eigene Unfähigkeit, aber ein Adlerauge, wenn es darum geht, anderen die Schuld zuzuschieben."}, {"q": "Welche Bank hat kein Geld?", "a": ["sandbank", "parkbank", "sitzbank"], "h": "Steht im Park oder im Meer.", "t": "Auf deinem Kontostand herrscht mehr gähnende Leere als zwischen deinen Ohren an einem Montagmorgen."}, {"q": "Was steigt hoch, kommt aber niemals wieder herunter?", "a": ["alter", "das alter", "dein alter"], "h": "Passiert an jedem Geburtstag.", "t": "Du wirst jedes Jahr älter, faltiger und anstrengender – aber kein einziges Stück weiser."}, {"q": "Was ist am Ende jedes Regenbogens?", "a": ["n", "der buchstabe n"], "h": "Schau auf das Wort selbst.", "t": "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Mahnung im Briefkasten."}, {"q": "Was muss man erst kaputtmachen, bevor man es benutzen kann?", "a": ["ei", "ein ei"], "h": "Kommt vom Huhn.", "t": "Alles, was du anfasst, geht sofort kaputt – nur benutzen kann es danach beim besten Willen niemand mehr."}, {"q": "Welcher Vogel legt keine Eier?", "a": ["männchen", "der hahn", "männliche vögel"], "h": "Biologie-Grundwissen.", "t": "Von dir erwartet sowieso niemand mehr, dass jemals irgendetwas Produktives oder Brauchbares dabei herauskommt."}, {"q": "Was wird kürzer, je länger man daran zieht?", "a": ["zigarette", "eine zigarette", "zigarre"], "h": "Raucher wissen es.", "t": "Deine Geduld, dein Talent und deine Erfolgsbilanz sind alle drei extrem kurz geraten."}, {"q": "Was hat Hände, kann aber nicht klatschen?", "a": ["uhr", "eine uhr"], "h": "Zeigt die Zeit.", "t": "Die Uhr tickt gnadenlos gegen dich und du schaust einfach nur dumm aus der Wäsche, während deine besten Jahre verpuffen."}, {"q": "Welches Meer hat kein Wasser?", "a": ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], "h": "Kein echtes Gewässer.", "t": "Deine Ausreden sind ein endloses Meer aus heißer Luft, in dem sogar deine letzten Unterstützer ertrinken."}, {"q": "Was gehört dir, aber du gibst es trotzdem ständig her?", "a": ["hand", "die hand"], "h": "Zur Begrüßung.", "t": "Du reichst anderen den kleinen Finger und merkst nicht einmal, dass dich trotzdem keiner freiwillig haben will."}, {"q": "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", "a": ["schuh", "schuhe"], "h": "Trägst du an den Füßen.", "t": "Du rennst den ganzen Tag hektisch im Kreis, erreichst nichts und bist am Abend einfach nur komplett ausgelatscht."}, {"q": "Welcher Ring ist nicht rund?", "a": ["boxring", "ringkampf"], "h": "Dort wird gekämpft.", "t": "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig flach auf den Brettern und zählst dich selbst aus."}, {"q": "Was kann man fangen, aber nicht werfen?", "a": ["erkältung", "eine erkältung", "schnupfen", "grippe"], "h": "Passiert im Winter.", "t": "Das Einzige, was du in deinem Leben zuverlässig einfängst, sind Enttäuschungen, Kilos und schlechte Laune."}, {"q": "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", "a": ["kohle", "holzkohle", "grillkohle"], "h": "Braucht man beim Grillen.", "t": "Deine Motivation glüht für exakt fünf Minuten auf und zerfällt danach sofort zu wertloser, kalter Asche."}, {"q": "Welcher Schlüssel öffnet kein Schloss?", "a": ["notenschlüssel", "schraubenschlüssel"], "h": "Gibt es in der Musik oder Werkstatt.", "t": "Für echten Erfolg fehlt dir nicht nur der Schlüssel – du stehst nicht einmal vor der richtigen Tür."}, {"q": "Was hat viele Blätter, ist aber kein Baum?", "a": ["buch", "ein buch", "heft"], "h": "Man liest darin.", "t": "Du bist ein offenes Buch – leider ein stinklangweiliges ohne Handlung, das niemand zu Ende lesen will."}, {"q": "Welche Maus frisst keinen Käse?", "a": ["computermaus", "die computermaus"], "h": "Liegt auf dem Schreibtisch.", "t": "Du klickst dich planlos durchs Internet, während andere draußen genau das Leben führen, von dem du nur träumst."}, {"q": "Was hat einen Rücken und vier Beine, kann aber nicht sitzen?", "a": ["stuhl", "ein stuhl"], "h": "Man setzt sich darauf.", "t": "Du hast weniger Rückgrat als ein billiger Plastik-Klappstuhl im Schlussverkauf."}, {"q": "Was fliegt ohne Flügel und weint ohne Augen?", "a": ["wolke", "eine wolke"], "h": "Schwebt am Himmel.", "t": "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und wenn man dich so anschaut, völlig zu Recht."}, {"q": "Welcher Baum hat keine Blätter und keine Wurzeln?", "a": ["stammbaum", "purzelbaum"], "h": "Macht man beim Turnen oder in der Familie.", "t": "In deinem Stammbaum war offenbar schon seit mehreren Generationen niemand mehr besonders hell."}, {"q": "Was wird größer, wenn man es auf den Kopf stellt?", "a": ["6", "die 6", "sechs"], "h": "Eine Zahl.", "t": "Egal wie du dein Leben drehst und wendest: Unter dem Strich bleibt es ein einziges Minusgeschäft."}, {"q": "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", "a": ["atem", "den atem", "luft"], "h": "Braucht man zum Leben.", "t": "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach drei Treppenstufen."}, {"q": "Welches Bett hat keine Matratze?", "a": ["flussbett", "blumenbett", "nagelbett"], "h": "Wasser fließt darin.", "t": "Wie man sich bettet, so liegt man – und du liegst ganz tief unten im Dreck und nennst es Komfortzone."}, {"q": "Was hat zwei Zeiger, aber keine Finger?", "a": ["uhr", "armbanduhr", "wanduhr"], "h": "Tickt.", "t": "Jedes Ticken der Uhr erinnert dich daran, wie viel Lebenszeit du schon wieder sinnlos verplempert hast."}, {"q": "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", "a": ["verstand", "den verstand", "zeit", "geduld"], "h": "Passiert, wenn man verrückt wird.", "t": "Was man nie besessen hat, kann man immerhin nicht verlieren – herzlichen Glückwunsch zu deinem Verstand!"}, {"q": "Was hat keine Füße, läuft aber trotzdem weg?", "a": ["zeit", "die zeit", "nase", "wasser"], "h": "Tickt unaufhörlich.", "t": "Selbst deine eigene Nase läuft lieber weg, als länger in deinem Gesicht bleiben zu müssen."}, {"q": "Welcher Arzt hilft keinem Kranken?", "a": ["dr. oetker", "oetker"], "h": "Macht Tiefkühlpizza.", "t": "Bei deinem Zustand hilft kein Arzt mehr – höchstens noch eine Tiefkühlpizza und ganz viel Verdrängung."}, {"q": "Was ist das Gegenteil von Reformhaus?", "a": ["reh hinterm haus"], "h": "Ein Wortspiel mit einem Waldtier.", "t": "Dein Humor ist so flach, dass selbst ein Teppich daneben wie ein Hochgebirge aussieht."}, {"q": "Wie nennt man einen Bumerang, der nicht zurückkommt?", "a": ["stock", "ein stock"], "h": "Liegt im Wald.", "t": "Du bist wie ein kaputter Bumerang: Man wirft dich weg und hofft inständig, dass du nie wieder auftauchst."}, {"q": "Was ist gelb und kann nicht schwimmen?", "a": ["bagger", "ein bagger"], "h": "Steht auf der Baustelle.", "t": "Und warum kann er nicht schwimmen? Weil er nur einen Arm hat – genau wie deine Erfolgschancen: völlig einseitig."}, {"q": "Was sitzt auf einem Baum und schreit Aha?", "a": ["uhus", "uhu mit sprachfehler"], "h": "Ein Nachtvogel.", "t": "Selbst ein verwirrter Uhu im Wald hat mehr Durchblick als du an deinen besten Tagen."}, {"q": "Was ist grün und rennt durch den Wald?", "a": ["rudel gurken", "gurke"], "h": "Ein Gemüse.", "t": "Du bist wie eine saure Gurke auf einer Party: Niemand hat dich eingeladen und jedem verdirbst du den Geschmack."}, {"q": "Was liegt am Strand und redet undeutlich?", "a": ["nuschel", "eine nuschel"], "h": "Ein Meeresbewohner.", "t": "Wenn du den Mund aufmachst, wünscht sich jeder sofort Ohropax und einen schnellen Fluchtweg."}, {"q": "Was ist weiß und stört beim Essen?", "a": ["lawine", "eine lawine"], "h": "Kommt im Winter vom Berg.", "t": "Deine bloße Anwesenheit am Tisch reicht schon aus, um jedem den Appetit zu verderben."}, {"q": "Was hat vier Räder und Fliegen?", "a": ["müllwagen", "ein müllwagen"], "h": "Holt den Abfall ab.", "t": "Der Müllwagen fährt jeden Morgen an deinem Haus vorbei – leider lässt er dich jedes Mal wieder stehen."}, {"q": "Welches Tier besteht aus zwei Buchstaben?", "a": ["kuh", "q"], "h": "Gibt Milch.", "t": "Selbst eine Kuh auf der Weide hat einen tieferen Blick in die Zukunft als du."}, {"q": "Was ist klein, grün und dreieckig?", "a": ["kleines grünes dreieck"], "h": "Geometrie.", "t": "Dein Horizont ist noch enger als ein spitzes Dreieck – da passt kein einziger neuer Gedanke rein."}, {"q": "Warum summen Bienen?", "a": ["text vergessen", "weil sie den text nicht kennen"], "h": "Sie kennen die Melodie.", "t": "Du summst auch den ganzen Tag vor dich hin, weil dir für echte Argumente schlicht der Text fehlt."}, {"q": "Was hängt an der Wand, macht tick-tack und wenn es runterfällt, ist die Uhr kaputt?", "a": ["uhr", "wanduhr"], "h": "Steht schon in der Frage.", "t": "Wenn du hinfällst, geht wenigstens nichts Wertvolles zu Bruch."}, {"q": "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", "a": ["pinguin", "ein pinguin"], "h": "Lebt am Südpol.", "t": "Du bist wie ein Pinguin in der Wüste: Völlig fehl am Platz, unbeholfen und kurz vor dem Hitzschlag."}, {"q": "Welcher Stuhl hat keine Beine?", "a": ["dachstuhl", "fahrstuhl", "rollstuhl"], "h": "Ganz oben am Haus.", "t": "Im Oberstübchen zieht es bei dir gewaltig durch den Dachstuhl."}, {"q": "Was macht Muh und hilft beim Anziehen?", "a": ["schuhlöffel", "kuh"], "h": "Ein Hilfsmittel für Schuhe.", "t": "Ohne fremde Hilfe bekommst du im Leben nicht einmal deine eigenen Schuhe unfallfrei zu."}, {"q": "Was ist rot und steht am Straßenrand?", "a": ["hagenutte", "hagebutte"], "h": "Ein Strauch.", "t": "Du stehst auch meistens nur am Rand herum und schaust zu, wie andere an dir vorbeiziehen."}, {"q": "Was ist durchsichtig und stinkt nach Wurm?", "a": ["vogelfurz", "furz"], "h": "Kommt aus dem Vogel.", "t": "Deine Ideen sind genauso: Man sieht sie nicht, sie bringen nichts und hinterlassen nur schlechte Luft."}, {"q": "Welche Katze hat keinen Schwanz?", "a": ["muskatnuss", "kater"], "h": "Ein Gewürz.", "t": "Du bist wie ein Kater am Sonntagmorgen: Niemand will dich sehen und alle bereuen den Abend davor."}, {"q": "Was wird immer größer, je mehr man davon wegnimmt?", "a": ["loch", "ein loch"], "h": "Man gräbt es in die Erde.", "t": "Dein Gesicht spricht Bände – leider ist es ein grottenschlechter Roman über Mittelmäßigkeit ohne Happy End."}, {"q": "Welches Tier kann höher springen als ein Haus?", "a": ["alle", "jedes", "alle tiere", "jedes tier"], "h": "Häuser können nicht springen.", "t": "Ein morscher Holztisch leistet an einem verregneten Dienstag mehr nützliche Arbeit als du in deinem gesamten bisherigen Leben."}, {"q": "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", "a": ["name", "dein name", "mein name"], "h": "Man ruft dich damit.", "t": "Du übersiehst das Offensichtliche selbst dann, wenn es dir nackt auf die Nase springt."}, {"q": "Was hat viele Zähne, kann aber nicht beißen?", "a": ["kamm", "ein kamm", "säge", "reißverschluss"], "h": "Liegt im Badezimmer.", "t": "Deine guten Vorsätze halten kürzer als deine Ausreden – und selbst die glaubt dir schon lange kein Mensch mehr."}, {"q": "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", "a": ["straße", "die straße", "strasse"], "h": "Autos fahren darauf.", "t": "Du bist komplett blind für deine eigene Unfähigkeit, aber ein Adlerauge, wenn es darum geht, anderen die Schuld zuzuschieben."}, {"q": "Was ist voll mit Löchern und hält trotzdem Wasser?", "a": ["schwamm", "ein schwamm"], "h": "Liegt an der Spüle.", "t": "Auf deinem Kontostand herrscht mehr gähnende Leere als zwischen deinen Ohren an einem Montagmorgen."}, {"q": "Welcher Hut passt auf keinen Kopf?", "a": ["fingerhut", "ein fingerhut"], "h": "Hilft beim Nähen.", "t": "Du wirst jedes Jahr älter, faltiger und anstrengender – aber kein einziges Stück weiser."}, {"q": "Was wird nass, während es trocknet?", "a": ["handtuch", "ein handtuch", "badetuch"], "h": "Hängt im Bad.", "t": "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Mahnung im Briefkasten."}, {"q": "Welche Frucht hat keine Kerne und wächst nicht auf Bäumen?", "a": ["ohrfeige", "eine ohrfeige"], "h": "Tut im Gesicht weh.", "t": "Alles, was du anfasst, geht sofort kaputt – nur benutzen kann es danach beim besten Willen niemand mehr."}, {"q": "Was hat einen Hals, aber keinen Kopf?", "a": ["flasche", "eine flasche"], "h": "Man trinkt daraus.", "t": "Von dir erwartet sowieso niemand mehr, dass jemals irgendetwas Produktives oder Brauchbares dabei herauskommt."}, {"q": "Was läuft ohne Beine und fällt ohne Flügel?", "a": ["regen", "wasser", "schnee"], "h": "Kommt aus den Wolken.", "t": "Deine Geduld, dein Talent und deine Erfolgsbilanz sind alle drei extrem kurz geraten."}, {"q": "Welche Sprache spricht jeder auf der Welt?", "a": ["körpersprache", "lächeln", "weinen"], "h": "Ohne Worte.", "t": "Die Uhr tickt gnadenlos gegen dich und du schaust einfach nur dumm aus der Wäsche, während deine besten Jahre verpuffen."}, {"q": "Was hat vier Beine, kann aber nicht laufen?", "a": ["tisch", "stuhl", "bett"], "h": "Steht im Zimmer.", "t": "Deine Ausreden sind ein endloses Meer aus heißer Luft, in dem sogar deine letzten Unterstützer ertrinken."}, {"q": "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", "a": ["mount everest", "everest"], "h": "Er war schon immer da.", "t": "Du reichst anderen den kleinen Finger und merkst nicht einmal, dass dich trotzdem keiner freiwillig haben will."}, {"q": "Was kann man brechen, ohne es anzufassen?", "a": ["versprechen", "ein versprechen", "herz", "schweigen"], "h": "Man gibt es jemandem.", "t": "Du rennst den ganzen Tag hektisch im Kreis, erreichst nichts und bist am Abend einfach nur komplett ausgelatscht."}, {"q": "Was hat ein Auge, kann aber nichts sehen?", "a": ["nadel", "nähnadel", "sturm", "hurrikan"], "h": "Man fädelt Garn ein.", "t": "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig flach auf den Brettern und zählst dich selbst aus."}, {"q": "Welche Bank hat kein Geld?", "a": ["sandbank", "parkbank", "sitzbank"], "h": "Steht im Park oder im Meer.", "t": "Das Einzige, was du in deinem Leben zuverlässig einfängst, sind Enttäuschungen, Kilos und schlechte Laune."}, {"q": "Was steigt hoch, kommt aber niemals wieder herunter?", "a": ["alter", "das alter", "dein alter"], "h": "Passiert an jedem Geburtstag.", "t": "Deine Motivation glüht für exakt fünf Minuten auf und zerfällt danach sofort zu wertloser, kalter Asche."}, {"q": "Was ist am Ende jedes Regenbogens?", "a": ["n", "der buchstabe n"], "h": "Schau auf das Wort selbst.", "t": "Für echten Erfolg fehlt dir nicht nur der Schlüssel – du stehst nicht einmal vor der richtigen Tür."}, {"q": "Was muss man erst kaputtmachen, bevor man es benutzen kann?", "a": ["ei", "ein ei"], "h": "Kommt vom Huhn.", "t": "Du bist ein offenes Buch – leider ein stinklangweiliges ohne Handlung, das niemand zu Ende lesen will."}, {"q": "Welcher Vogel legt keine Eier?", "a": ["männchen", "der hahn", "männliche vögel"], "h": "Biologie-Grundwissen.", "t": "Du klickst dich planlos durchs Internet, während andere draußen genau das Leben führen, von dem du nur träumst."}, {"q": "Was wird kürzer, je länger man daran zieht?", "a": ["zigarette", "eine zigarette", "zigarre"], "h": "Raucher wissen es.", "t": "Du hast weniger Rückgrat als ein billiger Plastik-Klappstuhl im Schlussverkauf."}, {"q": "Was hat Hände, kann aber nicht klatschen?", "a": ["uhr", "eine uhr"], "h": "Zeigt die Zeit.", "t": "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und wenn man dich so anschaut, völlig zu Recht."}, {"q": "Welches Meer hat kein Wasser?", "a": ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], "h": "Kein echtes Gewässer.", "t": "In deinem Stammbaum war offenbar schon seit mehreren Generationen niemand mehr besonders hell."}, {"q": "Was gehört dir, aber du gibst es trotzdem ständig her?", "a": ["hand", "die hand"], "h": "Zur Begrüßung.", "t": "Egal wie du dein Leben drehst und wendest: Unter dem Strich bleibt es ein einziges Minusgeschäft."}, {"q": "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", "a": ["schuh", "schuhe"], "h": "Trägst du an den Füßen.", "t": "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach drei Treppenstufen."}, {"q": "Welcher Ring ist nicht rund?", "a": ["boxring", "ringkampf"], "h": "Dort wird gekämpft.", "t": "Wie man sich bettet, so liegt man – und du liegst ganz tief unten im Dreck und nennst es Komfortzone."}, {"q": "Was kann man fangen, aber nicht werfen?", "a": ["erkältung", "eine erkältung", "schnupfen", "grippe"], "h": "Passiert im Winter.", "t": "Jedes Ticken der Uhr erinnert dich daran, wie viel Lebenszeit du schon wieder sinnlos verplempert hast."}, {"q": "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", "a": ["kohle", "holzkohle", "grillkohle"], "h": "Braucht man beim Grillen.", "t": "Was man nie besessen hat, kann man immerhin nicht verlieren – herzlichen Glückwunsch zu deinem Verstand!"}, {"q": "Welcher Schlüssel öffnet kein Schloss?", "a": ["notenschlüssel", "schraubenschlüssel"], "h": "Gibt es in der Musik oder Werkstatt.", "t": "Selbst deine eigene Nase läuft lieber weg, als länger in deinem Gesicht bleiben zu müssen."}, {"q": "Was hat viele Blätter, ist aber kein Baum?", "a": ["buch", "ein buch", "heft"], "h": "Man liest darin.", "t": "Bei deinem Zustand hilft kein Arzt mehr – höchstens noch eine Tiefkühlpizza und ganz viel Verdrängung."}, {"q": "Welche Maus frisst keinen Käse?", "a": ["computermaus", "die computermaus"], "h": "Liegt auf dem Schreibtisch.", "t": "Dein Humor ist so flach, dass selbst ein Teppich daneben wie ein Hochgebirge aussieht."}, {"q": "Was hat einen Rücken und vier Beine, kann aber nicht sitzen?", "a": ["stuhl", "ein stuhl"], "h": "Man setzt sich darauf.", "t": "Du bist wie ein kaputter Bumerang: Man wirft dich weg und hofft inständig, dass du nie wieder auftauchst."}, {"q": "Was fliegt ohne Flügel und weint ohne Augen?", "a": ["wolke", "eine wolke"], "h": "Schwebt am Himmel.", "t": "Und warum kann er nicht schwimmen? Weil er nur einen Arm hat – genau wie deine Erfolgschancen: völlig einseitig."}, {"q": "Welcher Baum hat keine Blätter und keine Wurzeln?", "a": ["stammbaum", "purzelbaum"], "h": "Macht man beim Turnen oder in der Familie.", "t": "Selbst ein verwirrter Uhu im Wald hat mehr Durchblick als du an deinen besten Tagen."}, {"q": "Was wird größer, wenn man es auf den Kopf stellt?", "a": ["6", "die 6", "sechs"], "h": "Eine Zahl.", "t": "Du bist wie eine saure Gurke auf einer Party: Niemand hat dich eingeladen und jedem verdirbst du den Geschmack."}, {"q": "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", "a": ["atem", "den atem", "luft"], "h": "Braucht man zum Leben.", "t": "Wenn du den Mund aufmachst, wünscht sich jeder sofort Ohropax und einen schnellen Fluchtweg."}, {"q": "Welches Bett hat keine Matratze?", "a": ["flussbett", "blumenbett", "nagelbett"], "h": "Wasser fließt darin.", "t": "Deine bloße Anwesenheit am Tisch reicht schon aus, um jedem den Appetit zu verderben."}, {"q": "Was hat zwei Zeiger, aber keine Finger?", "a": ["uhr", "armbanduhr", "wanduhr"], "h": "Tickt.", "t": "Der Müllwagen fährt jeden Morgen an deinem Haus vorbei – leider lässt er dich jedes Mal wieder stehen."}, {"q": "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", "a": ["verstand", "den verstand", "zeit", "geduld"], "h": "Passiert, wenn man verrückt wird.", "t": "Selbst eine Kuh auf der Weide hat einen tieferen Blick in die Zukunft als du."}, {"q": "Was hat keine Füße, läuft aber trotzdem weg?", "a": ["zeit", "die zeit", "nase", "wasser"], "h": "Tickt unaufhörlich.", "t": "Dein Horizont ist noch enger als ein spitzes Dreieck – da passt kein einziger neuer Gedanke rein."}, {"q": "Welcher Arzt hilft keinem Kranken?", "a": ["dr. oetker", "oetker"], "h": "Macht Tiefkühlpizza.", "t": "Du summst auch den ganzen Tag vor dich hin, weil dir für echte Argumente schlicht der Text fehlt."}, {"q": "Was ist das Gegenteil von Reformhaus?", "a": ["reh hinterm haus"], "h": "Ein Wortspiel mit einem Waldtier.", "t": "Wenn du hinfällst, geht wenigstens nichts Wertvolles zu Bruch."}, {"q": "Wie nennt man einen Bumerang, der nicht zurückkommt?", "a": ["stock", "ein stock"], "h": "Liegt im Wald.", "t": "Du bist wie ein Pinguin in der Wüste: Völlig fehl am Platz, unbeholfen und kurz vor dem Hitzschlag."}, {"q": "Was ist gelb und kann nicht schwimmen?", "a": ["bagger", "ein bagger"], "h": "Steht auf der Baustelle.", "t": "Im Oberstübchen zieht es bei dir gewaltig durch den Dachstuhl."}, {"q": "Was sitzt auf einem Baum und schreit Aha?", "a": ["uhus", "uhu mit sprachfehler"], "h": "Ein Nachtvogel.", "t": "Ohne fremde Hilfe bekommst du im Leben nicht einmal deine eigenen Schuhe unfallfrei zu."}, {"q": "Was ist grün und rennt durch den Wald?", "a": ["rudel gurken", "gurke"], "h": "Ein Gemüse.", "t": "Du stehst auch meistens nur am Rand herum und schaust zu, wie andere an dir vorbeiziehen."}, {"q": "Was liegt am Strand und redet undeutlich?", "a": ["nuschel", "eine nuschel"], "h": "Ein Meeresbewohner.", "t": "Deine Ideen sind genauso: Man sieht sie nicht, sie bringen nichts und hinterlassen nur schlechte Luft."}, {"q": "Was ist weiß und stört beim Essen?", "a": ["lawine", "eine lawine"], "h": "Kommt im Winter vom Berg.", "t": "Du bist wie ein Kater am Sonntagmorgen: Niemand will dich sehen und alle bereuen den Abend davor."}, {"q": "Was hat vier Räder und Fliegen?", "a": ["müllwagen", "ein müllwagen"], "h": "Holt den Abfall ab.", "t": "Du bist wie ein schwarzes Loch: Du saugst jedem im Raum die Lebensfreude aus, leistest selbst gar nichts und wunderst dich, warum dich niemand einlädt."}, {"q": "Welches Tier besteht aus zwei Buchstaben?", "a": ["kuh", "q"], "h": "Gibt Milch.", "t": "Selbst ein überfahrener Regenwurm hat bessere Karrierechancen als du in den nächsten zehn Jahren."}, {"q": "Was ist klein, grün und dreieckig?", "a": ["kleines grünes dreieck"], "h": "Geometrie.", "t": "Dein Name fällt im Freundeskreis eigentlich nur dann, wenn jemand ein abschreckendes Beispiel für verpasste Chancen braucht."}, {"q": "Warum summen Bienen?", "a": ["text vergessen", "weil sie den text nicht kennen"], "h": "Sie kennen die Melodie.", "t": "Deine großen Lebenspläne sind wie ein zahnloser Dackel: Viel Gekläff, null Biss und am Ende pisst du dir selbst ans Bein."}, {"q": "Was hängt an der Wand, macht tick-tack und wenn es runterfällt, ist die Uhr kaputt?", "a": ["uhr", "wanduhr"], "h": "Steht schon in der Frage.", "t": "Du trittst seit Jahren auf der Stelle, hast nichts erreicht und nennst diesen Stillstand auch noch stolz deine Persönlichkeit."}, {"q": "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", "a": ["pinguin", "ein pinguin"], "h": "Lebt am Südpol.", "t": "Dein Lebenslauf hat mehr Löcher als ein vergammelter Schwamm, saugt aber leider nicht einmal einen Hauch von Kompetenz auf."}, {"q": "Welcher Stuhl hat keine Beine?", "a": ["dachstuhl", "fahrstuhl", "rollstuhl"], "h": "Ganz oben am Haus.", "t": "Für deine großen Träume fehlt dir schlichtweg das geistige Format – da passt nicht einmal ein Fingerhut drauf."}, {"q": "Was macht Muh und hilft beim Anziehen?", "a": ["schuhlöffel", "kuh"], "h": "Ein Hilfsmittel für Schuhe.", "t": "Je mehr du dich im Leben abstrampelst, desto peinlicher gehst du vor allen anderen komplett unter."}, {"q": "Was ist rot und steht am Straßenrand?", "a": ["hagenutte", "hagebutte"], "h": "Ein Strauch.", "t": "Das Leben schenkt dir keine süßen Früchte, sondern klatscht dir im Sekundentakt saftige Ohrfeigen ins Gesicht."}, {"q": "Was ist durchsichtig und stinkt nach Wurm?", "a": ["vogelfurz", "furz"], "h": "Kommt aus dem Vogel.", "t": "Du hast zwar einen Kopf auf den Schultern, benutzt ihn aber seltener als eine leere Pfandflasche im Straßengraben."}, {"q": "Welche Katze hat keinen Schwanz?", "a": ["muskatnuss", "kater"], "h": "Ein Gewürz.", "t": "Wenn es draußen Scheiße regnet, stehst du garantiert ohne Schirm, mit offenem Mund und fragst dich, wie das passieren konnte."}, {"q": "Was wird immer größer, je mehr man davon wegnimmt?", "a": ["loch", "ein loch"], "h": "Man gräbt es in die Erde.", "t": "Die Uhr tickt gnadenlos gegen dich und du schaust einfach nur dumm aus der Wäsche, während deine besten Jahre verpuffen."}, {"q": "Welches Tier kann höher springen als ein Haus?", "a": ["alle", "jedes", "alle tiere", "jedes tier"], "h": "Häuser können nicht springen.", "t": "Deine Ausreden sind ein endloses Meer aus heißer Luft, in dem sogar deine letzten Unterstützer ertrinken."}, {"q": "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", "a": ["name", "dein name", "mein name"], "h": "Man ruft dich damit.", "t": "Du reichst anderen den kleinen Finger und merkst nicht einmal, dass dich trotzdem keiner freiwillig haben will."}, {"q": "Was hat viele Zähne, kann aber nicht beißen?", "a": ["kamm", "ein kamm", "säge", "reißverschluss"], "h": "Liegt im Badezimmer.", "t": "Du rennst den ganzen Tag hektisch im Kreis, erreichst nichts und bist am Abend einfach nur komplett ausgelatscht."}, {"q": "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", "a": ["straße", "die straße", "strasse"], "h": "Autos fahren darauf.", "t": "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig flach auf den Brettern und zählst dich selbst aus."}, {"q": "Was ist voll mit Löchern und hält trotzdem Wasser?", "a": ["schwamm", "ein schwamm"], "h": "Liegt an der Spüle.", "t": "Das Einzige, was du in deinem Leben zuverlässig einfängst, sind Enttäuschungen, Kilos und schlechte Laune."}, {"q": "Welcher Hut passt auf keinen Kopf?", "a": ["fingerhut", "ein fingerhut"], "h": "Hilft beim Nähen.", "t": "Deine Motivation glüht für exakt fünf Minuten auf und zerfällt danach sofort zu wertloser, kalter Asche."}, {"q": "Was wird nass, während es trocknet?", "a": ["handtuch", "ein handtuch", "badetuch"], "h": "Hängt im Bad.", "t": "Für echten Erfolg fehlt dir nicht nur der Schlüssel – du stehst nicht einmal vor der richtigen Tür."}, {"q": "Welche Frucht hat keine Kerne und wächst nicht auf Bäumen?", "a": ["ohrfeige", "eine ohrfeige"], "h": "Tut im Gesicht weh.", "t": "Du bist ein offenes Buch – leider ein stinklangweiliges ohne Handlung, das niemand zu Ende lesen will."}, {"q": "Was hat einen Hals, aber keinen Kopf?", "a": ["flasche", "eine flasche"], "h": "Man trinkt daraus.", "t": "Du klickst dich planlos durchs Internet, während andere draußen genau das Leben führen, von dem du nur träumst."}, {"q": "Was läuft ohne Beine und fällt ohne Flügel?", "a": ["regen", "wasser", "schnee"], "h": "Kommt aus den Wolken.", "t": "Du hast weniger Rückgrat als ein billiger Plastik-Klappstuhl im Schlussverkauf."}, {"q": "Welche Sprache spricht jeder auf der Welt?", "a": ["körpersprache", "lächeln", "weinen"], "h": "Ohne Worte.", "t": "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und wenn man dich so anschaut, völlig zu Recht."}, {"q": "Was hat vier Beine, kann aber nicht laufen?", "a": ["tisch", "stuhl", "bett"], "h": "Steht im Zimmer.", "t": "In deinem Stammbaum war offenbar schon seit mehreren Generationen niemand mehr besonders hell."}, {"q": "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", "a": ["mount everest", "everest"], "h": "Er war schon immer da.", "t": "Egal wie du dein Leben drehst und wendest: Unter dem Strich bleibt es ein einziges Minusgeschäft."}, {"q": "Was kann man brechen, ohne es anzufassen?", "a": ["versprechen", "ein versprechen", "herz", "schweigen"], "h": "Man gibt es jemandem.", "t": "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach drei Treppenstufen."}, {"q": "Was hat ein Auge, kann aber nichts sehen?", "a": ["nadel", "nähnadel", "sturm", "hurrikan"], "h": "Man fädelt Garn ein.", "t": "Wie man sich bettet, so liegt man – und du liegst ganz tief unten im Dreck und nennst es Komfortzone."}, {"q": "Welche Bank hat kein Geld?", "a": ["sandbank", "parkbank", "sitzbank"], "h": "Steht im Park oder im Meer.", "t": "Jedes Ticken der Uhr erinnert dich daran, wie viel Lebenszeit du schon wieder sinnlos verplempert hast."}, {"q": "Was steigt hoch, kommt aber niemals wieder herunter?", "a": ["alter", "das alter", "dein alter"], "h": "Passiert an jedem Geburtstag.", "t": "Was man nie besessen hat, kann man immerhin nicht verlieren – herzlichen Glückwunsch zu deinem Verstand!"}, {"q": "Was ist am Ende jedes Regenbogens?", "a": ["n", "der buchstabe n"], "h": "Schau auf das Wort selbst.", "t": "Selbst deine eigene Nase läuft lieber weg, als länger in deinem Gesicht bleiben zu müssen."}, {"q": "Was muss man erst kaputtmachen, bevor man es benutzen kann?", "a": ["ei", "ein ei"], "h": "Kommt vom Huhn.", "t": "Bei deinem Zustand hilft kein Arzt mehr – höchstens noch eine Tiefkühlpizza und ganz viel Verdrängung."}, {"q": "Welcher Vogel legt keine Eier?", "a": ["männchen", "der hahn", "männliche vögel"], "h": "Biologie-Grundwissen.", "t": "Dein Humor ist so flach, dass selbst ein Teppich daneben wie ein Hochgebirge aussieht."}, {"q": "Was wird kürzer, je länger man daran zieht?", "a": ["zigarette", "eine zigarette", "zigarre"], "h": "Raucher wissen es.", "t": "Du bist wie ein kaputter Bumerang: Man wirft dich weg und hofft inständig, dass du nie wieder auftauchst."}, {"q": "Was hat Hände, kann aber nicht klatschen?", "a": ["uhr", "eine uhr"], "h": "Zeigt die Zeit.", "t": "Und warum kann er nicht schwimmen? Weil er nur einen Arm hat – genau wie deine Erfolgschancen: völlig einseitig."}, {"q": "Welches Meer hat kein Wasser?", "a": ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], "h": "Kein echtes Gewässer.", "t": "Selbst ein verwirrter Uhu im Wald hat mehr Durchblick als du an deinen besten Tagen."}, {"q": "Was gehört dir, aber du gibst es trotzdem ständig her?", "a": ["hand", "die hand"], "h": "Zur Begrüßung.", "t": "Du bist wie eine saure Gurke auf einer Party: Niemand hat dich eingeladen und jedem verdirbst du den Geschmack."}, {"q": "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", "a": ["schuh", "schuhe"], "h": "Trägst du an den Füßen.", "t": "Wenn du den Mund aufmachst, wünscht sich jeder sofort Ohropax und einen schnellen Fluchtweg."}, {"q": "Welcher Ring ist nicht rund?", "a": ["boxring", "ringkampf"], "h": "Dort wird gekämpft.", "t": "Deine bloße Anwesenheit am Tisch reicht schon aus, um jedem den Appetit zu verderben."}, {"q": "Was kann man fangen, aber nicht werfen?", "a": ["erkältung", "eine erkältung", "schnupfen", "grippe"], "h": "Passiert im Winter.", "t": "Der Müllwagen fährt jeden Morgen an deinem Haus vorbei – leider lässt er dich jedes Mal wieder stehen."}, {"q": "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", "a": ["kohle", "holzkohle", "grillkohle"], "h": "Braucht man beim Grillen.", "t": "Selbst eine Kuh auf der Weide hat einen tieferen Blick in die Zukunft als du."}, {"q": "Welcher Schlüssel öffnet kein Schloss?", "a": ["notenschlüssel", "schraubenschlüssel"], "h": "Gibt es in der Musik oder Werkstatt.", "t": "Dein Horizont ist noch enger als ein spitzes Dreieck – da passt kein einziger neuer Gedanke rein."}, {"q": "Was hat viele Blätter, ist aber kein Baum?", "a": ["buch", "ein buch", "heft"], "h": "Man liest darin.", "t": "Du summst auch den ganzen Tag vor dich hin, weil dir für echte Argumente schlicht der Text fehlt."}, {"q": "Welche Maus frisst keinen Käse?", "a": ["computermaus", "die computermaus"], "h": "Liegt auf dem Schreibtisch.", "t": "Wenn du hinfällst, geht wenigstens nichts Wertvolles zu Bruch."}, {"q": "Was hat einen Rücken und vier Beine, kann aber nicht sitzen?", "a": ["stuhl", "ein stuhl"], "h": "Man setzt sich darauf.", "t": "Du bist wie ein Pinguin in der Wüste: Völlig fehl am Platz, unbeholfen und kurz vor dem Hitzschlag."}, {"q": "Was fliegt ohne Flügel und weint ohne Augen?", "a": ["wolke", "eine wolke"], "h": "Schwebt am Himmel.", "t": "Im Oberstübchen zieht es bei dir gewaltig durch den Dachstuhl."}, {"q": "Welcher Baum hat keine Blätter und keine Wurzeln?", "a": ["stammbaum", "purzelbaum"], "h": "Macht man beim Turnen oder in der Familie.", "t": "Ohne fremde Hilfe bekommst du im Leben nicht einmal deine eigenen Schuhe unfallfrei zu."}, {"q": "Was wird größer, wenn man es auf den Kopf stellt?", "a": ["6", "die 6", "sechs"], "h": "Eine Zahl.", "t": "Du stehst auch meistens nur am Rand herum und schaust zu, wie andere an dir vorbeiziehen."}, {"q": "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", "a": ["atem", "den atem", "luft"], "h": "Braucht man zum Leben.", "t": "Deine Ideen sind genauso: Man sieht sie nicht, sie bringen nichts und hinterlassen nur schlechte Luft."}, {"q": "Welches Bett hat keine Matratze?", "a": ["flussbett", "blumenbett", "nagelbett"], "h": "Wasser fließt darin.", "t": "Du bist wie ein Kater am Sonntagmorgen: Niemand will dich sehen und alle bereuen den Abend davor."}, {"q": "Was hat zwei Zeiger, aber keine Finger?", "a": ["uhr", "armbanduhr", "wanduhr"], "h": "Tickt.", "t": "Du bist wie ein schwarzes Loch: Du saugst jedem im Raum die Lebensfreude aus, leistest selbst gar nichts und wunderst dich, warum dich niemand einlädt."}, {"q": "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", "a": ["verstand", "den verstand", "zeit", "geduld"], "h": "Passiert, wenn man verrückt wird.", "t": "Selbst ein überfahrener Regenwurm hat bessere Karrierechancen als du in den nächsten zehn Jahren."}, {"q": "Was hat keine Füße, läuft aber trotzdem weg?", "a": ["zeit", "die zeit", "nase", "wasser"], "h": "Tickt unaufhörlich.", "t": "Dein Name fällt im Freundeskreis eigentlich nur dann, wenn jemand ein abschreckendes Beispiel für verpasste Chancen braucht."}, {"q": "Welcher Arzt hilft keinem Kranken?", "a": ["dr. oetker", "oetker"], "h": "Macht Tiefkühlpizza.", "t": "Deine großen Lebenspläne sind wie ein zahnloser Dackel: Viel Gekläff, null Biss und am Ende pisst du dir selbst ans Bein."}, {"q": "Was ist das Gegenteil von Reformhaus?", "a": ["reh hinterm haus"], "h": "Ein Wortspiel mit einem Waldtier.", "t": "Du trittst seit Jahren auf der Stelle, hast nichts erreicht und nennst diesen Stillstand auch noch stolz deine Persönlichkeit."}, {"q": "Wie nennt man einen Bumerang, der nicht zurückkommt?", "a": ["stock", "ein stock"], "h": "Liegt im Wald.", "t": "Dein Lebenslauf hat mehr Löcher als ein vergammelter Schwamm, saugt aber leider nicht einmal einen Hauch von Kompetenz auf."}, {"q": "Was ist gelb und kann nicht schwimmen?", "a": ["bagger", "ein bagger"], "h": "Steht auf der Baustelle.", "t": "Für deine großen Träume fehlt dir schlichtweg das geistige Format – da passt nicht einmal ein Fingerhut drauf."}, {"q": "Was sitzt auf einem Baum und schreit Aha?", "a": ["uhus", "uhu mit sprachfehler"], "h": "Ein Nachtvogel.", "t": "Je mehr du dich im Leben abstrampelst, desto peinlicher gehst du vor allen anderen komplett unter."}, {"q": "Was ist grün und rennt durch den Wald?", "a": ["rudel gurken", "gurke"], "h": "Ein Gemüse.", "t": "Das Leben schenkt dir keine süßen Früchte, sondern klatscht dir im Sekundentakt saftige Ohrfeigen ins Gesicht."}, {"q": "Was liegt am Strand und redet undeutlich?", "a": ["nuschel", "eine nuschel"], "h": "Ein Meeresbewohner.", "t": "Du hast zwar einen Kopf auf den Schultern, benutzt ihn aber seltener als eine leere Pfandflasche im Straßengraben."}, {"q": "Was ist weiß und stört beim Essen?", "a": ["lawine", "eine lawine"], "h": "Kommt im Winter vom Berg.", "t": "Wenn es draußen Scheiße regnet, stehst du garantiert ohne Schirm, mit offenem Mund und fragst dich, wie das passieren konnte."}, {"q": "Was hat vier Räder und Fliegen?", "a": ["müllwagen", "ein müllwagen"], "h": "Holt den Abfall ab.", "t": "Dein Gesicht spricht Bände – leider ist es ein grottenschlechter Roman über Mittelmäßigkeit ohne Happy End."}, {"q": "Welches Tier besteht aus zwei Buchstaben?", "a": ["kuh", "q"], "h": "Gibt Milch.", "t": "Ein morscher Holztisch leistet an einem verregneten Dienstag mehr nützliche Arbeit als du in deinem gesamten bisherigen Leben."}, {"q": "Was ist klein, grün und dreieckig?", "a": ["kleines grünes dreieck"], "h": "Geometrie.", "t": "Du übersiehst das Offensichtliche selbst dann, wenn es dir nackt auf die Nase springt."}, {"q": "Warum summen Bienen?", "a": ["text vergessen", "weil sie den text nicht kennen"], "h": "Sie kennen die Melodie.", "t": "Deine guten Vorsätze halten kürzer als deine Ausreden – und selbst die glaubt dir schon lange kein Mensch mehr."}, {"q": "Was hängt an der Wand, macht tick-tack und wenn es runterfällt, ist die Uhr kaputt?", "a": ["uhr", "wanduhr"], "h": "Steht schon in der Frage.", "t": "Du bist komplett blind für deine eigene Unfähigkeit, aber ein Adlerauge, wenn es darum geht, anderen die Schuld zuzuschieben."}, {"q": "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", "a": ["pinguin", "ein pinguin"], "h": "Lebt am Südpol.", "t": "Auf deinem Kontostand herrscht mehr gähnende Leere als zwischen deinen Ohren an einem Montagmorgen."}, {"q": "Welcher Stuhl hat keine Beine?", "a": ["dachstuhl", "fahrstuhl", "rollstuhl"], "h": "Ganz oben am Haus.", "t": "Du wirst jedes Jahr älter, faltiger und anstrengender – aber kein einziges Stück weiser."}, {"q": "Was macht Muh und hilft beim Anziehen?", "a": ["schuhlöffel", "kuh"], "h": "Ein Hilfsmittel für Schuhe.", "t": "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Mahnung im Briefkasten."}, {"q": "Was ist rot und steht am Straßenrand?", "a": ["hagenutte", "hagebutte"], "h": "Ein Strauch.", "t": "Alles, was du anfasst, geht sofort kaputt – nur benutzen kann es danach beim besten Willen niemand mehr."}, {"q": "Was ist durchsichtig und stinkt nach Wurm?", "a": ["vogelfurz", "furz"], "h": "Kommt aus dem Vogel.", "t": "Von dir erwartet sowieso niemand mehr, dass jemals irgendetwas Produktives oder Brauchbares dabei herauskommt."}, {"q": "Welche Katze hat keinen Schwanz?", "a": ["muskatnuss", "kater"], "h": "Ein Gewürz.", "t": "Deine Geduld, dein Talent und deine Erfolgsbilanz sind alle drei extrem kurz geraten."}, {"q": "Was wird immer größer, je mehr man davon wegnimmt?", "a": ["loch", "ein loch"], "h": "Man gräbt es in die Erde.", "t": "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und wenn man dich so anschaut, völlig zu Recht."}, {"q": "Welches Tier kann höher springen als ein Haus?", "a": ["alle", "jedes", "alle tiere", "jedes tier"], "h": "Häuser können nicht springen.", "t": "In deinem Stammbaum war offenbar schon seit mehreren Generationen niemand mehr besonders hell."}, {"q": "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", "a": ["name", "dein name", "mein name"], "h": "Man ruft dich damit.", "t": "Egal wie du dein Leben drehst und wendest: Unter dem Strich bleibt es ein einziges Minusgeschäft."}, {"q": "Was hat viele Zähne, kann aber nicht beißen?", "a": ["kamm", "ein kamm", "säge", "reißverschluss"], "h": "Liegt im Badezimmer.", "t": "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach drei Treppenstufen."}, {"q": "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", "a": ["straße", "die straße", "strasse"], "h": "Autos fahren darauf.", "t": "Wie man sich bettet, so liegt man – und du liegst ganz tief unten im Dreck und nennst es Komfortzone."}, {"q": "Was ist voll mit Löchern und hält trotzdem Wasser?", "a": ["schwamm", "ein schwamm"], "h": "Liegt an der Spüle.", "t": "Jedes Ticken der Uhr erinnert dich daran, wie viel Lebenszeit du schon wieder sinnlos verplempert hast."}, {"q": "Welcher Hut passt auf keinen Kopf?", "a": ["fingerhut", "ein fingerhut"], "h": "Hilft beim Nähen.", "t": "Was man nie besessen hat, kann man immerhin nicht verlieren – herzlichen Glückwunsch zu deinem Verstand!"}, {"q": "Was wird nass, während es trocknet?", "a": ["handtuch", "ein handtuch", "badetuch"], "h": "Hängt im Bad.", "t": "Selbst deine eigene Nase läuft lieber weg, als länger in deinem Gesicht bleiben zu müssen."}, {"q": "Welche Frucht hat keine Kerne und wächst nicht auf Bäumen?", "a": ["ohrfeige", "eine ohrfeige"], "h": "Tut im Gesicht weh.", "t": "Bei deinem Zustand hilft kein Arzt mehr – höchstens noch eine Tiefkühlpizza und ganz viel Verdrängung."}, {"q": "Was hat einen Hals, aber keinen Kopf?", "a": ["flasche", "eine flasche"], "h": "Man trinkt daraus.", "t": "Dein Humor ist so flach, dass selbst ein Teppich daneben wie ein Hochgebirge aussieht."}, {"q": "Was läuft ohne Beine und fällt ohne Flügel?", "a": ["regen", "wasser", "schnee"], "h": "Kommt aus den Wolken.", "t": "Du bist wie ein kaputter Bumerang: Man wirft dich weg und hofft inständig, dass du nie wieder auftauchst."}, {"q": "Welche Sprache spricht jeder auf der Welt?", "a": ["körpersprache", "lächeln", "weinen"], "h": "Ohne Worte.", "t": "Und warum kann er nicht schwimmen? Weil er nur einen Arm hat – genau wie deine Erfolgschancen: völlig einseitig."}, {"q": "Was hat vier Beine, kann aber nicht laufen?", "a": ["tisch", "stuhl", "bett"], "h": "Steht im Zimmer.", "t": "Selbst ein verwirrter Uhu im Wald hat mehr Durchblick als du an deinen besten Tagen."}, {"q": "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", "a": ["mount everest", "everest"], "h": "Er war schon immer da.", "t": "Du bist wie eine saure Gurke auf einer Party: Niemand hat dich eingeladen und jedem verdirbst du den Geschmack."}, {"q": "Was kann man brechen, ohne es anzufassen?", "a": ["versprechen", "ein versprechen", "herz", "schweigen"], "h": "Man gibt es jemandem.", "t": "Wenn du den Mund aufmachst, wünscht sich jeder sofort Ohropax und einen schnellen Fluchtweg."}, {"q": "Was hat ein Auge, kann aber nichts sehen?", "a": ["nadel", "nähnadel", "sturm", "hurrikan"], "h": "Man fädelt Garn ein.", "t": "Deine bloße Anwesenheit am Tisch reicht schon aus, um jedem den Appetit zu verderben."}, {"q": "Welche Bank hat kein Geld?", "a": ["sandbank", "parkbank", "sitzbank"], "h": "Steht im Park oder im Meer.", "t": "Der Müllwagen fährt jeden Morgen an deinem Haus vorbei – leider lässt er dich jedes Mal wieder stehen."}, {"q": "Was steigt hoch, kommt aber niemals wieder herunter?", "a": ["alter", "das alter", "dein alter"], "h": "Passiert an jedem Geburtstag.", "t": "Selbst eine Kuh auf der Weide hat einen tieferen Blick in die Zukunft als du."}, {"q": "Was ist am Ende jedes Regenbogens?", "a": ["n", "der buchstabe n"], "h": "Schau auf das Wort selbst.", "t": "Dein Horizont ist noch enger als ein spitzes Dreieck – da passt kein einziger neuer Gedanke rein."}, {"q": "Was muss man erst kaputtmachen, bevor man es benutzen kann?", "a": ["ei", "ein ei"], "h": "Kommt vom Huhn.", "t": "Du summst auch den ganzen Tag vor dich hin, weil dir für echte Argumente schlicht der Text fehlt."}, {"q": "Welcher Vogel legt keine Eier?", "a": ["männchen", "der hahn", "männliche vögel"], "h": "Biologie-Grundwissen.", "t": "Wenn du hinfällst, geht wenigstens nichts Wertvolles zu Bruch."}, {"q": "Was wird kürzer, je länger man daran zieht?", "a": ["zigarette", "eine zigarette", "zigarre"], "h": "Raucher wissen es.", "t": "Du bist wie ein Pinguin in der Wüste: Völlig fehl am Platz, unbeholfen und kurz vor dem Hitzschlag."}, {"q": "Was hat Hände, kann aber nicht klatschen?", "a": ["uhr", "eine uhr"], "h": "Zeigt die Zeit.", "t": "Im Oberstübchen zieht es bei dir gewaltig durch den Dachstuhl."}, {"q": "Welches Meer hat kein Wasser?", "a": ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], "h": "Kein echtes Gewässer.", "t": "Ohne fremde Hilfe bekommst du im Leben nicht einmal deine eigenen Schuhe unfallfrei zu."}, {"q": "Was gehört dir, aber du gibst es trotzdem ständig her?", "a": ["hand", "die hand"], "h": "Zur Begrüßung.", "t": "Du stehst auch meistens nur am Rand herum und schaust zu, wie andere an dir vorbeiziehen."}, {"q": "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", "a": ["schuh", "schuhe"], "h": "Trägst du an den Füßen.", "t": "Deine Ideen sind genauso: Man sieht sie nicht, sie bringen nichts und hinterlassen nur schlechte Luft."}, {"q": "Welcher Ring ist nicht rund?", "a": ["boxring", "ringkampf"], "h": "Dort wird gekämpft.", "t": "Du bist wie ein Kater am Sonntagmorgen: Niemand will dich sehen und alle bereuen den Abend davor."}, {"q": "Was kann man fangen, aber nicht werfen?", "a": ["erkältung", "eine erkältung", "schnupfen", "grippe"], "h": "Passiert im Winter.", "t": "Du bist wie ein schwarzes Loch: Du saugst jedem im Raum die Lebensfreude aus, leistest selbst gar nichts und wunderst dich, warum dich niemand einlädt."}, {"q": "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", "a": ["kohle", "holzkohle", "grillkohle"], "h": "Braucht man beim Grillen.", "t": "Selbst ein überfahrener Regenwurm hat bessere Karrierechancen als du in den nächsten zehn Jahren."}, {"q": "Welcher Schlüssel öffnet kein Schloss?", "a": ["notenschlüssel", "schraubenschlüssel"], "h": "Gibt es in der Musik oder Werkstatt.", "t": "Dein Name fällt im Freundeskreis eigentlich nur dann, wenn jemand ein abschreckendes Beispiel für verpasste Chancen braucht."}, {"q": "Was hat viele Blätter, ist aber kein Baum?", "a": ["buch", "ein buch", "heft"], "h": "Man liest darin.", "t": "Deine großen Lebenspläne sind wie ein zahnloser Dackel: Viel Gekläff, null Biss und am Ende pisst du dir selbst ans Bein."}, {"q": "Welche Maus frisst keinen Käse?", "a": ["computermaus", "die computermaus"], "h": "Liegt auf dem Schreibtisch.", "t": "Du trittst seit Jahren auf der Stelle, hast nichts erreicht und nennst diesen Stillstand auch noch stolz deine Persönlichkeit."}, {"q": "Was hat einen Rücken und vier Beine, kann aber nicht sitzen?", "a": ["stuhl", "ein stuhl"], "h": "Man setzt sich darauf.", "t": "Dein Lebenslauf hat mehr Löcher als ein vergammelter Schwamm, saugt aber leider nicht einmal einen Hauch von Kompetenz auf."}, {"q": "Was fliegt ohne Flügel und weint ohne Augen?", "a": ["wolke", "eine wolke"], "h": "Schwebt am Himmel.", "t": "Für deine großen Träume fehlt dir schlichtweg das geistige Format – da passt nicht einmal ein Fingerhut drauf."}, {"q": "Welcher Baum hat keine Blätter und keine Wurzeln?", "a": ["stammbaum", "purzelbaum"], "h": "Macht man beim Turnen oder in der Familie.", "t": "Je mehr du dich im Leben abstrampelst, desto peinlicher gehst du vor allen anderen komplett unter."}, {"q": "Was wird größer, wenn man es auf den Kopf stellt?", "a": ["6", "die 6", "sechs"], "h": "Eine Zahl.", "t": "Das Leben schenkt dir keine süßen Früchte, sondern klatscht dir im Sekundentakt saftige Ohrfeigen ins Gesicht."}, {"q": "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", "a": ["atem", "den atem", "luft"], "h": "Braucht man zum Leben.", "t": "Du hast zwar einen Kopf auf den Schultern, benutzt ihn aber seltener als eine leere Pfandflasche im Straßengraben."}, {"q": "Welches Bett hat keine Matratze?", "a": ["flussbett", "blumenbett", "nagelbett"], "h": "Wasser fließt darin.", "t": "Wenn es draußen Scheiße regnet, stehst du garantiert ohne Schirm, mit offenem Mund und fragst dich, wie das passieren konnte."}, {"q": "Was hat zwei Zeiger, aber keine Finger?", "a": ["uhr", "armbanduhr", "wanduhr"], "h": "Tickt.", "t": "Dein Gesicht spricht Bände – leider ist es ein grottenschlechter Roman über Mittelmäßigkeit ohne Happy End."}, {"q": "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", "a": ["verstand", "den verstand", "zeit", "geduld"], "h": "Passiert, wenn man verrückt wird.", "t": "Ein morscher Holztisch leistet an einem verregneten Dienstag mehr nützliche Arbeit als du in deinem gesamten bisherigen Leben."}, {"q": "Was hat keine Füße, läuft aber trotzdem weg?", "a": ["zeit", "die zeit", "nase", "wasser"], "h": "Tickt unaufhörlich.", "t": "Du übersiehst das Offensichtliche selbst dann, wenn es dir nackt auf die Nase springt."}, {"q": "Welcher Arzt hilft keinem Kranken?", "a": ["dr. oetker", "oetker"], "h": "Macht Tiefkühlpizza.", "t": "Deine guten Vorsätze halten kürzer als deine Ausreden – und selbst die glaubt dir schon lange kein Mensch mehr."}, {"q": "Was ist das Gegenteil von Reformhaus?", "a": ["reh hinterm haus"], "h": "Ein Wortspiel mit einem Waldtier.", "t": "Du bist komplett blind für deine eigene Unfähigkeit, aber ein Adlerauge, wenn es darum geht, anderen die Schuld zuzuschieben."}, {"q": "Wie nennt man einen Bumerang, der nicht zurückkommt?", "a": ["stock", "ein stock"], "h": "Liegt im Wald.", "t": "Auf deinem Kontostand herrscht mehr gähnende Leere als zwischen deinen Ohren an einem Montagmorgen."}, {"q": "Was ist gelb und kann nicht schwimmen?", "a": ["bagger", "ein bagger"], "h": "Steht auf der Baustelle.", "t": "Du wirst jedes Jahr älter, faltiger und anstrengender – aber kein einziges Stück weiser."}, {"q": "Was sitzt auf einem Baum und schreit Aha?", "a": ["uhus", "uhu mit sprachfehler"], "h": "Ein Nachtvogel.", "t": "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Mahnung im Briefkasten."}, {"q": "Was ist grün und rennt durch den Wald?", "a": ["rudel gurken", "gurke"], "h": "Ein Gemüse.", "t": "Alles, was du anfasst, geht sofort kaputt – nur benutzen kann es danach beim besten Willen niemand mehr."}, {"q": "Was liegt am Strand und redet undeutlich?", "a": ["nuschel", "eine nuschel"], "h": "Ein Meeresbewohner.", "t": "Von dir erwartet sowieso niemand mehr, dass jemals irgendetwas Produktives oder Brauchbares dabei herauskommt."}, {"q": "Was ist weiß und stört beim Essen?", "a": ["lawine", "eine lawine"], "h": "Kommt im Winter vom Berg.", "t": "Deine Geduld, dein Talent und deine Erfolgsbilanz sind alle drei extrem kurz geraten."}, {"q": "Was hat vier Räder und Fliegen?", "a": ["müllwagen", "ein müllwagen"], "h": "Holt den Abfall ab.", "t": "Die Uhr tickt gnadenlos gegen dich und du schaust einfach nur dumm aus der Wäsche, während deine besten Jahre verpuffen."}, {"q": "Welches Tier besteht aus zwei Buchstaben?", "a": ["kuh", "q"], "h": "Gibt Milch.", "t": "Deine Ausreden sind ein endloses Meer aus heißer Luft, in dem sogar deine letzten Unterstützer ertrinken."}, {"q": "Was ist klein, grün und dreieckig?", "a": ["kleines grünes dreieck"], "h": "Geometrie.", "t": "Du reichst anderen den kleinen Finger und merkst nicht einmal, dass dich trotzdem keiner freiwillig haben will."}, {"q": "Warum summen Bienen?", "a": ["text vergessen", "weil sie den text nicht kennen"], "h": "Sie kennen die Melodie.", "t": "Du rennst den ganzen Tag hektisch im Kreis, erreichst nichts und bist am Abend einfach nur komplett ausgelatscht."}, {"q": "Was hängt an der Wand, macht tick-tack und wenn es runterfällt, ist die Uhr kaputt?", "a": ["uhr", "wanduhr"], "h": "Steht schon in der Frage.", "t": "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig flach auf den Brettern und zählst dich selbst aus."}, {"q": "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", "a": ["pinguin", "ein pinguin"], "h": "Lebt am Südpol.", "t": "Das Einzige, was du in deinem Leben zuverlässig einfängst, sind Enttäuschungen, Kilos und schlechte Laune."}, {"q": "Welcher Stuhl hat keine Beine?", "a": ["dachstuhl", "fahrstuhl", "rollstuhl"], "h": "Ganz oben am Haus.", "t": "Deine Motivation glüht für exakt fünf Minuten auf und zerfällt danach sofort zu wertloser, kalter Asche."}, {"q": "Was macht Muh und hilft beim Anziehen?", "a": ["schuhlöffel", "kuh"], "h": "Ein Hilfsmittel für Schuhe.", "t": "Für echten Erfolg fehlt dir nicht nur der Schlüssel – du stehst nicht einmal vor der richtigen Tür."}, {"q": "Was ist rot und steht am Straßenrand?", "a": ["hagenutte", "hagebutte"], "h": "Ein Strauch.", "t": "Du bist ein offenes Buch – leider ein stinklangweiliges ohne Handlung, das niemand zu Ende lesen will."}, {"q": "Was ist durchsichtig und stinkt nach Wurm?", "a": ["vogelfurz", "furz"], "h": "Kommt aus dem Vogel.", "t": "Du klickst dich planlos durchs Internet, während andere draußen genau das Leben führen, von dem du nur träumst."}, {"q": "Welche Katze hat keinen Schwanz?", "a": ["muskatnuss", "kater"], "h": "Ein Gewürz.", "t": "Du hast weniger Rückgrat als ein billiger Plastik-Klappstuhl im Schlussverkauf."}, {"q": "Was wird immer größer, je mehr man davon wegnimmt?", "a": ["loch", "ein loch"], "h": "Man gräbt es in die Erde.", "t": "Und warum kann er nicht schwimmen? Weil er nur einen Arm hat – genau wie deine Erfolgschancen: völlig einseitig."}, {"q": "Welches Tier kann höher springen als ein Haus?", "a": ["alle", "jedes", "alle tiere", "jedes tier"], "h": "Häuser können nicht springen.", "t": "Selbst ein verwirrter Uhu im Wald hat mehr Durchblick als du an deinen besten Tagen."}, {"q": "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", "a": ["name", "dein name", "mein name"], "h": "Man ruft dich damit.", "t": "Du bist wie eine saure Gurke auf einer Party: Niemand hat dich eingeladen und jedem verdirbst du den Geschmack."}, {"q": "Was hat viele Zähne, kann aber nicht beißen?", "a": ["kamm", "ein kamm", "säge", "reißverschluss"], "h": "Liegt im Badezimmer.", "t": "Wenn du den Mund aufmachst, wünscht sich jeder sofort Ohropax und einen schnellen Fluchtweg."}, {"q": "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", "a": ["straße", "die straße", "strasse"], "h": "Autos fahren darauf.", "t": "Deine bloße Anwesenheit am Tisch reicht schon aus, um jedem den Appetit zu verderben."}, {"q": "Was ist voll mit Löchern und hält trotzdem Wasser?", "a": ["schwamm", "ein schwamm"], "h": "Liegt an der Spüle.", "t": "Der Müllwagen fährt jeden Morgen an deinem Haus vorbei – leider lässt er dich jedes Mal wieder stehen."}, {"q": "Welcher Hut passt auf keinen Kopf?", "a": ["fingerhut", "ein fingerhut"], "h": "Hilft beim Nähen.", "t": "Selbst eine Kuh auf der Weide hat einen tieferen Blick in die Zukunft als du."}, {"q": "Was wird nass, während es trocknet?", "a": ["handtuch", "ein handtuch", "badetuch"], "h": "Hängt im Bad.", "t": "Dein Horizont ist noch enger als ein spitzes Dreieck – da passt kein einziger neuer Gedanke rein."}, {"q": "Welche Frucht hat keine Kerne und wächst nicht auf Bäumen?", "a": ["ohrfeige", "eine ohrfeige"], "h": "Tut im Gesicht weh.", "t": "Du summst auch den ganzen Tag vor dich hin, weil dir für echte Argumente schlicht der Text fehlt."}, {"q": "Was hat einen Hals, aber keinen Kopf?", "a": ["flasche", "eine flasche"], "h": "Man trinkt daraus.", "t": "Wenn du hinfällst, geht wenigstens nichts Wertvolles zu Bruch."}, {"q": "Was läuft ohne Beine und fällt ohne Flügel?", "a": ["regen", "wasser", "schnee"], "h": "Kommt aus den Wolken.", "t": "Du bist wie ein Pinguin in der Wüste: Völlig fehl am Platz, unbeholfen und kurz vor dem Hitzschlag."}, {"q": "Welche Sprache spricht jeder auf der Welt?", "a": ["körpersprache", "lächeln", "weinen"], "h": "Ohne Worte.", "t": "Im Oberstübchen zieht es bei dir gewaltig durch den Dachstuhl."}, {"q": "Was hat vier Beine, kann aber nicht laufen?", "a": ["tisch", "stuhl", "bett"], "h": "Steht im Zimmer.", "t": "Ohne fremde Hilfe bekommst du im Leben nicht einmal deine eigenen Schuhe unfallfrei zu."}, {"q": "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", "a": ["mount everest", "everest"], "h": "Er war schon immer da.", "t": "Du stehst auch meistens nur am Rand herum und schaust zu, wie andere an dir vorbeiziehen."}, {"q": "Was kann man brechen, ohne es anzufassen?", "a": ["versprechen", "ein versprechen", "herz", "schweigen"], "h": "Man gibt es jemandem.", "t": "Deine Ideen sind genauso: Man sieht sie nicht, sie bringen nichts und hinterlassen nur schlechte Luft."}, {"q": "Was hat ein Auge, kann aber nichts sehen?", "a": ["nadel", "nähnadel", "sturm", "hurrikan"], "h": "Man fädelt Garn ein.", "t": "Du bist wie ein Kater am Sonntagmorgen: Niemand will dich sehen und alle bereuen den Abend davor."}, {"q": "Welche Bank hat kein Geld?", "a": ["sandbank", "parkbank", "sitzbank"], "h": "Steht im Park oder im Meer.", "t": "Du bist wie ein schwarzes Loch: Du saugst jedem im Raum die Lebensfreude aus, leistest selbst gar nichts und wunderst dich, warum dich niemand einlädt."}, {"q": "Was steigt hoch, kommt aber niemals wieder herunter?", "a": ["alter", "das alter", "dein alter"], "h": "Passiert an jedem Geburtstag.", "t": "Selbst ein überfahrener Regenwurm hat bessere Karrierechancen als du in den nächsten zehn Jahren."}, {"q": "Was ist am Ende jedes Regenbogens?", "a": ["n", "der buchstabe n"], "h": "Schau auf das Wort selbst.", "t": "Dein Name fällt im Freundeskreis eigentlich nur dann, wenn jemand ein abschreckendes Beispiel für verpasste Chancen braucht."}, {"q": "Was muss man erst kaputtmachen, bevor man es benutzen kann?", "a": ["ei", "ein ei"], "h": "Kommt vom Huhn.", "t": "Deine großen Lebenspläne sind wie ein zahnloser Dackel: Viel Gekläff, null Biss und am Ende pisst du dir selbst ans Bein."}, {"q": "Welcher Vogel legt keine Eier?", "a": ["männchen", "der hahn", "männliche vögel"], "h": "Biologie-Grundwissen.", "t": "Du trittst seit Jahren auf der Stelle, hast nichts erreicht und nennst diesen Stillstand auch noch stolz deine Persönlichkeit."}, {"q": "Was wird kürzer, je länger man daran zieht?", "a": ["zigarette", "eine zigarette", "zigarre"], "h": "Raucher wissen es.", "t": "Dein Lebenslauf hat mehr Löcher als ein vergammelter Schwamm, saugt aber leider nicht einmal einen Hauch von Kompetenz auf."}, {"q": "Was hat Hände, kann aber nicht klatschen?", "a": ["uhr", "eine uhr"], "h": "Zeigt die Zeit.", "t": "Für deine großen Träume fehlt dir schlichtweg das geistige Format – da passt nicht einmal ein Fingerhut drauf."}, {"q": "Welches Meer hat kein Wasser?", "a": ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], "h": "Kein echtes Gewässer.", "t": "Je mehr du dich im Leben abstrampelst, desto peinlicher gehst du vor allen anderen komplett unter."}, {"q": "Was gehört dir, aber du gibst es trotzdem ständig her?", "a": ["hand", "die hand"], "h": "Zur Begrüßung.", "t": "Das Leben schenkt dir keine süßen Früchte, sondern klatscht dir im Sekundentakt saftige Ohrfeigen ins Gesicht."}, {"q": "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", "a": ["schuh", "schuhe"], "h": "Trägst du an den Füßen.", "t": "Du hast zwar einen Kopf auf den Schultern, benutzt ihn aber seltener als eine leere Pfandflasche im Straßengraben."}, {"q": "Welcher Ring ist nicht rund?", "a": ["boxring", "ringkampf"], "h": "Dort wird gekämpft.", "t": "Wenn es draußen Scheiße regnet, stehst du garantiert ohne Schirm, mit offenem Mund und fragst dich, wie das passieren konnte."}, {"q": "Was kann man fangen, aber nicht werfen?", "a": ["erkältung", "eine erkältung", "schnupfen", "grippe"], "h": "Passiert im Winter.", "t": "Dein Gesicht spricht Bände – leider ist es ein grottenschlechter Roman über Mittelmäßigkeit ohne Happy End."}, {"q": "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", "a": ["kohle", "holzkohle", "grillkohle"], "h": "Braucht man beim Grillen.", "t": "Ein morscher Holztisch leistet an einem verregneten Dienstag mehr nützliche Arbeit als du in deinem gesamten bisherigen Leben."}, {"q": "Welcher Schlüssel öffnet kein Schloss?", "a": ["notenschlüssel", "schraubenschlüssel"], "h": "Gibt es in der Musik oder Werkstatt.", "t": "Du übersiehst das Offensichtliche selbst dann, wenn es dir nackt auf die Nase springt."}, {"q": "Was hat viele Blätter, ist aber kein Baum?", "a": ["buch", "ein buch", "heft"], "h": "Man liest darin.", "t": "Deine guten Vorsätze halten kürzer als deine Ausreden – und selbst die glaubt dir schon lange kein Mensch mehr."}, {"q": "Welche Maus frisst keinen Käse?", "a": ["computermaus", "die computermaus"], "h": "Liegt auf dem Schreibtisch.", "t": "Du bist komplett blind für deine eigene Unfähigkeit, aber ein Adlerauge, wenn es darum geht, anderen die Schuld zuzuschieben."}, {"q": "Was hat einen Rücken und vier Beine, kann aber nicht sitzen?", "a": ["stuhl", "ein stuhl"], "h": "Man setzt sich darauf.", "t": "Auf deinem Kontostand herrscht mehr gähnende Leere als zwischen deinen Ohren an einem Montagmorgen."}, {"q": "Was fliegt ohne Flügel und weint ohne Augen?", "a": ["wolke", "eine wolke"], "h": "Schwebt am Himmel.", "t": "Du wirst jedes Jahr älter, faltiger und anstrengender – aber kein einziges Stück weiser."}, {"q": "Welcher Baum hat keine Blätter und keine Wurzeln?", "a": ["stammbaum", "purzelbaum"], "h": "Macht man beim Turnen oder in der Familie.", "t": "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Mahnung im Briefkasten."}, {"q": "Was wird größer, wenn man es auf den Kopf stellt?", "a": ["6", "die 6", "sechs"], "h": "Eine Zahl.", "t": "Alles, was du anfasst, geht sofort kaputt – nur benutzen kann es danach beim besten Willen niemand mehr."}, {"q": "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", "a": ["atem", "den atem", "luft"], "h": "Braucht man zum Leben.", "t": "Von dir erwartet sowieso niemand mehr, dass jemals irgendetwas Produktives oder Brauchbares dabei herauskommt."}, {"q": "Welches Bett hat keine Matratze?", "a": ["flussbett", "blumenbett", "nagelbett"], "h": "Wasser fließt darin.", "t": "Deine Geduld, dein Talent und deine Erfolgsbilanz sind alle drei extrem kurz geraten."}, {"q": "Was hat zwei Zeiger, aber keine Finger?", "a": ["uhr", "armbanduhr", "wanduhr"], "h": "Tickt.", "t": "Die Uhr tickt gnadenlos gegen dich und du schaust einfach nur dumm aus der Wäsche, während deine besten Jahre verpuffen."}, {"q": "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", "a": ["verstand", "den verstand", "zeit", "geduld"], "h": "Passiert, wenn man verrückt wird.", "t": "Deine Ausreden sind ein endloses Meer aus heißer Luft, in dem sogar deine letzten Unterstützer ertrinken."}, {"q": "Was hat keine Füße, läuft aber trotzdem weg?", "a": ["zeit", "die zeit", "nase", "wasser"], "h": "Tickt unaufhörlich.", "t": "Du reichst anderen den kleinen Finger und merkst nicht einmal, dass dich trotzdem keiner freiwillig haben will."}, {"q": "Welcher Arzt hilft keinem Kranken?", "a": ["dr. oetker", "oetker"], "h": "Macht Tiefkühlpizza.", "t": "Du rennst den ganzen Tag hektisch im Kreis, erreichst nichts und bist am Abend einfach nur komplett ausgelatscht."}, {"q": "Was ist das Gegenteil von Reformhaus?", "a": ["reh hinterm haus"], "h": "Ein Wortspiel mit einem Waldtier.", "t": "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig flach auf den Brettern und zählst dich selbst aus."}, {"q": "Wie nennt man einen Bumerang, der nicht zurückkommt?", "a": ["stock", "ein stock"], "h": "Liegt im Wald.", "t": "Das Einzige, was du in deinem Leben zuverlässig einfängst, sind Enttäuschungen, Kilos und schlechte Laune."}, {"q": "Was ist gelb und kann nicht schwimmen?", "a": ["bagger", "ein bagger"], "h": "Steht auf der Baustelle.", "t": "Deine Motivation glüht für exakt fünf Minuten auf und zerfällt danach sofort zu wertloser, kalter Asche."}, {"q": "Was sitzt auf einem Baum und schreit Aha?", "a": ["uhus", "uhu mit sprachfehler"], "h": "Ein Nachtvogel.", "t": "Für echten Erfolg fehlt dir nicht nur der Schlüssel – du stehst nicht einmal vor der richtigen Tür."}, {"q": "Was ist grün und rennt durch den Wald?", "a": ["rudel gurken", "gurke"], "h": "Ein Gemüse.", "t": "Du bist ein offenes Buch – leider ein stinklangweiliges ohne Handlung, das niemand zu Ende lesen will."}, {"q": "Was liegt am Strand und redet undeutlich?", "a": ["nuschel", "eine nuschel"], "h": "Ein Meeresbewohner.", "t": "Du klickst dich planlos durchs Internet, während andere draußen genau das Leben führen, von dem du nur träumst."}, {"q": "Was ist weiß und stört beim Essen?", "a": ["lawine", "eine lawine"], "h": "Kommt im Winter vom Berg.", "t": "Du hast weniger Rückgrat als ein billiger Plastik-Klappstuhl im Schlussverkauf."}, {"q": "Was hat vier Räder und Fliegen?", "a": ["müllwagen", "ein müllwagen"], "h": "Holt den Abfall ab.", "t": "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und wenn man dich so anschaut, völlig zu Recht."}, {"q": "Welches Tier besteht aus zwei Buchstaben?", "a": ["kuh", "q"], "h": "Gibt Milch.", "t": "In deinem Stammbaum war offenbar schon seit mehreren Generationen niemand mehr besonders hell."}, {"q": "Was ist klein, grün und dreieckig?", "a": ["kleines grünes dreieck"], "h": "Geometrie.", "t": "Egal wie du dein Leben drehst und wendest: Unter dem Strich bleibt es ein einziges Minusgeschäft."}, {"q": "Warum summen Bienen?", "a": ["text vergessen", "weil sie den text nicht kennen"], "h": "Sie kennen die Melodie.", "t": "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach drei Treppenstufen."}, {"q": "Was hängt an der Wand, macht tick-tack und wenn es runterfällt, ist die Uhr kaputt?", "a": ["uhr", "wanduhr"], "h": "Steht schon in der Frage.", "t": "Wie man sich bettet, so liegt man – und du liegst ganz tief unten im Dreck und nennst es Komfortzone."}, {"q": "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", "a": ["pinguin", "ein pinguin"], "h": "Lebt am Südpol.", "t": "Jedes Ticken der Uhr erinnert dich daran, wie viel Lebenszeit du schon wieder sinnlos verplempert hast."}, {"q": "Welcher Stuhl hat keine Beine?", "a": ["dachstuhl", "fahrstuhl", "rollstuhl"], "h": "Ganz oben am Haus.", "t": "Was man nie besessen hat, kann man immerhin nicht verlieren – herzlichen Glückwunsch zu deinem Verstand!"}, {"q": "Was macht Muh und hilft beim Anziehen?", "a": ["schuhlöffel", "kuh"], "h": "Ein Hilfsmittel für Schuhe.", "t": "Selbst deine eigene Nase läuft lieber weg, als länger in deinem Gesicht bleiben zu müssen."}, {"q": "Was ist rot und steht am Straßenrand?", "a": ["hagenutte", "hagebutte"], "h": "Ein Strauch.", "t": "Bei deinem Zustand hilft kein Arzt mehr – höchstens noch eine Tiefkühlpizza und ganz viel Verdrängung."}, {"q": "Was ist durchsichtig und stinkt nach Wurm?", "a": ["vogelfurz", "furz"], "h": "Kommt aus dem Vogel.", "t": "Dein Humor ist so flach, dass selbst ein Teppich daneben wie ein Hochgebirge aussieht."}, {"q": "Welche Katze hat keinen Schwanz?", "a": ["muskatnuss", "kater"], "h": "Ein Gewürz.", "t": "Du bist wie ein kaputter Bumerang: Man wirft dich weg und hofft inständig, dass du nie wieder auftauchst."}, {"q": "Was wird immer größer, je mehr man davon wegnimmt?", "a": ["loch", "ein loch"], "h": "Man gräbt es in die Erde.", "t": "Im Oberstübchen zieht es bei dir gewaltig durch den Dachstuhl."}, {"q": "Welches Tier kann höher springen als ein Haus?", "a": ["alle", "jedes", "alle tiere", "jedes tier"], "h": "Häuser können nicht springen.", "t": "Ohne fremde Hilfe bekommst du im Leben nicht einmal deine eigenen Schuhe unfallfrei zu."}, {"q": "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", "a": ["name", "dein name", "mein name"], "h": "Man ruft dich damit.", "t": "Du stehst auch meistens nur am Rand herum und schaust zu, wie andere an dir vorbeiziehen."}, {"q": "Was hat viele Zähne, kann aber nicht beißen?", "a": ["kamm", "ein kamm", "säge", "reißverschluss"], "h": "Liegt im Badezimmer.", "t": "Deine Ideen sind genauso: Man sieht sie nicht, sie bringen nichts und hinterlassen nur schlechte Luft."}, {"q": "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", "a": ["straße", "die straße", "strasse"], "h": "Autos fahren darauf.", "t": "Du bist wie ein Kater am Sonntagmorgen: Niemand will dich sehen und alle bereuen den Abend davor."}, {"q": "Was ist voll mit Löchern und hält trotzdem Wasser?", "a": ["schwamm", "ein schwamm"], "h": "Liegt an der Spüle.", "t": "Du bist wie ein schwarzes Loch: Du saugst jedem im Raum die Lebensfreude aus, leistest selbst gar nichts und wunderst dich, warum dich niemand einlädt."}, {"q": "Welcher Hut passt auf keinen Kopf?", "a": ["fingerhut", "ein fingerhut"], "h": "Hilft beim Nähen.", "t": "Selbst ein überfahrener Regenwurm hat bessere Karrierechancen als du in den nächsten zehn Jahren."}, {"q": "Was wird nass, während es trocknet?", "a": ["handtuch", "ein handtuch", "badetuch"], "h": "Hängt im Bad.", "t": "Dein Name fällt im Freundeskreis eigentlich nur dann, wenn jemand ein abschreckendes Beispiel für verpasste Chancen braucht."}, {"q": "Welche Frucht hat keine Kerne und wächst nicht auf Bäumen?", "a": ["ohrfeige", "eine ohrfeige"], "h": "Tut im Gesicht weh.", "t": "Deine großen Lebenspläne sind wie ein zahnloser Dackel: Viel Gekläff, null Biss und am Ende pisst du dir selbst ans Bein."}, {"q": "Was hat einen Hals, aber keinen Kopf?", "a": ["flasche", "eine flasche"], "h": "Man trinkt daraus.", "t": "Du trittst seit Jahren auf der Stelle, hast nichts erreicht und nennst diesen Stillstand auch noch stolz deine Persönlichkeit."}, {"q": "Was läuft ohne Beine und fällt ohne Flügel?", "a": ["regen", "wasser", "schnee"], "h": "Kommt aus den Wolken.", "t": "Dein Lebenslauf hat mehr Löcher als ein vergammelter Schwamm, saugt aber leider nicht einmal einen Hauch von Kompetenz auf."}, {"q": "Welche Sprache spricht jeder auf der Welt?", "a": ["körpersprache", "lächeln", "weinen"], "h": "Ohne Worte.", "t": "Für deine großen Träume fehlt dir schlichtweg das geistige Format – da passt nicht einmal ein Fingerhut drauf."}, {"q": "Was hat vier Beine, kann aber nicht laufen?", "a": ["tisch", "stuhl", "bett"], "h": "Steht im Zimmer.", "t": "Je mehr du dich im Leben abstrampelst, desto peinlicher gehst du vor allen anderen komplett unter."}, {"q": "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", "a": ["mount everest", "everest"], "h": "Er war schon immer da.", "t": "Das Leben schenkt dir keine süßen Früchte, sondern klatscht dir im Sekundentakt saftige Ohrfeigen ins Gesicht."}, {"q": "Was kann man brechen, ohne es anzufassen?", "a": ["versprechen", "ein versprechen", "herz", "schweigen"], "h": "Man gibt es jemandem.", "t": "Du hast zwar einen Kopf auf den Schultern, benutzt ihn aber seltener als eine leere Pfandflasche im Straßengraben."}, {"q": "Was hat ein Auge, kann aber nichts sehen?", "a": ["nadel", "nähnadel", "sturm", "hurrikan"], "h": "Man fädelt Garn ein.", "t": "Wenn es draußen Scheiße regnet, stehst du garantiert ohne Schirm, mit offenem Mund und fragst dich, wie das passieren konnte."}, {"q": "Welche Bank hat kein Geld?", "a": ["sandbank", "parkbank", "sitzbank"], "h": "Steht im Park oder im Meer.", "t": "Dein Gesicht spricht Bände – leider ist es ein grottenschlechter Roman über Mittelmäßigkeit ohne Happy End."}, {"q": "Was steigt hoch, kommt aber niemals wieder herunter?", "a": ["alter", "das alter", "dein alter"], "h": "Passiert an jedem Geburtstag.", "t": "Ein morscher Holztisch leistet an einem verregneten Dienstag mehr nützliche Arbeit als du in deinem gesamten bisherigen Leben."}, {"q": "Was ist am Ende jedes Regenbogens?", "a": ["n", "der buchstabe n"], "h": "Schau auf das Wort selbst.", "t": "Du übersiehst das Offensichtliche selbst dann, wenn es dir nackt auf die Nase springt."}, {"q": "Was muss man erst kaputtmachen, bevor man es benutzen kann?", "a": ["ei", "ein ei"], "h": "Kommt vom Huhn.", "t": "Deine guten Vorsätze halten kürzer als deine Ausreden – und selbst die glaubt dir schon lange kein Mensch mehr."}, {"q": "Welcher Vogel legt keine Eier?", "a": ["männchen", "der hahn", "männliche vögel"], "h": "Biologie-Grundwissen.", "t": "Du bist komplett blind für deine eigene Unfähigkeit, aber ein Adlerauge, wenn es darum geht, anderen die Schuld zuzuschieben."}, {"q": "Was wird kürzer, je länger man daran zieht?", "a": ["zigarette", "eine zigarette", "zigarre"], "h": "Raucher wissen es.", "t": "Auf deinem Kontostand herrscht mehr gähnende Leere als zwischen deinen Ohren an einem Montagmorgen."}, {"q": "Was hat Hände, kann aber nicht klatschen?", "a": ["uhr", "eine uhr"], "h": "Zeigt die Zeit.", "t": "Du wirst jedes Jahr älter, faltiger und anstrengender – aber kein einziges Stück weiser."}, {"q": "Welches Meer hat kein Wasser?", "a": ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], "h": "Kein echtes Gewässer.", "t": "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Mahnung im Briefkasten."}, {"q": "Was gehört dir, aber du gibst es trotzdem ständig her?", "a": ["hand", "die hand"], "h": "Zur Begrüßung.", "t": "Alles, was du anfasst, geht sofort kaputt – nur benutzen kann es danach beim besten Willen niemand mehr."}, {"q": "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", "a": ["schuh", "schuhe"], "h": "Trägst du an den Füßen.", "t": "Von dir erwartet sowieso niemand mehr, dass jemals irgendetwas Produktives oder Brauchbares dabei herauskommt."}, {"q": "Welcher Ring ist nicht rund?", "a": ["boxring", "ringkampf"], "h": "Dort wird gekämpft.", "t": "Deine Geduld, dein Talent und deine Erfolgsbilanz sind alle drei extrem kurz geraten."}, {"q": "Was kann man fangen, aber nicht werfen?", "a": ["erkältung", "eine erkältung", "schnupfen", "grippe"], "h": "Passiert im Winter.", "t": "Die Uhr tickt gnadenlos gegen dich und du schaust einfach nur dumm aus der Wäsche, während deine besten Jahre verpuffen."}, {"q": "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", "a": ["kohle", "holzkohle", "grillkohle"], "h": "Braucht man beim Grillen.", "t": "Deine Ausreden sind ein endloses Meer aus heißer Luft, in dem sogar deine letzten Unterstützer ertrinken."}, {"q": "Welcher Schlüssel öffnet kein Schloss?", "a": ["notenschlüssel", "schraubenschlüssel"], "h": "Gibt es in der Musik oder Werkstatt.", "t": "Du reichst anderen den kleinen Finger und merkst nicht einmal, dass dich trotzdem keiner freiwillig haben will."}, {"q": "Was hat viele Blätter, ist aber kein Baum?", "a": ["buch", "ein buch", "heft"], "h": "Man liest darin.", "t": "Du rennst den ganzen Tag hektisch im Kreis, erreichst nichts und bist am Abend einfach nur komplett ausgelatscht."}, {"q": "Welche Maus frisst keinen Käse?", "a": ["computermaus", "die computermaus"], "h": "Liegt auf dem Schreibtisch.", "t": "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig flach auf den Brettern und zählst dich selbst aus."}, {"q": "Was hat einen Rücken und vier Beine, kann aber nicht sitzen?", "a": ["stuhl", "ein stuhl"], "h": "Man setzt sich darauf.", "t": "Das Einzige, was du in deinem Leben zuverlässig einfängst, sind Enttäuschungen, Kilos und schlechte Laune."}, {"q": "Was fliegt ohne Flügel und weint ohne Augen?", "a": ["wolke", "eine wolke"], "h": "Schwebt am Himmel.", "t": "Deine Motivation glüht für exakt fünf Minuten auf und zerfällt danach sofort zu wertloser, kalter Asche."}, {"q": "Welcher Baum hat keine Blätter und keine Wurzeln?", "a": ["stammbaum", "purzelbaum"], "h": "Macht man beim Turnen oder in der Familie.", "t": "Für echten Erfolg fehlt dir nicht nur der Schlüssel – du stehst nicht einmal vor der richtigen Tür."}, {"q": "Was wird größer, wenn man es auf den Kopf stellt?", "a": ["6", "die 6", "sechs"], "h": "Eine Zahl.", "t": "Du bist ein offenes Buch – leider ein stinklangweiliges ohne Handlung, das niemand zu Ende lesen will."}, {"q": "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", "a": ["atem", "den atem", "luft"], "h": "Braucht man zum Leben.", "t": "Du klickst dich planlos durchs Internet, während andere draußen genau das Leben führen, von dem du nur träumst."}, {"q": "Welches Bett hat keine Matratze?", "a": ["flussbett", "blumenbett", "nagelbett"], "h": "Wasser fließt darin.", "t": "Du hast weniger Rückgrat als ein billiger Plastik-Klappstuhl im Schlussverkauf."}, {"q": "Was hat zwei Zeiger, aber keine Finger?", "a": ["uhr", "armbanduhr", "wanduhr"], "h": "Tickt.", "t": "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und wenn man dich so anschaut, völlig zu Recht."}, {"q": "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", "a": ["verstand", "den verstand", "zeit", "geduld"], "h": "Passiert, wenn man verrückt wird.", "t": "In deinem Stammbaum war offenbar schon seit mehreren Generationen niemand mehr besonders hell."}, {"q": "Was hat keine Füße, läuft aber trotzdem weg?", "a": ["zeit", "die zeit", "nase", "wasser"], "h": "Tickt unaufhörlich.", "t": "Egal wie du dein Leben drehst und wendest: Unter dem Strich bleibt es ein einziges Minusgeschäft."}, {"q": "Welcher Arzt hilft keinem Kranken?", "a": ["dr. oetker", "oetker"], "h": "Macht Tiefkühlpizza.", "t": "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach drei Treppenstufen."}, {"q": "Was ist das Gegenteil von Reformhaus?", "a": ["reh hinterm haus"], "h": "Ein Wortspiel mit einem Waldtier.", "t": "Wie man sich bettet, so liegt man – und du liegst ganz tief unten im Dreck und nennst es Komfortzone."}, {"q": "Wie nennt man einen Bumerang, der nicht zurückkommt?", "a": ["stock", "ein stock"], "h": "Liegt im Wald.", "t": "Jedes Ticken der Uhr erinnert dich daran, wie viel Lebenszeit du schon wieder sinnlos verplempert hast."}, {"q": "Was ist gelb und kann nicht schwimmen?", "a": ["bagger", "ein bagger"], "h": "Steht auf der Baustelle.", "t": "Was man nie besessen hat, kann man immerhin nicht verlieren – herzlichen Glückwunsch zu deinem Verstand!"}, {"q": "Was sitzt auf einem Baum und schreit Aha?", "a": ["uhus", "uhu mit sprachfehler"], "h": "Ein Nachtvogel.", "t": "Selbst deine eigene Nase läuft lieber weg, als länger in deinem Gesicht bleiben zu müssen."}, {"q": "Was ist grün und rennt durch den Wald?", "a": ["rudel gurken", "gurke"], "h": "Ein Gemüse.", "t": "Bei deinem Zustand hilft kein Arzt mehr – höchstens noch eine Tiefkühlpizza und ganz viel Verdrängung."}, {"q": "Was liegt am Strand und redet undeutlich?", "a": ["nuschel", "eine nuschel"], "h": "Ein Meeresbewohner.", "t": "Dein Humor ist so flach, dass selbst ein Teppich daneben wie ein Hochgebirge aussieht."}, {"q": "Was ist weiß und stört beim Essen?", "a": ["lawine", "eine lawine"], "h": "Kommt im Winter vom Berg.", "t": "Du bist wie ein kaputter Bumerang: Man wirft dich weg und hofft inständig, dass du nie wieder auftauchst."}, {"q": "Was hat vier Räder und Fliegen?", "a": ["müllwagen", "ein müllwagen"], "h": "Holt den Abfall ab.", "t": "Und warum kann er nicht schwimmen? Weil er nur einen Arm hat – genau wie deine Erfolgschancen: völlig einseitig."}, {"q": "Welches Tier besteht aus zwei Buchstaben?", "a": ["kuh", "q"], "h": "Gibt Milch.", "t": "Selbst ein verwirrter Uhu im Wald hat mehr Durchblick als du an deinen besten Tagen."}, {"q": "Was ist klein, grün und dreieckig?", "a": ["kleines grünes dreieck"], "h": "Geometrie.", "t": "Du bist wie eine saure Gurke auf einer Party: Niemand hat dich eingeladen und jedem verdirbst du den Geschmack."}, {"q": "Warum summen Bienen?", "a": ["text vergessen", "weil sie den text nicht kennen"], "h": "Sie kennen die Melodie.", "t": "Wenn du den Mund aufmachst, wünscht sich jeder sofort Ohropax und einen schnellen Fluchtweg."}, {"q": "Was hängt an der Wand, macht tick-tack und wenn es runterfällt, ist die Uhr kaputt?", "a": ["uhr", "wanduhr"], "h": "Steht schon in der Frage.", "t": "Deine bloße Anwesenheit am Tisch reicht schon aus, um jedem den Appetit zu verderben."}, {"q": "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", "a": ["pinguin", "ein pinguin"], "h": "Lebt am Südpol.", "t": "Der Müllwagen fährt jeden Morgen an deinem Haus vorbei – leider lässt er dich jedes Mal wieder stehen."}, {"q": "Welcher Stuhl hat keine Beine?", "a": ["dachstuhl", "fahrstuhl", "rollstuhl"], "h": "Ganz oben am Haus.", "t": "Selbst eine Kuh auf der Weide hat einen tieferen Blick in die Zukunft als du."}, {"q": "Was macht Muh und hilft beim Anziehen?", "a": ["schuhlöffel", "kuh"], "h": "Ein Hilfsmittel für Schuhe.", "t": "Dein Horizont ist noch enger als ein spitzes Dreieck – da passt kein einziger neuer Gedanke rein."}, {"q": "Was ist rot und steht am Straßenrand?", "a": ["hagenutte", "hagebutte"], "h": "Ein Strauch.", "t": "Du summst auch den ganzen Tag vor dich hin, weil dir für echte Argumente schlicht der Text fehlt."}, {"q": "Was ist durchsichtig und stinkt nach Wurm?", "a": ["vogelfurz", "furz"], "h": "Kommt aus dem Vogel.", "t": "Wenn du hinfällst, geht wenigstens nichts Wertvolles zu Bruch."}, {"q": "Welche Katze hat keinen Schwanz?", "a": ["muskatnuss", "kater"], "h": "Ein Gewürz.", "t": "Du bist wie ein Pinguin in der Wüste: Völlig fehl am Platz, unbeholfen und kurz vor dem Hitzschlag."}, {"q": "Was wird immer größer, je mehr man davon wegnimmt?", "a": ["loch", "ein loch"], "h": "Man gräbt es in die Erde.", "t": "Für deine großen Träume fehlt dir schlichtweg das geistige Format – da passt nicht einmal ein Fingerhut drauf."}, {"q": "Welches Tier kann höher springen als ein Haus?", "a": ["alle", "jedes", "alle tiere", "jedes tier"], "h": "Häuser können nicht springen.", "t": "Je mehr du dich im Leben abstrampelst, desto peinlicher gehst du vor allen anderen komplett unter."}, {"q": "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", "a": ["name", "dein name", "mein name"], "h": "Man ruft dich damit.", "t": "Das Leben schenkt dir keine süßen Früchte, sondern klatscht dir im Sekundentakt saftige Ohrfeigen ins Gesicht."}, {"q": "Was hat viele Zähne, kann aber nicht beißen?", "a": ["kamm", "ein kamm", "säge", "reißverschluss"], "h": "Liegt im Badezimmer.", "t": "Du hast zwar einen Kopf auf den Schultern, benutzt ihn aber seltener als eine leere Pfandflasche im Straßengraben."}, {"q": "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", "a": ["straße", "die straße", "strasse"], "h": "Autos fahren darauf.", "t": "Wenn es draußen Scheiße regnet, stehst du garantiert ohne Schirm, mit offenem Mund und fragst dich, wie das passieren konnte."}];
+
+    const bannerRoasts = [
+        "Schön, dass du da bist – jetzt hat wenigstens jemand anderes den schlechtesten Tag des Jahres.",
+        "Dein Spiegel hat heute Morgen freiwillig gekündigt.",
+        "Erwarte nichts, dann wirst du heute vielleicht nur halb so sehr enttäuscht.",
+        "Andere schreiben Geschichte, du schreibst nicht einmal die richtige Antwort ins Feld.",
+        "Falls du heute auf ein Zeichen gewartet hast: Gib einfach auf."
     ];
 
-    const questionsPool = [
-        { q: "Was wird immer größer, je mehr man davon wegnimmt?", a: ["loch", "ein loch"], h: "Man gräbt es in die Erde." },
-        { q: "Welches Tier kann höher springen als ein Haus?", a: ["alle", "jedes", "alle tiere", "jedes tier"], h: "Häuser können nicht springen." },
-        { q: "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", a: ["name", "dein name", "mein name"], h: "Man ruft dich damit." },
-        { q: "Was hat viele Zähne, kann aber nicht beißen?", a: ["kamm", "ein kamm", "säge", "reißverschluss"], h: "Liegt im Badezimmer." },
-        { q: "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", a: ["straße", "die straße", "strasse"], h: "Autos fahren darauf." },
-        { q: "Was ist voll mit Löchern und hält trotzdem Wasser?", a: ["schwamm", "ein schwamm"], h: "Liegt an der Spüle." },
-        { q: "Welcher Hut passt auf keinen Kopf?", a: ["fingerhut", "ein fingerhut"], h: "Hilft beim Nähen." },
-        { q: "Was wird nass, während es trocknet?", a: ["handtuch", "ein handtuch", "badetuch"], h: "Hängt im Bad." },
-        { q: "Welche Frucht hat keine Kerne und wächst nicht auf Bäumen?", a: ["ohrfeige", "eine ohrfeige"], h: "Tut im Gesicht weh." },
-        { q: "Was hat einen Hals, aber keinen Kopf?", a: ["flasche", "eine flasche"], h: "Man trinkt daraus." },
-        { q: "Was läuft ohne Beine und fällt ohne Flügel?", a: ["regen", "wasser", "schnee"], h: "Kommt aus den Wolken." },
-        { q: "Welche Sprache spricht jeder auf der Welt?", a: ["körpersprache", "lächeln", "weinen"], h: "Ohne Worte." },
-        { q: "Was hat vier Beine, kann aber nicht laufen?", a: ["tisch", "stuhl", "bett"], h: "Steht im Zimmer." },
-        { q: "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", a: ["mount everest", "everest"], h: "Er war schon immer da." },
-        { q: "Was kann man brechen, ohne es anzufassen?", a: ["versprechen", "ein versprechen", "herz", "schweigen"], h: "Man gibt es jemandem." },
-        { q: "Was hat ein Auge, kann aber nichts sehen?", a: ["nadel", "nähnadel", "sturm", "hurrikan"], h: "Man fädelt Garn ein." },
-        { q: "Welche Bank hat kein Geld?", a: ["sandbank", "parkbank", "sitzbank"], h: "Steht im Park oder im Meer." },
-        { q: "Was steigt hoch, kommt aber niemals wieder herunter?", a: ["alter", "das alter", "dein alter"], h: "Passiert an jedem Geburtstag." },
-        { q: "Was ist am Ende jedes Regenbogens?", a: ["n", "der buchstabe n"], h: "Schau auf das Wort selbst." },
-        { q: "Was muss man erst kaputtmachen, bevor man es benutzen kann?", a: ["ei", "ein ei"], h: "Kommt vom Huhn." },
-        { q: "Welcher Vogel legt keine Eier?", a: ["männchen", "der hahn", "männliche vögel"], h: "Biologie-Grundwissen." },
-        { q: "Was wird kürzer, je länger man daran zieht?", a: ["zigarette", "eine zigarette", "zigarre"], h: "Raucher wissen es." },
-        { q: "Was hat Hände, kann aber nicht klatschen?", a: ["uhr", "eine uhr"], h: "Zeigt die Zeit." },
-        { q: "Welches Meer hat kein Wasser?", a: ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], h: "Kein echtes Gewässer." },
-        { q: "Was gehört dir, aber du gibst es trotzdem ständig her?", a: ["hand", "die hand"], h: "Zur Begrüßung." },
-        { q: "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", a: ["schuh", "schuhe"], h: "Trägst du an den Füßen." },
-        { q: "Welcher Ring ist nicht rund?", a: ["boxring", "ringkampf"], h: "Dort wird gekämpft." },
-        { q: "Was kann man fangen, aber nicht werfen?", a: ["erkältung", "eine erkältung", "schnupfen", "grippe"], h: "Passiert im Winter." },
-        { q: "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", a: ["kohle", "holzkohle", "grillkohle"], h: "Braucht man beim Grillen." },
-        { q: "Welcher Schlüssel öffnet kein Schloss?", a: ["notenschlüssel", "schraubenschlüssel"], h: "Gibt es in der Musik oder Werkstatt." },
-        { q: "Was hat viele Blätter, ist aber kein Baum?", a: ["buch", "ein buch", "heft"], h: "Man liest darin." },
-        { q: "Welche Maus frisst keinen Käse?", a: ["computermaus", "die computermaus"], h: "Liegt auf dem Schreibtisch." },
-        { q: "Was hat einen Rücken und vier Beine, kann aber nicht sitzen?", a: ["stuhl", "ein stuhl"], h: "Man setzt sich darauf." },
-        { q: "Was fliegt ohne Flügel und weint ohne Augen?", a: ["wolke", "eine wolke"], h: "Schwebt am Himmel." },
-        { q: "Welcher Baum hat keine Blätter und keine Wurzeln?", a: ["stammbaum", "purzelbaum"], h: "Macht man beim Turnen oder in der Familie." },
-        { q: "Was wird größer, wenn man es auf den Kopf stellt?", a: ["6", "die 6", "sechs"], h: "Eine Zahl." },
-        { q: "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", a: ["atem", "den atem", "luft"], h: "Braucht man zum Leben." },
-        { q: "Welches Bett hat keine Matratze?", a: ["flussbett", "blumenbett", "nagelbett"], h: "Wasser fließt darin." },
-        { q: "Was hat zwei Zeiger, aber keine Finger?", a: ["uhr", "armbanduhr", "wanduhr"], h: "Tickt." },
-        { q: "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", a: ["verstand", "den verstand", "zeit", "geduld"], h: "Passiert, wenn man verrückt wird." },
-        { q: "Welche Ente hat nur zwei Beine?", a: ["jede", "alle", "jede ente"], h: "Überleg mal genau." },
-        { q: "Was geht über das Wasser und wird dabei nicht nass?", a: ["schatten", "der schatten", "brücke", "sonnenstrahl"], h: "Folgt dir bei Sonne." },
-        { q: "Welcher Peter macht am meisten Lärm?", a: ["trompeter", "der trompeter"], h: "Spielt ein Blechblasinstrument." },
-        { q: "Was sitzt auf dem Baum und winkt?", a: ["huhu", "uhu"], h: "Ein Nachtvogel mit einem Buchstaben weniger." },
-        { q: "Welches Gemüse ist immer lustig?", a: ["kichererbse", "die kichererbse"], h: "Steckt schon im Namen." },
-        { q: "Was ist weiß und stört beim Essen?", a: ["lawine", "eine lawine"], h: "Kommt im Winter den Berg herunter." },
-        { q: "Welcher Tag ist der gefährlichste für U-Boote?", a: ["tag der offenen tür", "offene tür"], h: "Dann läuft Wasser rein." },
-        { q: "Was hat 13 Herzen, aber keine anderen Organe?", a: ["kartenspiel", "skatkarten", "pokerkarten"], h: "Liegt auf dem Spieltisch." },
-        { q: "Welches Wort wird kürzer, wenn man zwei Buchstaben anhängt?", a: ["kurz", "das wort kurz"], h: "Aus 'kurz' wird 'kürzer'." },
-        { q: "Was hat einen Kopf und einen Fuß, aber keinen Körper?", a: ["bett", "ein bett"], h: "Du schläfst darin." },
-        { q: "Was kann man nicht essen, obwohl es in der Pfanne liegt?", a: ["spiegelei", "verbranntes", "gar nichts", "deckel", "pfannenwender"], h: "Schau auf das Werkzeug zum Wenden." },
-        { q: "Welches Tier trägt seinen Panzer immer bei sich?", a: ["schildkröte", "die schildkröte", "schnecke"], h: "Sehr langsam unterwegs." },
-        { q: "Was wird immer dreckiger, je sauberer es etwas macht?", a: ["putzlappen", "lappen", "wischmopp", "schwamm"], h: "Liegt im Putzeimer." },
-        { q: "Welcher Stuhl hat keine Lehne und keine Beine?", a: ["dachstuhl", "fahrstuhl", "webstuhl"], h: "Ganz oben am Haus." },
-        { q: "Was kann durch Glas gehen, ohne es zu zerbrechen?", a: ["licht", "sonnenlicht", "blick"], h: "Scheint durchs Fenster." },
-        { q: "Welches Rad dreht sich beim Abbiegen am wenigsten?", a: ["reserverad", "ersatzrad"], h: "Liegt im Kofferraum." },
-        { q: "Was hat kein Fleisch, keine Federn, keine Schuppen und keine Knochen, hat aber trotzdem Finger und Daumen?", a: ["handschuh", "ein handschuh"], h: "Trägst du im Winter." },
-        { q: "Welches Schloss hat keinen Schlüssel?", a: ["luftschloss", "reißverschluss", "vorhängeschloss"], h: "Baut man in Gedanken." },
-        { q: "Was fällt ins Wasser und macht nicht platsch?", a: ["schatten", "ein schatten", "sonnenstrahl"], h: "Wiegt nichts." },
-        { q: "Welcher Bär wohnt am Nordpol?", a: ["eisbär", "der eisbär"], h: "Weißes Fell." },
-        { q: "Was hat Städte, aber keine Häuser; Wälder, aber keine Bäume; und Wasser, aber keine Fische?", a: ["landkarte", "eine landkarte", "weltkarte"], h: "Hilft bei der Orientierung." },
-        { q: "Welcher Nagel tut nicht weh, wenn man mit dem Hammer draufhaut?", a: ["fingernagel", "zehennagel", "eisennagel"], h: "Aus Metall." },
-        { q: "Was ist morgens vierbeinig, mittags zweibeinig und abends dreibeinig?", a: ["mensch", "der mensch"], h: "Das klassische Rätsel der Sphinx." },
-        { q: "Welches Huhn legt keine Eier?", a: ["suppenhuhn", "brathähnchen", "gummihuhn"], h: "Liegt schon in der Küche." },
-        { q: "Was hat einen Bart, aber kein Kinn?", a: ["schlüssel", "ein schlüssel"], h: "Steckt im Türschloss." },
-        { q: "Welche Birne kann man nicht essen?", a: ["glühbirne", "die glühbirne"], h: "Hängt an der Decke." },
-        { q: "Was kommt einmal in jeder Minute vor, zweimal in jedem Moment, aber kein einziges Mal in tausend Jahren?", a: ["m", "der buchstabe m"], h: "Achte auf die Buchstaben." },
-        { q: "Welcher Arzt operiert nicht?", a: ["zahnarzt", "tierarzt", "kinderarzt", "hausarzt"], h: "Schaut in den Mund." },
-        { q: "Was ist oben grün, unten rot und macht brumm-brumm?", a: ["frosch im mixer", "frosch"], h: "Ein sehr böser Klassiker." },
-        { q: "Welches Pferd frisst keinen Hafer?", a: ["seepferdchen", "schaukelpferd", "steckenpferd", "turnpferd"], h: "Lebt im Meer oder Kinderzimmer." }
+    const wrongMessages = [
+        "Falsch. Dein Gehirn macht heute wohl Brückentag.",
+        "Daneben. Selbst Raten funktioniert bei dir nicht.",
+        "Falsch! Es ist fast schon beeindruckend, wie konsequent du scheiterst.",
+        "Nein. Klick lieber auf Hinweis, bevor es noch peinlicher wird.",
+        "Falsch. Kein Wunder, dass dich niemand nach Rat fragt."
     ];
 
-    const truthsPool = [
-        "Du bist wie ein schwarzes Loch: Du ziehst allen um dich herum die Energie aus dem Körper und gibst nichts zurück.",
-        "Selbst ein Regenwurm hat bessere Aufstiegschancen als du in deinem aktuellen Leben.",
-        "Dein Name fällt meistens nur dann, wenn jemand ein schlechtes Beispiel braucht.",
-        "Deine Pläne sind wie ein zahnloser Tiger: Lautes Gebrüll, null Biss und am Ende lacht jeder darüber.",
-        "Du trittst seit Jahren auf der Stelle und nennst es trotzdem stolz deine persönliche Entwicklung.",
-        "Dein Lebenslauf hat mehr Löcher als ein Schwamm, saugt aber leider überhaupt keinen Erfolg auf.",
-        "Für deine großen Träume fehlt dir schlichtweg das passende Format im Oberstübchen.",
-        "Je mehr du dich anstrengst, desto mehr schwimmst du komplett unter.",
-        "Das Leben verteilt dir keine Süßigkeiten, sondern nur saftige Ohrfeigen im Sekundentakt.",
-        "Manche Menschen haben einen Kopf, benutzen ihn aber seltener als eine leere Pfandflasche.",
-        "Wenn es Pech regnet, stehst du garantiert ohne Schirm und mit offenem Mund draußen.",
-        "Dein Gesicht spricht Bände – leider ist es ein langweiliger Roman ohne Happy End.",
-        "Ein alter Holztisch leistet an einem Tag mehr nützliche Arbeit als du in einer ganzen Arbeitswoche.",
-        "Du übersiehst das Offensichtliche selbst dann, wenn es dir direkt auf den Kopf fällt.",
-        "Deine guten Vorsätze halten kürzer als ein Keks in der Kaffeepause.",
-        "Du bist blind für deine eigenen Fehler, aber ein Adlerauge für den kleinsten Makel bei anderen.",
-        "Auf deinem Kontostand herrscht mehr gähnende Leere als auf einer Parkbank im Schneesturm.",
-        "Du wirst jedes Jahr älter, aber kein bisschen weiser – nur teurer in der Instandhaltung.",
-        "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Mahnung.",
-        "Alles, was du anfasst, geht kaputt – nur benutzen kann es danach niemand mehr.",
-        "Von dir erwartet sowieso niemand mehr, dass jemals etwas Produktives dabei herauskommt.",
-        "Deine Geduld und dein Talent sind beide extrem kurz geraten.",
-        "Die Zeit läuft gnadenlos gegen dich und du schaust einfach nur dabei zu.",
-        "Deine Ausreden sind ein endloses Meer aus heißer Luft.",
-        "Du reichst anderen den kleinen Finger und merkst nicht, dass dich trotzdem keiner will.",
-        "Du rennst den ganzen Tag im Kreis und bist am Abend einfach nur komplett ausgelatscht.",
-        "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig auf den Brettern.",
-        "Das Einzige, was du zuverlässig einfängst, sind Enttäuschungen und schlechte Laune.",
-        "Deine Motivation glüht kurz auf und zerfällt sofort zu wertloser Asche.",
-        "Für den Erfolg fehlt dir schlichtweg der passende Schlüssel.",
-        "Du bist ein offenes Buch – leider ein ziemlich langweiliges ohne Handlung.",
-        "Du klickst dich durchs Leben, aber ein echter Fortschritt wird dabei nie heruntergeladen.",
-        "Du hast weniger Rückgrat als ein billiger Klappstuhl.",
-        "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und das völlig zu Recht.",
-        "In deinem Stammbaum war offenbar schon länger niemand mehr besonders hell.",
-        "Egal wie du es drehst und wendest: Es bleibt ein Minusgeschäft.",
-        "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach zwei Treppenstufen.",
-        "Wie man sich bettet, so liegt man – und du liegst ganz tief unten.",
-        "Jedes Ticken der Uhr erinnert dich daran, wie viel Zeit du schon verschwendet hast.",
-        "Was man nie besessen hat, kann man immerhin nicht verlieren – Glückwunsch zu deinem Verstand!",
-        "Wenn Dummheit wehtun würde, bräuchtest du rund um die Uhr Vollnarkose.",
-        "Du bist der lebende Beweis dafür, dass die Evolution manchmal auch den Rückwärtsgang einlegt.",
-        "Selbst deine Selbstgespräche sind so langweilig, dass du dir dabei selbst nicht zuhörst.",
-        "Du bist nicht vom Pech verfolgt – das Pech schämt sich eher, in deiner Nähe gesehen zu werden.",
-        "Wenn du einen Raum betrittst, sinkt der durchschnittliche IQ sofort spürbar ab.",
-        "Deine besten Jahre liegen schon hinter dir – und selbst die waren ziemlich unterdurchschnittlich.",
-        "Du hast für jede Lösung sofort das passende Problem parat.",
-        "Dein Schutzengel hat längst gekündigt und arbeitet jetzt lieber in der Hölle – da ist weniger los.",
-        "Du bist so nützlich wie ein Sonnenschirm im Keller.",
-        "Niemand ist vollkommen nutzlos – du dienst immerhin noch als abschreckendes Beispiel.",
-        "Wenn Arbeit ein Vergnügen wäre, würdest du sie trotzdem anderen überlassen.",
-        "Deine Gedanken sind wie Seifenblasen: Viel heiße Luft und nach zwei Sekunden platzt alles.",
-        "Du hast das Talent, selbst aus einer sicheren Sache noch eine Katastrophe zu basteln.",
-        "Wenn du heute nichts schaffst, ist das kein schlechter Tag – sondern dein ganz normaler Standard.",
-        "Die Messlatte liegt für dich schon auf dem Boden und du schaffst es trotzdem, darunter durchzukriechen.",
-        "Du bist wie eine Wolke: Wenn du verschwindest, wird es sofort ein schöner Tag.",
-        "Deine Ausstrahlung erinnert stark an ein ausgeschaltetes Testbild.",
-        "Es gibt immer jemanden, der es besser kann als du – und meistens ist es jeder andere.",
-        "Teamwork bedeutet für dich vor allem, dass andere deine Arbeit miterledigen.",
-        "Du bist der Grund, warum auf Shampooflaschen eine Gebrauchsanweisung steht.",
-        "Dein Potenzial ist so tief vergraben, dass nicht einmal ein Bagger es noch findet.",
-        "Du bist nicht faul – du bist nur hochgradig motiviert, absolut nichts zu tun.",
-        "Selbst dein Spiegelbild schaut morgens lieber weg.",
-        "Wenn du eine Idee hast, sollte man sofort das Gegenteil davon tun.",
-        "Dein Leben ist eine Komödie – leider sitzt niemand im Publikum, der noch lacht.",
-        "Du bist wie ein kaputter Bleistift: Völlig sinnlos.",
-        "Manche Menschen bringen Freude, wenn sie kommen – du bringst Freude, wenn du gehst.",
-        "Dein Gehirn hat offenbar dauerhaft Mittagspause.",
-        "Du bist der Beweis, dass man auch ohne nennenswerte Fähigkeiten irgendwie durchkommt.",
-        "Morgen wird alles besser – zumindest für die Leute, die dich dann nicht sehen müssen."
-    ];
-
-    // Map exactly 365 days without repeating the same question+truth pair
-    const totalDays = 365;
-    const daysData = [];
-    for (let i = 0; i < totalDays; i++) {
-        const qItem = questionsPool[i % questionsPool.length];
-        const tItem = truthsPool[(i * 3 + Math.floor(i / questionsPool.length)) % truthsPool.length];
-        daysData.push({
-            q: qItem.q,
-            a: qItem.a,
-            h: qItem.h,
-            t: tItem
-        });
-    }
-
-    function getTodayDayOfYear() {
+    function getTodayIndex() {
         const now = new Date();
         const start = new Date(now.getFullYear(), 0, 0);
         const diff = now - start;
         const oneDay = 1000 * 60 * 60 * 24;
-        let day = Math.floor(diff / oneDay);
-        if (day > 365) day = 365;
-        if (day < 1) day = 1;
-        return day;
+        let d = Math.floor(diff / oneDay);
+        if (d < 1) d = 1;
+        if (d > 365) d = 365;
+        return d;
     }
 
-    function getDateForDayOfYear(dayNum) {
-        const now = new Date();
-        const d = new Date(now.getFullYear(), 0, dayNum);
-        return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
-    }
-
-    const todayDay = getTodayDayOfYear();
+    const todayDay = getTodayIndex();
     let currentDay = todayDay;
-    let solvedDays = JSON.parse(localStorage.getItem("zuntner_solved_365") || "{}");
-    let failCount = parseInt(localStorage.getItem("zuntner_fails_365") || "0", 10);
+    let solvedMap = JSON.parse(localStorage.getItem("zuntner_solved_v7") || "{}");
+    let failCount = parseInt(localStorage.getItem("zuntner_fails_v7") || "0", 10);
+
+    function initHeader() {
+        const now = new Date();
+        document.getElementById("live-date").textContent = "DATUM: " + now.toLocaleDateString("de-DE");
+        const roast = bannerRoasts[Math.floor(Math.random() * bannerRoasts.length)];
+        document.getElementById("banner-roast").innerHTML = "<span>REALITÄTS-CHECK:</span> " + roast;
+    }
 
     function updateStats() {
-        const solvedCount = Object.keys(solvedDays).length;
-        document.getElementById("stat-solved").textContent = `${solvedCount} / 365`;
+        const solvedTotal = Object.keys(solvedMap).length;
+        document.getElementById("stat-solved").textContent = solvedTotal + " / 365";
         document.getElementById("stat-fails").textContent = failCount;
+        document.getElementById("stat-remaining").textContent = (365 - solvedTotal);
     }
 
-    function renderDay() {
-        document.getElementById("day-number").textContent = currentDay;
-        document.getElementById("day-calendar-date").textContent = getDateForDayOfYear(currentDay);
-        document.getElementById("feedback-text").textContent = "";
-        document.getElementById("copy-feedback").textContent = "";
+    function render() {
+        document.getElementById("day-num").textContent = currentDay;
+        document.getElementById("feedback-msg").textContent = "";
+        document.getElementById("copy-msg").textContent = "";
         document.getElementById("answer-input").value = "";
 
-        const riddleView = document.getElementById("riddle-view");
-        const solvedView = document.getElementById("solved-view");
-        const lockedView = document.getElementById("locked-view");
+        const vRiddle = document.getElementById("view-riddle");
+        const vSolved = document.getElementById("view-solved");
+        const vLocked = document.getElementById("view-locked");
 
-        riddleView.classList.add("hidden");
-        solvedView.classList.add("hidden");
-        lockedView.classList.add("hidden");
+        vRiddle.classList.add("hidden");
+        vSolved.classList.add("hidden");
+        vLocked.classList.add("hidden");
 
         if (currentDay > todayDay) {
-            lockedView.classList.remove("hidden");
+            vLocked.classList.remove("hidden");
             return;
         }
 
-        const entry = daysData[currentDay - 1];
-        if (solvedDays[currentDay]) {
-            showTruth(entry.t);
+        const item = daysData[currentDay - 1];
+        if (solvedMap[currentDay]) {
+            openTruth(item.t);
         } else {
-            document.getElementById("question-text").textContent = entry.q;
-            riddleView.classList.remove("hidden");
+            document.getElementById("question-text").textContent = item.q;
+            vRiddle.classList.remove("hidden");
         }
     }
 
     function checkAnswer() {
-        const userVal = document.getElementById("answer-input").value.trim().toLowerCase();
-        const entry = daysData[currentDay - 1];
-        const feedback = document.getElementById("feedback-text");
+        const val = document.getElementById("answer-input").value.trim().toLowerCase();
+        const item = daysData[currentDay - 1];
+        const fb = document.getElementById("feedback-msg");
 
-        if (!userVal) {
-            feedback.textContent = "Nichts eingeben ist auch eine Form von Versagen.";
+        if (!val) {
+            fb.textContent = "Gar nichts eintippen ist auch eine Form von Arbeitsverweigerung.";
             return;
         }
 
-        const isCorrect = entry.a.some(ans => userVal === ans || userVal.includes(ans));
-        if (isCorrect) {
-            solvedDays[currentDay] = true;
-            localStorage.setItem("zuntner_solved_365", JSON.stringify(solvedDays));
+        const ok = item.a.some(ans => val === ans || val.includes(ans));
+        if (ok) {
+            solvedMap[currentDay] = true;
+            localStorage.setItem("zuntner_solved_v7", JSON.stringify(solvedMap));
             updateStats();
-            showTruth(entry.t);
+            openTruth(item.t);
         } else {
             failCount++;
-            localStorage.setItem("zuntner_fails_365", String(failCount));
+            localStorage.setItem("zuntner_fails_v7", String(failCount));
             updateStats();
-            feedback.textContent = "Falsch. Wie von dir nicht anders zu erwarten war.";
+            fb.textContent = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
         }
     }
 
     function showHint() {
-        const entry = daysData[currentDay - 1];
-        document.getElementById("feedback-text").textContent = "Hinweis: " + entry.h;
+        const item = daysData[currentDay - 1];
+        document.getElementById("feedback-msg").textContent = "HINWEIS FÜR SCHWACHE NERVEN: " + item.h;
     }
 
-    function showTruth(truthText) {
-        document.getElementById("riddle-view").classList.add("hidden");
-        document.getElementById("solved-view").classList.remove("hidden");
-        document.getElementById("truth-text").textContent = "„" + truthText + "“";
+    function openTruth(text) {
+        document.getElementById("view-riddle").classList.add("hidden");
+        document.getElementById("view-solved").classList.remove("hidden");
+        document.getElementById("truth-text").textContent = "„" + text + "“";
 
-        const shareMsg = encodeURIComponent("ZUNTNER – Bittere Wahrheit (Tag " + currentDay + "/365): „" + truthText + "“");
-        document.getElementById("share-wa").href = "https://api.whatsapp.com/send?text=" + shareMsg;
-        document.getElementById("share-tg").href = "https://t.me/share/url?url=&text=" + shareMsg;
-        document.getElementById("share-x").href = "https://twitter.com/intent/tweet?text=" + shareMsg;
-        document.getElementById("share-fb").href = "https://www.facebook.com/sharer/sharer.php?quote=" + shareMsg;
-        document.getElementById("share-mail").href = "mailto:?subject=" + encodeURIComponent("ZUNTNER – Bittere Wahrheit") + "&body=" + shareMsg;
+        const msg = encodeURIComponent("ZUNTNER – Bittere Wahrheit (Tag " + currentDay + "/365): „" + text + "“");
+        document.getElementById("btn-wa").href = "https://api.whatsapp.com/send?text=" + msg;
+        document.getElementById("btn-tg").href = "https://t.me/share/url?url=&text=" + msg;
+        document.getElementById("btn-x").href = "https://twitter.com/intent/tweet?text=" + msg;
+        document.getElementById("btn-fb").href = "https://www.facebook.com/sharer/sharer.php?quote=" + msg;
+        document.getElementById("btn-mail").href = "mailto:?subject=" + encodeURIComponent("ZUNTNER – Bittere Wahrheit") + "&body=" + msg;
     }
 
-    function copyForApp(appName) {
-        const truth = document.getElementById("truth-text").textContent;
-        const fullText = "ZUNTNER – Bittere Wahrheit (Tag " + currentDay + "/365): " + truth;
-        navigator.clipboard.writeText(fullText).then(() => {
-            document.getElementById("copy-feedback").textContent = "Spruch kopiert! Jetzt direkt in " + appName + " einfügen.";
+    function copyShare(platform) {
+        const quote = document.getElementById("truth-text").textContent;
+        const full = "ZUNTNER – Bittere Wahrheit (Tag " + currentDay + "/365): " + quote;
+        navigator.clipboard.writeText(full).then(() => {
+            document.getElementById("copy-msg").textContent = "Spruch kopiert! Jetzt direkt in " + platform + " einfügen und angeben.";
         });
     }
 
-    function changeDay(step) {
-        let next = currentDay + step;
+    function changeDay(delta) {
+        let next = currentDay + delta;
         if (next < 1) next = 365;
         if (next > 365) next = 1;
         currentDay = next;
-        renderDay();
+        render();
     }
 
-    function jumpToToday() {
+    function goToday() {
         currentDay = todayDay;
-        renderDay();
+        render();
     }
 
-    function updateCountdown() {
+    function tickClock() {
         const now = new Date();
-        document.getElementById("live-date-display").textContent = "DATUM: " + now.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
-        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-        const diff = tomorrow - now;
-
-        const hrs = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
-        const mins = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, "0");
-        const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-
-        document.getElementById("countdown-timer").textContent = `${hrs}:${mins}:${secs}`;
+        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+        const diff = midnight - now;
+        const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+        const m = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+        document.getElementById("countdown-clock").textContent = h + ":" + m + ":" + s;
     }
 
-    function donateCustom() {
-        const val = document.getElementById("custom-amount").value;
-        if (!val || val <= 0) {
-            alert("Bitte gib einen gültigen Betrag ab 1 € ein.");
+    function payCustom() {
+        const amount = document.getElementById("custom-pp-val").value;
+        if (!amount || amount <= 0) {
+            alert("Gib gefälligst einen Betrag ab 1 € ein.");
             return;
         }
-        window.open("https://www.paypal.com/paypalme/fussballwm2018/" + val + "EUR", "_blank", "noopener");
+        window.open("https://www.paypal.com/paypalme/fussballwm2018/" + amount + "EUR", "_blank", "noopener");
     }
 
-    // Set initial header demotivation
-    document.getElementById("header-demotivation").textContent = headerQuotes[todayDay % headerQuotes.length];
-
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
+    initHeader();
     updateStats();
-    renderDay();
+    tickClock();
+    setInterval(tickClock, 1000);
+    render();
 </script>
 
 </body>
