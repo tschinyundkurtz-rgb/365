@@ -6,7 +6,7 @@
     <title>ZUNTNER – 365 Bittere Wahrheiten</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <style>
         @font-face {
             font-family: 'Sugo';
@@ -19,9 +19,8 @@
             --bg-black: #000000;
             --card-black: #0a0a0a;
             --neon-pink: #ff007f;
-            --neon-pink-hover: #ff3399;
             --text-white: #ffffff;
-            --text-muted: #e0e0e0;
+            --text-muted: #e5e5e5;
         }
 
         * {
@@ -59,9 +58,9 @@
         }
 
         .logo-svg {
-            width: 150px;
+            width: 140px;
             height: auto;
-            margin: 0 auto 10px;
+            margin: 0 auto 8px;
             display: block;
         }
 
@@ -82,7 +81,7 @@
         }
 
         .day-badge {
-            font-size: 1.7rem;
+            font-size: 1.75rem;
             color: var(--text-white);
             text-align: center;
         }
@@ -97,7 +96,7 @@
             border: 2px solid var(--neon-pink);
             padding: 8px 16px;
             font-family: inherit;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             cursor: pointer;
             text-transform: uppercase;
             transition: 0.2s;
@@ -120,7 +119,7 @@
             display: inline-block;
             background-color: var(--neon-pink);
             color: var(--bg-black);
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             font-weight: bold;
             padding: 4px 14px;
             margin-bottom: 16px;
@@ -128,7 +127,7 @@
         }
 
         .question-text {
-            font-size: 1.9rem;
+            font-size: 1.85rem;
             line-height: 1.3;
             color: var(--text-white);
             margin-bottom: 22px;
@@ -213,7 +212,7 @@
         }
 
         .truth-box {
-            margin-top: 10px;
+            margin-top: 16px;
             padding: 24px 18px;
             border: 3px solid var(--text-white);
             background-color: #110009;
@@ -234,7 +233,7 @@
         }
 
         .social-title {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             color: var(--neon-pink);
             margin-bottom: 12px;
             text-transform: uppercase;
@@ -292,7 +291,7 @@
         }
 
         .paypal-title {
-            font-size: 1.6rem;
+            font-size: 1.65rem;
             color: var(--text-white);
             margin-bottom: 6px;
         }
@@ -447,59 +446,225 @@
 </div>
 
 <script>
-    const baseEntries = [
-        { q: "Was wird immer größer, je mehr man davon wegnimmt?", a: ["loch", "ein loch"], h: "Man gräbt es in die Erde.", t: "Du bist wie ein schwarzes Loch: Du ziehst allen um dich herum die Energie aus dem Körper und gibst nichts zurück." },
-        { q: "Welches Tier kann höher springen als ein Haus?", a: ["alle", "jedes", "alle tiere", "jedes tier"], h: "Häuser können nicht springen.", t: "Selbst ein Regenwurm hat bessere Aufstiegschancen als du in deinem aktuellen Leben." },
-        { q: "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", a: ["name", "dein name", "mein name"], h: "Man ruft dich damit.", t: "Dein Name fällt meistens nur dann, wenn jemand ein schlechtes Beispiel braucht." },
-        { q: "Was hat viele Zähne, kann aber nicht beißen?", a: ["kamm", "ein kamm", "säge", "reißverschluss"], h: "Liegt im Badezimmer.", t: "Deine Pläne sind wie ein zahnloser Tiger: Lautes Gebrüll, null Biss und am Ende lacht jeder darüber." },
-        { q: "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", a: ["straße", "die straße", "strasse"], h: "Autos fahren darauf.", t: "Du trittst seit Jahren auf der Stelle und nennst es trotzdem stolz deine persönliche Entwicklung." },
-        { q: "Was ist voll mit Löchern und hält trotzdem Wasser?", a: ["schwamm", "ein schwamm"], h: "Liegt an der Spüle.", t: "Dein Lebenslauf hat mehr Löcher als ein Schwamm, saugt aber leider überhaupt keinen Erfolg auf." },
-        { q: "Welcher Hut passt auf keinen Kopf?", a: ["fingerhut", "ein fingerhut"], h: "Hilft beim Nähen.", t: "Für deine großen Träume fehlt dir schlichtweg das passende Format im Oberstübchen." },
-        { q: "Was wird nass, während es trocknet?", a: ["handtuch", "ein handtuch", "badetuch"], h: "Hängt im Bad.", t: "Je mehr du dich anstrengst, desto mehr schwimmst du komplett unter." },
-        { q: "Welche Frucht hat keine Kerne und wächst nicht auf Bäumen?", a: ["ohrfeige", "eine ohrfeige"], h: "Tut im Gesicht weh.", t: "Das Leben verteilt dir keine Süßigkeiten, sondern nur saftige Ohrfeigen im Sekundentakt." },
-        { q: "Was hat einen Hals, aber keinen Kopf?", a: ["flasche", "eine flasche"], h: "Man trinkt daraus.", t: "Manche Menschen haben einen Kopf, benutzen ihn aber seltener als eine leere Pfandflasche." },
-        { q: "Was läuft ohne Beine und fällt ohne Flügel?", a: ["regen", "wasser", "schnee"], h: "Kommt aus den Wolken.", t: "Wenn es Pech regnet, stehst du garantiert ohne Schirm und mit offenem Mund draußen." },
-        { q: "Welche Sprache spricht jeder auf der Welt?", a: ["körpersprache", "lächeln", "weinen"], h: "Ohne Worte.", t: "Dein Gesicht spricht Bände – leider ist es ein langweiliger Roman ohne Happy End." },
-        { q: "Was hat vier Beine, kann aber nicht laufen?", a: ["tisch", "stuhl", "bett"], h: "Steht im Zimmer.", t: "Ein alter Holztisch leistet an einem Tag mehr nützliche Arbeit als du in einer ganzen Arbeitswoche." },
-        { q: "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", a: ["mount everest", "everest"], h: "Er war schon immer da.", t: "Du übersiehst das Offensichtliche selbst dann, wenn es dir direkt auf den Kopf fällt." },
-        { q: "Was kann man brechen, ohne es anzufassen?", a: ["versprechen", "ein versprechen", "herz", "schweigen"], h: "Man gibt es jemandem.", t: "Deine guten Vorsätze halten kürzer als ein Keks in der Kaffeepause." },
-        { q: "Was hat ein Auge, kann aber nichts sehen?", a: ["nadel", "nähnadel", "sturm", "hurrikan"], h: "Man fädelt Garn ein.", t: "Du bist blind für deine eigenen Fehler, aber ein Adlerauge für den kleinsten Makel bei anderen." },
-        { q: "Welche Bank hat kein Geld?", a: ["sandbank", "parkbank", "sitzbank"], h: "Steht im Park oder im Meer.", t: "Auf deinem Kontostand herrscht mehr gähnende Leere als auf einer Parkbank im Schneesturm." },
-        { q: "Was steigt hoch, kommt aber niemals wieder herunter?", a: ["alter", "das alter", "dein alter"], h: "Passiert an jedem Geburtstag.", t: "Du wirst jedes Jahr älter, aber kein bisschen weiser – nur teurer in der Instandhaltung." },
-        { q: "Was ist am Ende jedes Regenbogens?", a: ["n", "der buchstabe n"], h: "Schau auf das Wort selbst.", t: "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Rechnung." },
-        { q: "Was muss man erst kaputtmachen, bevor man es benutzen kann?", a: ["ei", "ein ei"], h: "Kommt vom Huhn.", t: "Alles, was du anfasst, geht kaputt – nur benutzen kann es danach niemand mehr." },
-        { q: "Welcher Vogel legt keine Eier?", a: ["männchen", "der hahn", "männliche vögel"], h: "Biologie-Grundwissen.", t: "Von dir erwartet sowieso niemand mehr, dass jemals etwas Produktives dabei herauskommt." },
-        { q: "Was wird kürzer, je länger man daran zieht?", a: ["zigarette", "eine zigarette", "zigarre"], h: "Raucher wissen es.", t: "Deine Geduld und dein Talent sind beide extrem kurz geraten." },
-        { q: "Was hat Hände, kann aber nicht klatschen?", a: ["uhr", "eine uhr"], h: "Zeigt die Zeit.", t: "Die Zeit läuft gnadenlos gegen dich und du schaust einfach nur dabei zu." },
-        { q: "Welches Meer hat kein Wasser?", a: ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], h: "Kein echtes Gewässer.", t: "Deine Ausreden sind ein endloses Meer aus heißer Luft." },
-        { q: "Was gehört dir, aber du gibst es trotzdem ständig her?", a: ["hand", "die hand"], h: "Zur Begrüßung.", t: "Du reichst anderen den kleinen Finger und merkst nicht, dass dich trotzdem keiner will." },
-        { q: "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", a: ["schuh", "schuhe"], h: "Trägst du an den Füßen.", t: "Du rennst den ganzen Tag im Kreis und bist am Abend einfach nur komplett ausgelatscht." },
-        { q: "Welcher Ring ist nicht rund?", a: ["boxring", "ringkampf"], h: "Dort wird gekämpft.", t: "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig auf den Brettern." },
-        { q: "Was kann man fangen, aber nicht werfen?", a: ["erkältung", "eine erkältung", "schnupfen", "grippe"], h: "Passiert im Winter.", t: "Das Einzige, was du zuverlässig einfängst, sind Enttäuschungen und schlechte Laune." },
-        { q: "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", a: ["kohle", "holzkohle", "grillkohle"], h: "Braucht man beim Grillen.", t: "Deine Motivation glüht kurz auf und zerfällt sofort zu wertloser Asche." },
-        { q: "Welcher Schlüssel öffnet kein Schloss?", a: ["notenschlüssel", "schraubenschlüssel"], h: "Gibt es in der Musik oder Werkstatt.", t: "Für den Erfolg fehlt dir schlichtweg der passende Schlüssel." },
-        { q: "Was hat viele Blätter, ist aber kein Baum?", a: ["buch", "ein buch", "heft"], h: "Man liest darin.", t: "Du bist ein offenes Buch – leider ein ziemlich langweiliges ohne Handlung." },
-        { q: "Welche Maus frisst keinen Käse?", a: ["computermaus", "die computermaus"], h: "Liegt auf dem Schreibtisch.", t: "Du klickst dich durchs Leben, aber ein echter Fortschritt wird dabei nie heruntergeladen." },
-        { q: "Was hat einen Rücken und vier Beine, kann aber nicht sitzen?", a: ["stuhl", "ein stuhl"], h: "Man setzt sich darauf.", t: "Du hast weniger Rückgrat als ein billiger Klappstuhl." },
-        { q: "Was fliegt ohne Flügel und weint ohne Augen?", a: ["wolke", "eine wolke"], h: "Schwebt am Himmel.", t: "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und das völlig zu Recht." },
-        { q: "Welcher Baum hat keine Blätter und keine Wurzeln?", a: ["stammbaum", "purzelbaum"], h: "Macht man beim Turnen oder in der Familie.", t: "In deinem Stammbaum war offenbar schon länger niemand mehr besonders hell." },
-        { q: "Was wird größer, wenn man es auf den Kopf stellt?", a: ["6", "die 6", "sechs"], h: "Eine Zahl.", t: "Egal wie du es drehst und wendest: Es bleibt ein Minusgeschäft." },
-        { q: "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", a: ["atem", "den atem", "luft"], h: "Braucht man zum Leben.", t: "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach zwei Treppenstufen." },
-        { q: "Welches Bett hat keine Matratze?", a: ["flussbett", "blumenbett", "nagelbett"], h: "Wasser fließt darin.", t: "Wie man sich bettet, so liegt man – und du liegst ganz tief unten." },
-        { q: "Was hat zwei Zeiger, aber keine Finger?", a: ["uhr", "armbanduhr", "wanduhr"], h: "Tickt.", t: "Jedes Ticken der Uhr erinnert dich daran, wie viel Zeit du schon verschwendet hast." },
-        { q: "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", a: ["verstand", "den verstand", "zeit", "geduld"], h: "Passiert, wenn man verrückt wird.", t: "Was man nie besessen hat, kann man immerhin nicht verlieren – Glückwunsch!" }
+    // 100 abwechslungsreiche Scherzfragen (rotieren sauber über alle 365 Tage)
+    const riddlesPool = [
+        { q: "Was wird immer größer, je mehr man davon wegnimmt?", a: ["loch", "ein loch"], h: "Man gräbt es in die Erde." },
+        { q: "Welches Tier kann höher springen als ein Haus?", a: ["alle", "jedes", "alle tiere", "jedes tier"], h: "Häuser können nicht springen." },
+        { q: "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", a: ["name", "dein name", "mein name"], h: "Man ruft dich damit." },
+        { q: "Was hat viele Zähne, kann aber nicht beißen?", a: ["kamm", "ein kamm", "säge", "reißverschluss"], h: "Liegt im Badezimmer." },
+        { q: "Was geht durch die Stadt, bewegt sich aber keinen Millimeter?", a: ["straße", "die straße", "strasse"], h: "Autos fahren darauf." },
+        { q: "Was ist voll mit Löchern und hält trotzdem Wasser?", a: ["schwamm", "ein schwamm"], h: "Liegt an der Spüle." },
+        { q: "Welcher Hut passt auf keinen Kopf?", a: ["fingerhut", "ein fingerhut"], h: "Hilft beim Nähen." },
+        { q: "Was wird nass, während es trocknet?", a: ["handtuch", "ein handtuch", "badetuch"], h: "Hängt im Bad." },
+        { q: "Welche Frucht hat keine Kerne und wächst nicht auf Bäumen?", a: ["ohrfeige", "eine ohrfeige"], h: "Tut im Gesicht weh." },
+        { q: "Was hat einen Hals, aber keinen Kopf?", a: ["flasche", "eine flasche"], h: "Man trinkt daraus." },
+        { q: "Was läuft ohne Beine und fällt ohne Flügel?", a: ["regen", "wasser", "schnee"], h: "Kommt aus den Wolken." },
+        { q: "Welche Sprache spricht jeder auf der Welt?", a: ["körpersprache", "lächeln", "weinen"], h: "Ohne Worte." },
+        { q: "Was hat vier Beine, kann aber nicht laufen?", a: ["tisch", "stuhl", "bett"], h: "Steht im Zimmer." },
+        { q: "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", a: ["mount everest", "everest"], h: "Er war schon immer da." },
+        { q: "Was kann man brechen, ohne es anzufassen?", a: ["versprechen", "ein versprechen", "herz", "schweigen"], h: "Man gibt es jemandem." },
+        { q: "Was hat ein Auge, kann aber nichts sehen?", a: ["nadel", "nähnadel", "sturm", "hurrikan"], h: "Man fädelt Garn ein." },
+        { q: "Welche Bank hat kein Geld?", a: ["sandbank", "parkbank", "sitzbank"], h: "Steht im Park oder am Meer." },
+        { q: "Was steigt hoch, kommt aber niemals wieder herunter?", a: ["alter", "das alter", "dein alter"], h: "Passiert an jedem Geburtstag." },
+        { q: "Was steht am Ende jedes Regenbogens?", a: ["n", "der buchstabe n"], h: "Schau auf das Wort selbst." },
+        { q: "Was muss man erst kaputtmachen, bevor man es benutzen kann?", a: ["ei", "ein ei"], h: "Kommt vom Huhn." },
+        { q: "Welcher Vogel legt keine Eier?", a: ["männchen", "der hahn", "männliche vögel"], h: "Biologie-Grundwissen." },
+        { q: "Was wird kürzer, je länger man daran zieht?", a: ["zigarette", "eine zigarette", "zigarre"], h: "Raucher wissen es." },
+        { q: "Was hat Hände, kann aber nicht klatschen?", a: ["uhr", "eine uhr"], h: "Zeigt die Zeit." },
+        { q: "Welches Meer hat kein Wasser?", a: ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], h: "Kein echtes Gewässer." },
+        { q: "Was gehört dir, aber du gibst es trotzdem ständig her?", a: ["hand", "die hand"], h: "Zur Begrüßung." },
+        { q: "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", a: ["schuh", "schuhe"], h: "Trägst du an den Füßen." },
+        { q: "Welcher Ring ist nicht rund?", a: ["boxring", "ringkampf"], h: "Dort wird gekämpft." },
+        { q: "Was kann man fangen, aber nicht werfen?", a: ["erkältung", "eine erkältung", "schnupfen", "grippe"], h: "Passiert im Winter." },
+        { q: "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", a: ["kohle", "holzkohle", "grillkohle"], h: "Braucht man beim Grillen." },
+        { q: "Welcher Schlüssel öffnet kein Schloss?", a: ["notenschlüssel", "schraubenschlüssel"], h: "Gibt es in der Musik oder Werkstatt." },
+        { q: "Was hat viele Blätter, ist aber kein Baum?", a: ["buch", "ein buch", "heft"], h: "Man liest darin." },
+        { q: "Welche Maus frisst keinen Käse?", a: ["computermaus", "die computermaus"], h: "Liegt auf dem Schreibtisch." },
+        { q: "Was hat einen Rücken und vier Beine, kann aber nicht sitzen?", a: ["stuhl", "ein stuhl"], h: "Man setzt sich darauf." },
+        { q: "Was fliegt ohne Flügel und weint ohne Augen?", a: ["wolke", "eine wolke"], h: "Schwebt am Himmel." },
+        { q: "Welcher Baum hat keine Blätter und keine Wurzeln?", a: ["stammbaum", "purzelbaum"], h: "Macht man beim Turnen oder in der Familie." },
+        { q: "Was wird größer, wenn man es auf den Kopf stellt?", a: ["6", "die 6", "sechs"], h: "Eine Zahl." },
+        { q: "Was ist leicht wie eine Feder, aber selbst der stärkste Mensch kann es nicht lange halten?", a: ["atem", "den atem", "luft"], h: "Braucht man zum Leben." },
+        { q: "Welches Bett hat keine Matratze?", a: ["flussbett", "blumenbett", "nagelbett"], h: "Wasser fließt darin." },
+        { q: "Was hat zwei Zeiger, aber keine Finger?", a: ["uhr", "armbanduhr", "wanduhr"], h: "Tickt." },
+        { q: "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", a: ["verstand", "den verstand", "zeit", "geduld"], h: "Passiert, wenn man verrückt wird." },
+        { q: "Welcher Bauer hat keine Tiere und keinen Traktor?", a: ["schachbauer", "bauer beim schach"], h: "Steht auf 64 Feldern." },
+        { q: "Was wird kleiner, wenn man es umdreht?", a: ["9", "die 9", "neun"], h: "Eine Ziffer." },
+        { q: "Welcher Zahn beißt nie?", a: ["löwenzahn", "milchzahn", "weisheitszahn"], h: "Wächst auf der Wiese." },
+        { q: "Was geht über das Wasser und wird doch nicht nass?", a: ["schatten", "der schatten", "brücke"], h: "Folgt dir bei Sonne." },
+        { q: "Welche Ente legt keine Eier?", a: ["badeente", "gummiente", "zeitungsente"], h: "Schwimmt in der Wanne." },
+        { q: "Was hat eine Zunge, kann aber nicht sprechen?", a: ["schuh", "ein schuh"], h: "Sitzt unter den Schnürsenkeln." },
+        { q: "Welcher Geist hat noch nie jemanden erschreckt?", a: ["himbeergeist", "teamgeist"], h: "Steht in der Bar oder im Büro." },
+        { q: "Was steht mitten in Paris?", a: ["r", "der buchstabe r"], h: "Schau auf die Buchstaben des Stadtnamens." },
+        { q: "Welcher Peter macht am meisten Krach?", a: ["trompeter", "der trompeter"], h: "Ein Musiker." },
+        { q: "Was hat Flügel, kann aber nicht fliegen?", a: ["klavier", "flügel", "fenster", "nase"], h: "Steht im Konzertsaal." },
+        { q: "Welche Birne kann man nicht essen?", a: ["glühbirne", "die glühbirne"], h: "Hängt an der Decke." },
+        { q: "Was hat vier Räder und Fliegen?", a: ["müllwagen", "ein müllwagen"], h: "Kommt einmal die Woche vorbei." },
+        { q: "Welcher Fall tut nicht weh?", a: ["wasserfall", "zufall", "einfall"], h: "Passiert im Fluss oder im Kopf." },
+        { q: "Was ist weiß, wenn es schmutzig ist, und schwarz, wenn es sauber ist?", a: ["tafel", "schultafel", "kreidetafel"], h: "Hängt im Klassenzimmer." },
+        { q: "Welcher König hat kein Land?", a: ["zaunkönig", "skatkönig", "schachkönig"], h: "Ein kleiner Vogel oder eine Spielkarte." },
+        { q: "Was kann man teilen, ohne ein Messer zu benutzen?", a: ["geheimnis", "meinung", "freude", "leid"], h: "Man erzählt es weiter." },
+        { q: "Welcher Stuhl hat keine Lehne?", a: ["dachstuhl", "fahrstuhl", "webstuhl"], h: "Steckt ganz oben im Haus." },
+        { q: "Was wird umso schärfer, je öfter man es benutzt?", a: ["verstand", "gehirn", "zunge"], h: "Sitzt im Kopf." },
+        { q: "Welche Schnecke hat kein Haus?", a: ["nacktschnecke", "zimtschnecke"], h: "Kriecht im Garten oder liegt beim Bäcker." },
+        { q: "Was hat keinen Anfang und kein Ende?", a: ["kreis", "ring", "kugel"], h: "Geometrische Form." },
+        { q: "Welcher Hammer nagelt nichts fest?", a: ["vorschlaghammer", "presslufthammer", "katzenjammer"], h: "Macht Lärm oder Kopfschmerzen." },
+        { q: "Was fällt ins Wasser und macht kein Platsch?", a: ["schatten", "licht", "sonnenstrahl"], h: "Wiegt nichts." },
+        { q: "Welcher Hahn kräht niemals?", a: ["wasserhahn", "zapfhahn"], h: "Liefert Flüssigkeit." },
+        { q: "Was hat tausend Nadeln und kann nicht nähen?", a: ["tanne", "igel", "fichte", "kaktus"], h: "Steht im Wald." },
+        { q: "Welcher Hund bellt nie?", a: ["seehund", "hotdog", "schweinehund"], h: "Lebt im Meer oder im Brötchen." },
+        { q: "Was hat einen Kopf, einen Fuß, aber keinen Körper?", a: ["pilz", "ein pilz"], h: "Wächst im Wald." },
+        { q: "Welche Nuss wächst auf keinem Baum?", a: ["kopfnuss", "erdnuss", "kokosnuss"], h: "Tut auf dem Kopf weh." },
+        { q: "Was wird immer feuchter, je mehr es trocknet?", a: ["handtuch", "geschirrtuch"], h: "Klassiker in der Küche." },
+        { q: "Welcher Tag ist der längste im Jahr?", a: ["21. juni", "sommersonnenwende", "montag"], h: "Gefühlt immer der Wochenstart." },
+        { q: "Was gehört dir, aber andere reden öfter darüber als du?", a: ["ruf", "dein ruf", "name"], h: "Dein Image." },
+        { q: "Welche Brille sitzt auf keiner Nase?", a: ["klobrille", "toilettenbrille"], h: "Im Badezimmer." },
+        { q: "Was kann man nicht kaufen, nicht verkaufen und trotzdem verschenken?", a: ["liebe", "zeit", "lächeln", "vertrauen"], h: "Kostet nichts." },
+        { q: "Welcher Bär frisst keinen Honig?", a: ["waschbär", "gummibär", "brummbär"], h: "Liegt in der Tüte." },
+        { q: "Was hat zwei Beine und kann trotzdem nicht gehen?", a: ["hose", "eine hose", "leiter"], h: "Zieht man an." },
+        { q: "Welcher Kater trinkt keine Milch?", a: ["muskelkater", "alkoholkater", "kater"], h: "Kommt nach dem Sport oder Feiern." },
+        { q: "Was ist oben grün, unten braun und hat einen dicken Bauch?", a: ["baum", "ein baum"], h: "Wächst im Park." },
+        { q: "Welche Kugel rollt nicht?", a: ["erdkugel", "schneekugel", "christbaumkugel"], h: "Hängt am Baum." },
+        { q: "Was hat einen Deckel, aber keinen Topf?", a: ["buch", "auge", "mülleimer"], h: "Klappt man auf." },
+        { q: "Welcher Vogel kann rückwärts fliegen?", a: ["kolibri", "der kolibri"], h: "Winzig klein." },
+        { q: "Was ist voller Ringe, aber trägt keinen Schmuck?", a: ["baumstamm", "saturn", "zwiebel"], h: "Sieht man beim Sägen." },
+        { q: "Welcher Stein ist immer nass?", a: ["stein im meer", "nierenstein", "wasserstein"], h: "Liegt unter Wasser." },
+        { q: "Was hat viele Augen und kann doch nicht sehen?", a: ["würfel", "spielwürfel", "kartoffel"], h: "Braucht man beim Brettspiel." },
+        { q: "Welche Fliege hat keine Flügel?", a: ["fliege", "anzugfliege", "krawatte"], h: "Trägt man am Hemdkragen." },
+        { q: "Was geht die Treppe hoch und runter, ohne sich zu bewegen?", a: ["geländer", "treppengeländer", "teppich"], h: "Man hält sich daran fest." },
+        { q: "Welcher Salat schmeckt niemandem?", a: ["kabelsalat", "bandsalat"], h: "Liegt hinter dem Fernseher." },
+        { q: "Was hat einen Bart, aber kein Kinn?", a: ["schlüssel", "ein schlüssel"], h: "Steckt im Schloss." },
+        { q: "Welche Pflanze kann nicht vertrocknen?", a: ["plastikpflanze", "kunstblume"], h: "Besteht aus Kunststoff." },
+        { q: "Was hat nur ein Bein und einen Hut?", a: ["pilz", "fliegenpilz"], h: "Steht im Moos." },
+        { q: "Welcher Zug hat keine Schienen?", a: ["durchzug", "umzug", "schachzug"], h: "Macht das Fenster zu!" },
+        { q: "Was ist so zerbrechlich, dass es schon kaputtgeht, wenn man seinen Namen ausspricht?", a: ["stille", "die stille", "ruhe"], h: "Pssst!" },
+        { q: "Welcher Kuchen wird nicht gebacken?", a: ["mutterkuchen", "pfefferkuchen", "sandkuchen"], h: "Spielen Kinder im Sandkasten." },
+        { q: "Was hat einen Hals, zwei Arme, aber keinen Kopf?", a: ["pullover", "hemd", "jacke"], h: "Hängt im Kleiderschrank." },
+        { q: "Welche Glocke läutet nie?", a: ["käseglocke", "taucherglocke", "schneeglöckchen"], h: "Steht auf dem Frühstückstisch." },
+        { q: "Was hat viele Zähne und gehört trotzdem ins Haar?", a: ["kamm", "haarkamm"], h: "Zum Frisieren." },
+        { q: "Welcher Fuchs hat kein Fell?", a: ["schlaufuchs", "rotfuchs"], h: "Ein cleverer Mensch." },
+        { q: "Was ist immer vor dir, aber du kannst es nie sehen?", a: ["zukunft", "die zukunft"], h: "Kommt erst noch." },
+        { q: "Welche Brücke hat kein Wasser unter sich?", a: ["zahnbrücke", "eselsbrücke"], h: "Hilft beim Erinnern." },
+        { q: "Was kommt einmal in einer Minute, zweimal in einem Moment, aber nie in tausend Jahren vor?", a: ["m", "der buchstabe m"], h: "Schau auf die Rechtschreibung." },
+        { q: "Welcher Nagel braucht keinen Hammer?", a: ["fingernagel", "fußnagel", "zehennagel"], h: "Wächst an dir." },
+        { q: "Was wird immer weniger, je mehr man es teilt?", a: ["geld", "kuchen", "pizza"], h: "Tut im Geldbeutel weh." }
     ];
 
+    // 100 rabenschwarze, derbe, rechtschreibgeprüfte Demotivationen
+    const truthsPool = [
+        "Du bist wie ein schwarzes Loch: Du ziehst allen um dich herum die Energie aus dem Körper und gibst nichts zurück.",
+        "Selbst ein Regenwurm hat bessere Aufstiegschancen als du in deinem aktuellen Leben.",
+        "Dein Name fällt meistens nur dann, wenn jemand ein schlechtes Beispiel braucht.",
+        "Deine Pläne sind wie ein zahnloser Tiger: Lautes Gebrüll, null Biss und am Ende lacht jeder darüber.",
+        "Du trittst seit Jahren auf der Stelle und nennst es trotzdem stolz deine persönliche Entwicklung.",
+        "Dein Lebenslauf hat mehr Löcher als ein Schwamm, saugt aber leider überhaupt keinen Erfolg auf.",
+        "Für deine großen Träume fehlt dir schlichtweg das passende Format im Oberstübchen.",
+        "Je mehr du dich anstrengst, desto eleganter gehst du komplett unter.",
+        "Das Leben verteilt dir keine Süßigkeiten, sondern nur saftige Ohrfeigen im Sekundentakt.",
+        "Manche Menschen haben einen Kopf, benutzen ihn aber seltener als eine leere Pfandflasche.",
+        "Wenn es Pech regnet, stehst du garantiert ohne Schirm und mit offenem Mund draußen.",
+        "Dein Gesicht spricht Bände – leider ist es ein langweiliger Roman ohne Happy End.",
+        "Ein alter Holztisch leistet an einem Tag mehr nützliche Arbeit als du in einer ganzen Arbeitswoche.",
+        "Du übersiehst das Offensichtliche selbst dann, wenn es dir direkt auf den Kopf fällt.",
+        "Deine guten Vorsätze halten kürzer als ein Keks in der Kaffeepause.",
+        "Du bist blind für deine eigenen Fehler, aber ein Adlerauge für den kleinsten Makel bei anderen.",
+        "Auf deinem Kontostand herrscht mehr gähnende Leere als auf einer Parkbank im Schneesturm.",
+        "Du wirst jedes Jahr älter, aber kein bisschen weiser – nur teurer in der Instandhaltung.",
+        "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Mahnung.",
+        "Alles, was du anfasst, geht kaputt – nur benutzen kann es danach niemand mehr.",
+        "Von dir erwartet sowieso niemand mehr, dass jemals etwas Produktives dabei herauskommt.",
+        "Deine Geduld und dein Talent sind beide extrem kurz geraten.",
+        "Die Zeit läuft gnadenlos gegen dich und du schaust einfach nur dabei zu.",
+        "Deine Ausreden sind ein endloses Meer aus heißer Luft.",
+        "Du reichst anderen den kleinen Finger und merkst nicht, dass dich trotzdem keiner haben will.",
+        "Du rennst den ganzen Tag im Kreis und bist am Abend einfach nur komplett ausgelatscht.",
+        "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig auf den Brettern.",
+        "Das Einzige, was du zuverlässig einfängst, sind Enttäuschungen und schlechte Laune.",
+        "Deine Motivation glüht kurz auf und zerfällt sofort zu wertloser Asche.",
+        "Für den Erfolg fehlt dir schlichtweg der passende Schlüssel – und das richtige Haus.",
+        "Du bist ein offenes Buch – leider ein ziemlich langweiliges ohne Handlung.",
+        "Du klickst dich durchs Leben, aber ein echter Fortschritt wird dabei nie heruntergeladen.",
+        "Du hast weniger Rückgrat als ein billiger Klappstuhl.",
+        "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und das völlig zu Recht.",
+        "In deinem Stammbaum war offenbar schon länger niemand mehr besonders hell.",
+        "Egal wie du es drehst und wendest: Dein Leben bleibt ein Minusgeschäft.",
+        "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach zwei Treppenstufen.",
+        "Wie man sich bettet, so liegt man – und du liegst ganz tief unten.",
+        "Jedes Ticken der Uhr erinnert dich daran, wie viel Zeit du schon verschwendet hast.",
+        "Was man nie besessen hat, kann man immerhin nicht verlieren – Glückwunsch zu deinem Verstand!",
+        "Jede Leiche auf dem Mount Everest war einmal eine extrem motivierte Person. Bleib lieber auf dem Sofa.",
+        "Gib niemals auf! Außer natürlich, es ist völlig aussichtslos. So wie bei dir jetzt.",
+        "Der Weg zum Erfolg ist bei dir nicht nur wegen Bauarbeiten gesperrt, sondern komplett abgerissen.",
+        "Teamwork ist wichtig: So hat man immer jemanden, dem man dein Versagen in die Schuhe schieben kann.",
+        "Es gibt immer jemanden, der es besser kann als du – eigentlich sogar fast jeder.",
+        "Das Licht am Ende des Tunnels ist bei deinem Glück garantiert der entgegenkommende Güterzug.",
+        "Du bist einzigartig. Genau wie die acht Milliarden anderen Menschen, die ebenfalls nichts reißen.",
+        "Wenn du denkst, es geht nicht mehr, kommt garantiert der nächste Rückschlag daher.",
+        "Dein Potenzial ist wie ein Einhorn: Alle reden davon, aber gesehen hat es noch niemand.",
+        "Manchmal bist du der Hund und manchmal bist du der Baum – du bist meistens der Hydrant.",
+        "Deine Komfortzone ist inzwischen so groß, dass sie eine eigene Postleitzahl braucht.",
+        "Wer nichts erwartet, wird nicht enttäuscht – deshalb bist du in deinem Umfeld so beliebt.",
+        "Du hast das Gesicht für das Radio und die Stimme für den Stummfilm.",
+        "Deine besten Jahre liegen hinter dir – und selbst die waren ziemlich mittelmäßig.",
+        "Wenn Dummheit wehtun würde, bräuchtest du rund um die Uhr eine Vollnarkose.",
+        "Du bist nicht faul, du befindest dich lediglich im dauerhaften Energiesparmodus ohne Neustart.",
+        "Schönheit liegt im Auge des Betrachters – bei dir müssen die Leute allerdings beide Augen zudrücken.",
+        "Dein Schutzengel hat längst gekündigt und arbeitet jetzt lieber in der Notaufnahme.",
+        "Du bist der lebende Beweis dafür, dass die Evolution manchmal auch eine Pause einlegt.",
+        "Wenn du einen Raum betrittst, steigt der durchschnittliche IQ erst dann wieder, wenn du gehst.",
+        "Deine Ziele sind so niedrig gesteckt, dass selbst eine Ameise darüber stolpert.",
+        "Du verwechselst ständige Beschäftigung schon seit Jahren mit echter Leistung.",
+        "Man kann nicht alles haben – in deinem Fall reicht es meistens nicht einmal für das Nötigste.",
+        "Deine Selbstüberschätzung ist das Einzige, was an dir wirklich großartig ist.",
+        "Selbst im Selbstgespräch widerspricht dir dein eigenes Gehirn aus Mitleid.",
+        "Du bist wie eine Wolke: Wenn du verschwindest, wird es ein richtig schöner Tag.",
+        "Dein Lebensmotto lautet: Erst mal abwarten, bis es endgültig zu spät ist.",
+        "Wenn das Leben dir Zitronen gibt, schaffst du es trotzdem, dir den Saft direkt ins Auge zu spritzen.",
+        "Du hast für jede Lösung das passende Problem parat.",
+        "Deine Erfolgsgeschichte passt locker auf die Rückseite einer Briefmarke – in Großschrift.",
+        "Andere lernen aus ihren Fehlern, du sammelst sie wie Treuepunkte im Supermarkt.",
+        "Du bist nicht das gelbe vom Ei, sondern eher die Schale im Biomüll.",
+        "Deine Energie reicht gerade so, um anderen auf die Nerven zu gehen.",
+        "Wenn Bescheidenheit eine Zier ist, bist du komplett nackt unterwegs.",
+        "Du bist so zuverlässig wie eine kaputte Uhr – zweimal am Tag stimmt zufällig etwas.",
+        "Dein Talent versteckt sich so gut, dass nicht einmal ein Spürhund es finden würde.",
+        "Du machst aus einer Mücke keinen Elefanten, sondern gleich eine ganze Katastrophe.",
+        "Dein Kalender ist voll, dein Konto ist leer und dein Kopf macht Feierabend.",
+        "Es ist nie zu spät, alles hinzuwerfen und sich ein neues Hobby zu suchen, in dem man auch scheitert.",
+        "Du bist der Hauptdarsteller in einer Tragikomödie, bei der das Publikum schon vor der Pause geht.",
+        "Deine Gedankengänge sind eine Sackgasse mit Halteverbot.",
+        "Wenn du anpackst, ist es so, als würden zwei andere loslassen.",
+        "Du hast das Charisma einer feuchten Kellertreppe im November.",
+        "Dein Plan B ist genauso schlecht durchdacht wie dein Plan A.",
+        "Du bist nicht gescheitert – du hast nur 365 Wege gefunden, wie es garantiert nicht funktioniert.",
+        "Deine Ansprüche an andere sind im fünften Stock, deine eigene Leistung wohnt im Keller.",
+        "Selbst Google findet auf die Frage nach deinem Sinn im Leben keine passenden Ergebnisse.",
+        "Du bist wie ein Software-Update am Freitagabend: Niemand will dich und danach läuft alles schlechter.",
+        "Deine Disziplin ist wie ein Geist – man hört davon, aber erlebt sie nie.",
+        "Du bist der Grund, warum auf Shampooflaschen eine Gebrauchsanweisung steht.",
+        "Dein innerer Schweinehund hat dich längst an der Leine und geht mit dir Gassi.",
+        "Wenn Pech olympisch wäre, würdest du trotzdem nur den undankbaren vierten Platz holen.",
+        "Du bist so tiefenentspannt, dass man regelmäßig deinen Puls überprüfen muss.",
+        "Deine Meinung ist wie ein kostenloses Werbeblatt: Jeder bekommt es, keiner liest es.",
+        "Du hast heute wieder alles gegeben – leider war das wieder einmal viel zu wenig.",
+        "Dein Bauchgefühl hat sich schon vor Jahren wegen Überlastung krankgemeldet.",
+        "Du bist nicht der Mittelpunkt des Universums, sondern eher ein Krümel auf der Tischdecke.",
+        "Deine Zukunft sieht so rosig aus wie ein verbrannter Toast.",
+        "Du schaffst es, selbst bei einem Münzwurf auf der Kante zu landen und zu verlieren.",
+        "Morgen ist auch noch ein Tag – den du höchstwahrscheinlich genauso vergeuden wirst wie heute."
+    ];
+
+    // Erzeuge exakt 365 Tage mit versetzter Kombination aus 100 Fragen & 100 Sprüchen (365 einzigartige Kombinationen)
     const totalDays = 365;
     const daysData = [];
     for (let i = 0; i < totalDays; i++) {
-        const qObj = baseEntries[i % baseEntries.length];
-        const tObj = baseEntries[(i + Math.floor(i / baseEntries.length) * 7) % baseEntries.length];
+        const qObj = riddlesPool[i % riddlesPool.length];
+        const tIdx = (i * 7 + Math.floor(i / 100) * 13) % truthsPool.length;
         daysData.push({
             q: qObj.q,
             a: qObj.a,
             h: qObj.h,
-            t: tObj.t
+            t: truthsPool[tIdx]
         });
     }
 
