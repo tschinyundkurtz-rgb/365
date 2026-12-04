@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZUNTNER – 365 Bittere Wahrheiten</title>
+    <title>ZUNTNER // SYSTEM GESPERRT – 365 BITTERE WAHRHEITEN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         @font-face {
             font-family: 'Sugo';
@@ -17,10 +17,12 @@
 
         :root {
             --bg-black: #000000;
-            --card-black: #0a0a0a;
+            --panel-black: #080808;
+            --border-dim: #2b0016;
             --neon-pink: #ff007f;
+            --neon-pink-bright: #ff2a95;
             --text-white: #ffffff;
-            --text-muted: #e5e5e5;
+            --text-gray: #d4d4d4;
         }
 
         * {
@@ -33,61 +35,130 @@
             background-color: var(--bg-black);
             color: var(--text-white);
             font-family: 'Sugo', 'Bebas Neue', 'Oswald', sans-serif;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.9px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px 15px 50px;
+            padding: 18px 14px 60px;
+            background-image: radial-gradient(circle at 50% 0%, #1a000d 0%, #000000 70%);
         }
 
-        .wrapper {
+        .container {
             width: 100%;
-            max-width: 680px;
+            max-width: 720px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
         }
 
-        .header {
-            text-align: center;
-            padding: 18px 15px;
-            border: 3px solid var(--neon-pink);
-            background-color: var(--card-black);
-            box-shadow: 0 0 20px rgba(255, 0, 127, 0.35);
-        }
-
-        .logo-svg {
-            width: 140px;
-            height: auto;
-            margin: 0 auto 8px;
-            display: block;
-        }
-
-        .subtitle {
-            font-size: 1.55rem;
-            color: var(--neon-pink);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .day-nav {
+        /* Top Status Leiste (Terminal-Look aus erstem Design) */
+        .status-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: var(--card-black);
-            border: 3px solid var(--neon-pink);
-            padding: 12px 15px;
+            background-color: var(--panel-black);
+            border: 2px solid var(--neon-pink);
+            padding: 8px 14px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            color: var(--text-white);
         }
 
-        .day-badge {
-            font-size: 1.75rem;
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--neon-pink);
+            margin-right: 8px;
+            box-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        .status-right {
+            color: var(--neon-pink);
+            font-weight: 700;
+        }
+
+        /* Header mit repariertem ZUNTNER SVG Logo & Demotivierungs-Ticker */
+        .header-box {
+            background-color: var(--panel-black);
+            border: 3px solid var(--neon-pink);
+            padding: 24px 20px 20px;
+            text-align: center;
+            box-shadow: 0 0 28px rgba(255, 0, 127, 0.3);
+            position: relative;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .zuntner-logo {
+            width: 190px;
+            height: auto;
+            display: block;
+        }
+
+        .system-title {
+            font-size: 2.2rem;
+            color: var(--neon-pink);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .intro-demotivation {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.15rem;
             color: var(--text-white);
+            background-color: #14000a;
+            border-left: 4px solid var(--neon-pink);
+            border-right: 4px solid var(--neon-pink);
+            padding: 10px 14px;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        /* Info & Statistik Leiste */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .info-tile {
+            background-color: var(--panel-black);
+            border: 2px solid var(--neon-pink);
+            padding: 10px 8px;
             text-align: center;
         }
 
-        .day-badge span {
+        .info-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
             color: var(--neon-pink);
+            text-transform: uppercase;
+        }
+
+        .info-val {
+            font-size: 1.5rem;
+            color: var(--text-white);
+            margin-top: 2px;
+        }
+
+        /* Tages-Navigation */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--panel-black);
+            border: 3px solid var(--neon-pink);
+            padding: 10px 14px;
         }
 
         .nav-btn {
@@ -107,146 +178,194 @@
             color: var(--bg-black);
         }
 
-        .card {
-            background-color: var(--card-black);
+        .day-display {
+            text-align: center;
+        }
+
+        .day-main {
+            font-size: 1.8rem;
+            color: var(--text-white);
+        }
+
+        .day-main span {
+            color: var(--neon-pink);
+        }
+
+        .day-sub {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        /* Haupt-Terminal Box */
+        .terminal-card {
+            background-color: var(--panel-black);
             border: 3px solid var(--neon-pink);
             padding: 28px 22px;
             text-align: center;
-            box-shadow: 0 0 25px rgba(255, 0, 127, 0.25);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.25);
         }
 
-        .tag {
+        .badge {
             display: inline-block;
             background-color: var(--neon-pink);
             color: var(--bg-black);
             font-size: 1.15rem;
             font-weight: bold;
-            padding: 4px 14px;
-            margin-bottom: 16px;
+            padding: 4px 16px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .pre-warning {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.05rem;
+            color: var(--neon-pink);
+            margin-bottom: 14px;
             text-transform: uppercase;
         }
 
-        .question-text {
-            font-size: 1.85rem;
-            line-height: 1.3;
-            color: var(--text-white);
-            margin-bottom: 22px;
-            font-family: 'Oswald', sans-serif;
-            font-weight: 700;
+        .question-box {
+            background-color: var(--bg-black);
+            border: 2px solid var(--text-white);
+            padding: 20px 16px;
+            margin-bottom: 20px;
         }
 
-        .input-group {
+        .question-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-white);
+        }
+
+        .input-area {
             display: flex;
             flex-direction: column;
-            gap: 12px;
             align-items: center;
+            gap: 12px;
         }
 
         input[type="text"], input[type="number"] {
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             background-color: var(--bg-black);
             border: 3px solid var(--neon-pink);
             color: var(--text-white);
             padding: 14px;
-            font-size: 1.4rem;
             font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
             text-align: center;
             outline: none;
         }
 
-        input::placeholder {
-            color: #888888;
+        input:focus {
+            border-color: var(--text-white);
+            box-shadow: 0 0 12px rgba(255, 0, 127, 0.6);
         }
 
-        .btn-row {
+        input::placeholder {
+            color: #777777;
+        }
+
+        .action-row {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
-            margin-top: 6px;
         }
 
-        .btn-primary {
+        .btn-pink {
             background-color: var(--neon-pink);
             color: var(--bg-black);
             border: 3px solid var(--neon-pink);
             padding: 12px 28px;
             font-family: inherit;
-            font-size: 1.4rem;
+            font-size: 1.45rem;
             font-weight: bold;
             cursor: pointer;
             text-transform: uppercase;
             transition: 0.2s;
         }
 
-        .btn-primary:hover {
+        .btn-pink:hover {
             background-color: var(--text-white);
             border-color: var(--text-white);
             color: var(--bg-black);
         }
 
-        .btn-secondary {
+        .btn-outline {
             background-color: var(--bg-black);
             color: var(--text-white);
             border: 3px solid var(--text-white);
             padding: 12px 20px;
             font-family: inherit;
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             cursor: pointer;
             text-transform: uppercase;
             transition: 0.2s;
         }
 
-        .btn-secondary:hover {
+        .btn-outline:hover {
             border-color: var(--neon-pink);
             color: var(--neon-pink);
         }
 
-        .feedback {
+        .feedback-line {
             margin-top: 14px;
-            font-size: 1.3rem;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.25rem;
             color: var(--neon-pink);
             min-height: 28px;
-            font-family: 'Oswald', sans-serif;
         }
 
-        .truth-box {
-            margin-top: 16px;
-            padding: 24px 18px;
+        /* Gelöste Wahrheit */
+        .truth-container {
+            background-color: #120009;
             border: 3px solid var(--text-white);
-            background-color: #110009;
+            padding: 24px 18px;
+            margin: 14px 0 22px;
         }
 
-        .truth-text {
+        .truth-quote {
             font-family: 'Oswald', sans-serif;
-            font-size: 1.85rem;
+            font-size: 1.9rem;
+            font-weight: 700;
             line-height: 1.35;
             color: var(--text-white);
-            font-weight: 700;
         }
 
-        .social-section {
-            margin-top: 24px;
-            padding-top: 18px;
+        .truth-sub {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            color: var(--neon-pink);
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Social Media Buttons mit Logos */
+        .share-box {
             border-top: 2px solid var(--neon-pink);
+            padding-top: 18px;
         }
 
-        .social-title {
-            font-size: 1.25rem;
+        .share-heading {
+            font-size: 1.35rem;
             color: var(--neon-pink);
             margin-bottom: 12px;
             text-transform: uppercase;
         }
 
-        .social-grid {
+        .share-buttons {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             justify-content: center;
         }
 
-        .social-btn {
+        .soc-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -261,49 +380,78 @@
             transition: 0.2s;
         }
 
-        .social-btn:hover {
+        .soc-btn:hover {
             background-color: var(--neon-pink);
             color: var(--bg-black);
         }
 
-        .social-btn svg {
+        .soc-btn svg {
             width: 18px;
             height: 18px;
             fill: currentColor;
         }
 
-        .locked-box {
-            padding: 25px 15px;
-        }
-
-        .countdown {
-            font-size: 2.6rem;
+        /* Zukunftssperre */
+        .countdown-display {
+            font-size: 3rem;
             color: var(--neon-pink);
-            margin: 15px 0;
-            letter-spacing: 2px;
+            margin: 14px 0;
+            letter-spacing: 3px;
         }
 
-        .paypal-card {
-            background-color: var(--card-black);
+        /* Regeln / Info Kasten (Mehr Info & Demotivation wie im ersten Entwurf) */
+        .manifesto-box {
+            background-color: var(--panel-black);
+            border: 2px solid var(--neon-pink);
+            padding: 18px 20px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .manifesto-title {
+            font-family: 'Sugo', 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--neon-pink);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .manifesto-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 1.05rem;
+            color: var(--text-white);
+        }
+
+        .manifesto-list li::before {
+            content: "✖ ";
+            color: var(--neon-pink);
+            font-weight: bold;
+        }
+
+        /* PayPal Box */
+        .paypal-box {
+            background-color: var(--panel-black);
             border: 3px solid var(--neon-pink);
-            padding: 22px;
+            padding: 22px 18px;
             text-align: center;
         }
 
-        .paypal-title {
-            font-size: 1.65rem;
+        .pp-heading {
+            font-size: 1.75rem;
             color: var(--text-white);
-            margin-bottom: 6px;
+            text-transform: uppercase;
         }
 
-        .paypal-sub {
+        .pp-desc {
             font-family: 'Oswald', sans-serif;
             font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 16px;
+            color: var(--text-gray);
+            margin: 6px 0 16px;
         }
 
-        .paypal-buttons {
+        .pp-row {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
@@ -311,33 +459,31 @@
             margin-bottom: 14px;
         }
 
-        .pp-btn {
+        .pp-link {
             background-color: var(--neon-pink);
             color: var(--bg-black);
             border: 2px solid var(--neon-pink);
-            padding: 10px 22px;
+            padding: 10px 24px;
             font-family: inherit;
-            font-size: 1.4rem;
+            font-size: 1.45rem;
             font-weight: bold;
-            cursor: pointer;
             text-decoration: none;
             transition: 0.2s;
         }
 
-        .pp-btn:hover {
+        .pp-link:hover {
             background-color: var(--text-white);
             border-color: var(--text-white);
         }
 
-        .custom-pp {
+        .pp-custom {
             display: flex;
             gap: 10px;
             justify-content: center;
-            align-items: center;
             flex-wrap: wrap;
         }
 
-        .custom-pp input {
+        .pp-custom input {
             width: 140px;
             padding: 10px;
             font-size: 1.2rem;
@@ -350,103 +496,174 @@
 </head>
 <body>
 
-<div class="wrapper">
-    <header class="header">
-        <svg class="logo-svg" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-label="ZUNTNER Logo">
-            <path d="M55 10 H125 C155 10 175 28 175 55 H145 C145 42 136 35 122 35 H80 V125 H55 Z" fill="#ffffff"/>
-            <text x="110" y="188" text-anchor="middle" fill="#ffffff" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="68" font-weight="700" letter-spacing="4">ZUNTNER</text>
-        </svg>
-        <div class="subtitle">365 Bittere Wahrheiten</div>
-    </header>
+<div class="container">
+    <!-- Top Terminal Status Bar -->
+    <div class="status-bar">
+        <div><span class="status-dot"></span>SYSTEMSTATUS: HOFFNUNGSLOS</div>
+        <div class="status-right" id="today-date-label">LADE DATUM...</div>
+    </div>
 
-    <nav class="day-nav">
-        <button class="nav-btn" onclick="changeDay(-1)">&#9664; Zurück</button>
-        <div class="day-badge">TAG <span id="day-number">1</span> / 365</div>
-        <button class="nav-btn" onclick="changeDay(1)">Vor &#9654;</button>
-    </nav>
-
-    <main class="card">
-        <div id="riddle-view">
-            <div class="tag">Tages-Scherzfrage</div>
-            <div class="question-text" id="question-text">Lade Frage...</div>
-
-            <div class="input-group">
-                <input type="text" id="answer-input" placeholder="Deine Antwort eingeben..." onkeypress="if(event.key==='Enter') checkAnswer()">
-                <div class="btn-row">
-                    <button class="btn-primary" onclick="checkAnswer()">Wahrheit freischalten</button>
-                    <button class="btn-secondary" onclick="showHint()">Hinweis</button>
-                </div>
-            </div>
-            <div class="feedback" id="feedback-text"></div>
+    <!-- Header mit sauber repariertem ZUNTNER Logo + Start-Demotivation -->
+    <header class="header-box">
+        <div class="logo-wrapper">
+            <!-- Sauber rekonstruiertes ZUNTNER Logo (Z-Monogramm + Schriftzug) -->
+            <svg class="zuntner-logo" viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZUNTNER Logo">
+                <!-- Geometrisches Z-Emblem oben -->
+                <polygon points="82,8 178,8 178,26 116,74 178,74 178,92 82,92 82,74 144,26 82,26" fill="#ffffff"/>
+                <rect x="74" y="8" width="12" height="84" fill="#ff007f"/>
+                <rect x="174" y="8" width="12" height="84" fill="#ff007f"/>
+                <!-- Markenschriftzug ZUNTNER -->
+                <text x="130" y="144" text-anchor="middle" fill="#ffffff" font-family="'Bebas Neue', 'Anton', 'Oswald', sans-serif" font-size="56" font-weight="700" letter-spacing="6">ZUNTNER</text>
+            </svg>
         </div>
 
-        <div id="solved-view" class="hidden">
-            <div class="tag">Deine bittere Wahrheit des Tages</div>
-            <div class="truth-box">
-                <div class="truth-text" id="truth-text"></div>
+        <div class="system-title">[ ZUGANG ZUR REALITÄT GESPERRT ]</div>
+        <div class="intro-demotivation" id="header-demotivation">
+            „Du hast heute schon nichts erreicht – warum sollte es ausgerechnet jetzt besser werden? Löse die Frage und hol dir deine tägliche Ohrfeige ab.“
+        </div>
+    </header>
+
+    <!-- Info & Statistik Kacheln -->
+    <div class="info-grid">
+        <div class="info-tile">
+            <div class="info-label">Gelöste Wahrheiten</div>
+            <div class="info-val" id="stat-solved">0 / 365</div>
+        </div>
+        <div class="info-tile">
+            <div class="info-label">Fehlversuche</div>
+            <div class="info-val" id="stat-fails">0</div>
+        </div>
+        <div class="info-tile">
+            <div class="info-label">Motivierungs-Level</div>
+            <div class="info-val" style="color: var(--neon-pink);">0,0 %</div>
+        </div>
+    </div>
+
+    <!-- Tages-Navigation -->
+    <nav class="nav-bar">
+        <button class="nav-btn" onclick="changeDay(-1)">&#9664; Gestern</button>
+        <div class="day-display">
+            <div class="day-main">TAG <span id="day-number">1</span> / 365</div>
+            <div class="day-sub" id="day-status-text">Aktuelles Tagesrätsel</div>
+        </div>
+        <button class="nav-btn" onclick="changeDay(1)">Morgen &#9654;</button>
+    </nav>
+
+    <!-- Haupt-Terminal -->
+    <main class="terminal-card">
+        <!-- Ansicht 1: Ungelöstes Rätsel -->
+        <div id="riddle-view">
+            <div class="badge">Sicherheitsabfrage // Tag <span id="badge-day">1</span></div>
+            <div class="pre-warning">Beweise, dass zumindest ein Rest Verstand vorhanden ist:</div>
+
+            <div class="question-box">
+                <div class="question-text" id="question-text">Lade Scherzfrage...</div>
             </div>
 
-            <div class="social-section">
-                <div class="social-title">Elend teilen:</div>
-                <div class="social-grid">
-                    <a id="share-wa" class="social-btn" target="_blank" rel="noopener">
+            <div class="input-area">
+                <input type="text" id="answer-input" placeholder="Lösungswort hier eintippen..." onkeypress="if(event.key==='Enter') checkAnswer()">
+                <div class="action-row">
+                    <button class="btn-pink" onclick="checkAnswer()">Wahrheit entsperren</button>
+                    <button class="btn-outline" onclick="showHint()">Hinweis anfordern</button>
+                </div>
+            </div>
+            <div class="feedback-line" id="feedback-text"></div>
+        </div>
+
+        <!-- Ansicht 2: Gelöster Tag + Bittere Wahrheit + Social Media mit Logos -->
+        <div id="solved-view" class="hidden">
+            <div class="badge">Zugang gewährt // Bittere Wahrheit</div>
+            <div class="pre-warning">Herzlichen Glückwunsch. Du hast deine Zeit erfolgreich verschwendet:</div>
+
+            <div class="truth-container">
+                <div class="truth-quote" id="truth-text"></div>
+                <div class="truth-sub">— ZUNTNER Realitäts-Archiv, Tag <span id="truth-day">1</span></div>
+            </div>
+
+            <!-- Social Media Buttons mit Logos -->
+            <div class="share-box">
+                <div class="share-heading">Andere mit runterziehen (Teilen):</div>
+                <div class="share-buttons">
+                    <a id="share-wa" class="soc-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24"><path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.77.46 3.49 1.34 5.01L2 22l5.13-1.34c1.47.8 3.13 1.22 4.9 1.22 5.52 0 10-4.48 10-10S17.55 2 12.03 2zm5.83 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
                         WhatsApp
                     </a>
-                    <a id="share-tg" class="social-btn" target="_blank" rel="noopener">
+                    <a id="share-tg" class="soc-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24"><path d="M11.94 2C6.45 2 2 6.45 2 11.94c0 5.49 4.45 9.94 9.94 9.94 5.49 0 9.94-4.45 9.94-9.94C21.88 6.45 17.43 2 11.94 2zm4.88 6.8l-1.67 7.87c-.12.56-.45.7-.92.43l-2.54-1.87-1.22 1.18c-.14.14-.25.25-.51.25l.18-2.58 4.7-4.25c.2-.18-.05-.28-.32-.1l-5.81 3.66-2.5-.78c-.54-.17-.55-.54.11-.8l9.78-3.77c.45-.17.85.1.72.76z"/></svg>
                         Telegram
                     </a>
-                    <a id="share-x" class="social-btn" target="_blank" rel="noopener">
+                    <a id="share-x" class="soc-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
                         X
                     </a>
-                    <a id="share-fb" class="social-btn" target="_blank" rel="noopener">
+                    <a id="share-fb" class="soc-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
                         Facebook
                     </a>
-                    <button class="social-btn" onclick="copyForApp('Instagram')">
+                    <button class="soc-btn" onclick="copyForApp('Instagram')">
                         <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
                         Instagram
                     </button>
-                    <button class="social-btn" onclick="copyForApp('TikTok')">
+                    <button class="soc-btn" onclick="copyForApp('TikTok')">
                         <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
                         TikTok
                     </button>
-                    <a id="share-mail" class="social-btn">
+                    <a id="share-mail" class="soc-btn">
                         <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         E-Mail
                     </a>
                 </div>
-                <div class="feedback" id="copy-feedback"></div>
+                <div class="feedback-line" id="copy-feedback"></div>
             </div>
         </div>
 
-        <div id="locked-view" class="locked-box hidden">
-            <div class="tag">Zugang verweigert</div>
-            <div class="question-text">Deine Zukunft ist genauso verschlossen wie dieser Tag. Komm morgen wieder.</div>
-            <div class="countdown" id="countdown-timer">00:00:00</div>
-            <button class="btn-primary" onclick="jumpToToday()">Zurück zum heutigen Elend</button>
+        <!-- Ansicht 3: Zukunftssperre -->
+        <div id="locked-view" class="hidden">
+            <div class="badge">Zeitschloss aktiv // Zugriff verweigert</div>
+            <div class="question-box">
+                <div class="question-text">Deine Zukunft ist genauso verschlossen wie dieser Tag. Nächste Demotivation wird freigeschaltet in:</div>
+                <div class="countdown-display" id="countdown-timer">00:00:00</div>
+            </div>
+            <button class="btn-pink" onclick="jumpToToday()">Zurück zum heutigen Elend</button>
         </div>
     </main>
 
-    <section class="paypal-card">
-        <div class="paypal-title">Schmerzensgeld dalassen</div>
-        <div class="paypal-sub">Wenn dir die Wahrheit wehgetan hat, unterstütze dieses Projekt freiwillig via PayPal:</div>
-        <div class="paypal-buttons">
-            <a class="pp-btn" href="https://www.paypal.com/paypalme/fussballwm2018/1EUR" target="_blank" rel="noopener">1 €</a>
-            <a class="pp-btn" href="https://www.paypal.com/paypalme/fussballwm2018/3EUR" target="_blank" rel="noopener">3 €</a>
-            <a class="pp-btn" href="https://www.paypal.com/paypalme/fussballwm2018/5EUR" target="_blank" rel="noopener">5 €</a>
+    <!-- Spielregeln & Warnhinweis (wie im ersten Design) -->
+    <section class="manifesto-box">
+        <div class="manifesto-title">[ System-Protokoll & Spielregeln ]</div>
+        <ul class="manifesto-list">
+            <li>Jeden Kalendertag wird exakt eine neue Scherzfrage freigeschaltet – Vordrängeln ist zwecklos.</li>
+            <li>Falsche Antworten bestätigen lediglich, was alle anderen ohnehin schon über dich denken.</li>
+            <li>Nach der Lösung erwartet dich kein Lob, kein Keks und keine Hoffnung – nur die ungeschönte Wahrheit.</li>
+            <li>Vergangene Tage bleiben im Archiv abrufbar, falls du dir dein Versagen noch einmal durchlesen willst.</li>
+        </ul>
+    </section>
+
+    <!-- PayPal Spenden-Sektion -->
+    <section class="paypal-box">
+        <div class="pp-heading">Schmerzensgeld hinterlassen</div>
+        <div class="pp-desc">Die Wahrheit tut weh, aber wenigstens war sie kostenlos. Freiwillige Spende via PayPal:</div>
+        <div class="pp-row">
+            <a class="pp-link" href="https://www.paypal.com/paypalme/fussballwm2018/1EUR" target="_blank" rel="noopener">1 €</a>
+            <a class="pp-link" href="https://www.paypal.com/paypalme/fussballwm2018/3EUR" target="_blank" rel="noopener">3 €</a>
+            <a class="pp-link" href="https://www.paypal.com/paypalme/fussballwm2018/5EUR" target="_blank" rel="noopener">5 €</a>
         </div>
-        <div class="custom-pp">
+        <div class="pp-custom">
             <input type="number" id="custom-amount" min="1" step="1" placeholder="Betrag €">
-            <button class="btn-secondary" onclick="donateCustom()">Freier Betrag</button>
+            <button class="btn-outline" onclick="donateCustom()">Freier Betrag</button>
         </div>
     </section>
 </div>
 
 <script>
-    // 100 abwechslungsreiche Scherzfragen (rotieren sauber über alle 365 Tage)
+    const headerQuotes = [
+        "„Du hast heute schon nichts erreicht – warum sollte es ausgerechnet jetzt besser werden?“",
+        "„Gib niemals auf! Außer natürlich, es ist völlig aussichtslos. So wie bei dir.“",
+        "„Licht am Ende des Tunnels? Keine Sorge, das ist nur der entgegenkommende Zug.“",
+        "„Du bist einzigartig. Genau wie alle anderen acht Milliarden Menschen auch.“",
+        "„Jede Leiche auf dem Mount Everest war einmal eine extrem motivierte Person.“"
+    ];
+
     const riddlesPool = [
         { q: "Was wird immer größer, je mehr man davon wegnimmt?", a: ["loch", "ein loch"], h: "Man gräbt es in die Erde." },
         { q: "Welches Tier kann höher springen als ein Haus?", a: ["alle", "jedes", "alle tiere", "jedes tier"], h: "Häuser können nicht springen." },
@@ -464,9 +681,9 @@
         { q: "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", a: ["mount everest", "everest"], h: "Er war schon immer da." },
         { q: "Was kann man brechen, ohne es anzufassen?", a: ["versprechen", "ein versprechen", "herz", "schweigen"], h: "Man gibt es jemandem." },
         { q: "Was hat ein Auge, kann aber nichts sehen?", a: ["nadel", "nähnadel", "sturm", "hurrikan"], h: "Man fädelt Garn ein." },
-        { q: "Welche Bank hat kein Geld?", a: ["sandbank", "parkbank", "sitzbank"], h: "Steht im Park oder am Meer." },
+        { q: "Welche Bank hat kein Geld?", a: ["sandbank", "parkbank", "sitzbank"], h: "Steht im Park oder im Meer." },
         { q: "Was steigt hoch, kommt aber niemals wieder herunter?", a: ["alter", "das alter", "dein alter"], h: "Passiert an jedem Geburtstag." },
-        { q: "Was steht am Ende jedes Regenbogens?", a: ["n", "der buchstabe n"], h: "Schau auf das Wort selbst." },
+        { q: "Was ist am Ende jedes Regenbogens?", a: ["n", "der buchstabe n"], h: "Schau auf das Wort selbst." },
         { q: "Was muss man erst kaputtmachen, bevor man es benutzen kann?", a: ["ei", "ein ei"], h: "Kommt vom Huhn." },
         { q: "Welcher Vogel legt keine Eier?", a: ["männchen", "der hahn", "männliche vögel"], h: "Biologie-Grundwissen." },
         { q: "Was wird kürzer, je länger man daran zieht?", a: ["zigarette", "eine zigarette", "zigarre"], h: "Raucher wissen es." },
@@ -488,73 +705,22 @@
         { q: "Welches Bett hat keine Matratze?", a: ["flussbett", "blumenbett", "nagelbett"], h: "Wasser fließt darin." },
         { q: "Was hat zwei Zeiger, aber keine Finger?", a: ["uhr", "armbanduhr", "wanduhr"], h: "Tickt." },
         { q: "Was kann man nicht sehen, nicht hören, nicht anfassen, aber trotzdem verlieren?", a: ["verstand", "den verstand", "zeit", "geduld"], h: "Passiert, wenn man verrückt wird." },
-        { q: "Welcher Bauer hat keine Tiere und keinen Traktor?", a: ["schachbauer", "bauer beim schach"], h: "Steht auf 64 Feldern." },
-        { q: "Was wird kleiner, wenn man es umdreht?", a: ["9", "die 9", "neun"], h: "Eine Ziffer." },
-        { q: "Welcher Zahn beißt nie?", a: ["löwenzahn", "milchzahn", "weisheitszahn"], h: "Wächst auf der Wiese." },
-        { q: "Was geht über das Wasser und wird doch nicht nass?", a: ["schatten", "der schatten", "brücke"], h: "Folgt dir bei Sonne." },
-        { q: "Welche Ente legt keine Eier?", a: ["badeente", "gummiente", "zeitungsente"], h: "Schwimmt in der Wanne." },
-        { q: "Was hat eine Zunge, kann aber nicht sprechen?", a: ["schuh", "ein schuh"], h: "Sitzt unter den Schnürsenkeln." },
-        { q: "Welcher Geist hat noch nie jemanden erschreckt?", a: ["himbeergeist", "teamgeist"], h: "Steht in der Bar oder im Büro." },
-        { q: "Was steht mitten in Paris?", a: ["r", "der buchstabe r"], h: "Schau auf die Buchstaben des Stadtnamens." },
-        { q: "Welcher Peter macht am meisten Krach?", a: ["trompeter", "der trompeter"], h: "Ein Musiker." },
-        { q: "Was hat Flügel, kann aber nicht fliegen?", a: ["klavier", "flügel", "fenster", "nase"], h: "Steht im Konzertsaal." },
-        { q: "Welche Birne kann man nicht essen?", a: ["glühbirne", "die glühbirne"], h: "Hängt an der Decke." },
-        { q: "Was hat vier Räder und Fliegen?", a: ["müllwagen", "ein müllwagen"], h: "Kommt einmal die Woche vorbei." },
-        { q: "Welcher Fall tut nicht weh?", a: ["wasserfall", "zufall", "einfall"], h: "Passiert im Fluss oder im Kopf." },
-        { q: "Was ist weiß, wenn es schmutzig ist, und schwarz, wenn es sauber ist?", a: ["tafel", "schultafel", "kreidetafel"], h: "Hängt im Klassenzimmer." },
-        { q: "Welcher König hat kein Land?", a: ["zaunkönig", "skatkönig", "schachkönig"], h: "Ein kleiner Vogel oder eine Spielkarte." },
-        { q: "Was kann man teilen, ohne ein Messer zu benutzen?", a: ["geheimnis", "meinung", "freude", "leid"], h: "Man erzählt es weiter." },
-        { q: "Welcher Stuhl hat keine Lehne?", a: ["dachstuhl", "fahrstuhl", "webstuhl"], h: "Steckt ganz oben im Haus." },
-        { q: "Was wird umso schärfer, je öfter man es benutzt?", a: ["verstand", "gehirn", "zunge"], h: "Sitzt im Kopf." },
-        { q: "Welche Schnecke hat kein Haus?", a: ["nacktschnecke", "zimtschnecke"], h: "Kriecht im Garten oder liegt beim Bäcker." },
-        { q: "Was hat keinen Anfang und kein Ende?", a: ["kreis", "ring", "kugel"], h: "Geometrische Form." },
-        { q: "Welcher Hammer nagelt nichts fest?", a: ["vorschlaghammer", "presslufthammer", "katzenjammer"], h: "Macht Lärm oder Kopfschmerzen." },
-        { q: "Was fällt ins Wasser und macht kein Platsch?", a: ["schatten", "licht", "sonnenstrahl"], h: "Wiegt nichts." },
-        { q: "Welcher Hahn kräht niemals?", a: ["wasserhahn", "zapfhahn"], h: "Liefert Flüssigkeit." },
-        { q: "Was hat tausend Nadeln und kann nicht nähen?", a: ["tanne", "igel", "fichte", "kaktus"], h: "Steht im Wald." },
-        { q: "Welcher Hund bellt nie?", a: ["seehund", "hotdog", "schweinehund"], h: "Lebt im Meer oder im Brötchen." },
-        { q: "Was hat einen Kopf, einen Fuß, aber keinen Körper?", a: ["pilz", "ein pilz"], h: "Wächst im Wald." },
-        { q: "Welche Nuss wächst auf keinem Baum?", a: ["kopfnuss", "erdnuss", "kokosnuss"], h: "Tut auf dem Kopf weh." },
-        { q: "Was wird immer feuchter, je mehr es trocknet?", a: ["handtuch", "geschirrtuch"], h: "Klassiker in der Küche." },
-        { q: "Welcher Tag ist der längste im Jahr?", a: ["21. juni", "sommersonnenwende", "montag"], h: "Gefühlt immer der Wochenstart." },
-        { q: "Was gehört dir, aber andere reden öfter darüber als du?", a: ["ruf", "dein ruf", "name"], h: "Dein Image." },
-        { q: "Welche Brille sitzt auf keiner Nase?", a: ["klobrille", "toilettenbrille"], h: "Im Badezimmer." },
-        { q: "Was kann man nicht kaufen, nicht verkaufen und trotzdem verschenken?", a: ["liebe", "zeit", "lächeln", "vertrauen"], h: "Kostet nichts." },
-        { q: "Welcher Bär frisst keinen Honig?", a: ["waschbär", "gummibär", "brummbär"], h: "Liegt in der Tüte." },
-        { q: "Was hat zwei Beine und kann trotzdem nicht gehen?", a: ["hose", "eine hose", "leiter"], h: "Zieht man an." },
-        { q: "Welcher Kater trinkt keine Milch?", a: ["muskelkater", "alkoholkater", "kater"], h: "Kommt nach dem Sport oder Feiern." },
-        { q: "Was ist oben grün, unten braun und hat einen dicken Bauch?", a: ["baum", "ein baum"], h: "Wächst im Park." },
-        { q: "Welche Kugel rollt nicht?", a: ["erdkugel", "schneekugel", "christbaumkugel"], h: "Hängt am Baum." },
-        { q: "Was hat einen Deckel, aber keinen Topf?", a: ["buch", "auge", "mülleimer"], h: "Klappt man auf." },
-        { q: "Welcher Vogel kann rückwärts fliegen?", a: ["kolibri", "der kolibri"], h: "Winzig klein." },
-        { q: "Was ist voller Ringe, aber trägt keinen Schmuck?", a: ["baumstamm", "saturn", "zwiebel"], h: "Sieht man beim Sägen." },
-        { q: "Welcher Stein ist immer nass?", a: ["stein im meer", "nierenstein", "wasserstein"], h: "Liegt unter Wasser." },
-        { q: "Was hat viele Augen und kann doch nicht sehen?", a: ["würfel", "spielwürfel", "kartoffel"], h: "Braucht man beim Brettspiel." },
-        { q: "Welche Fliege hat keine Flügel?", a: ["fliege", "anzugfliege", "krawatte"], h: "Trägt man am Hemdkragen." },
-        { q: "Was geht die Treppe hoch und runter, ohne sich zu bewegen?", a: ["geländer", "treppengeländer", "teppich"], h: "Man hält sich daran fest." },
-        { q: "Welcher Salat schmeckt niemandem?", a: ["kabelsalat", "bandsalat"], h: "Liegt hinter dem Fernseher." },
-        { q: "Was hat einen Bart, aber kein Kinn?", a: ["schlüssel", "ein schlüssel"], h: "Steckt im Schloss." },
-        { q: "Welche Pflanze kann nicht vertrocknen?", a: ["plastikpflanze", "kunstblume"], h: "Besteht aus Kunststoff." },
-        { q: "Was hat nur ein Bein und einen Hut?", a: ["pilz", "fliegenpilz"], h: "Steht im Moos." },
-        { q: "Welcher Zug hat keine Schienen?", a: ["durchzug", "umzug", "schachzug"], h: "Macht das Fenster zu!" },
-        { q: "Was ist so zerbrechlich, dass es schon kaputtgeht, wenn man seinen Namen ausspricht?", a: ["stille", "die stille", "ruhe"], h: "Pssst!" },
-        { q: "Welcher Kuchen wird nicht gebacken?", a: ["mutterkuchen", "pfefferkuchen", "sandkuchen"], h: "Spielen Kinder im Sandkasten." },
-        { q: "Was hat einen Hals, zwei Arme, aber keinen Kopf?", a: ["pullover", "hemd", "jacke"], h: "Hängt im Kleiderschrank." },
-        { q: "Welche Glocke läutet nie?", a: ["käseglocke", "taucherglocke", "schneeglöckchen"], h: "Steht auf dem Frühstückstisch." },
-        { q: "Was hat viele Zähne und gehört trotzdem ins Haar?", a: ["kamm", "haarkamm"], h: "Zum Frisieren." },
-        { q: "Welcher Fuchs hat kein Fell?", a: ["schlaufuchs", "rotfuchs"], h: "Ein cleverer Mensch." },
-        { q: "Was ist immer vor dir, aber du kannst es nie sehen?", a: ["zukunft", "die zukunft"], h: "Kommt erst noch." },
-        { q: "Welche Brücke hat kein Wasser unter sich?", a: ["zahnbrücke", "eselsbrücke"], h: "Hilft beim Erinnern." },
-        { q: "Was kommt einmal in einer Minute, zweimal in einem Moment, aber nie in tausend Jahren vor?", a: ["m", "der buchstabe m"], h: "Schau auf die Rechtschreibung." },
-        { q: "Welcher Nagel braucht keinen Hammer?", a: ["fingernagel", "fußnagel", "zehennagel"], h: "Wächst an dir." },
-        { q: "Was wird immer weniger, je mehr man es teilt?", a: ["geld", "kuchen", "pizza"], h: "Tut im Geldbeutel weh." }
+        { q: "Was kommt einmal in jeder Minute, zweimal in jedem Moment, aber nie in tausend Jahren vor?", a: ["m", "der buchstabe m"], h: "Buchstaben zählen." },
+        { q: "Welche Ente hat nur zwei Beine?", a: ["alle", "jede", "jede ente"], h: "Enten haben immer zwei Beine." },
+        { q: "Was hat Städte, aber keine Häuser; Wälder, aber keine Bäume; und Wasser, aber keine Fische?", a: ["landkarte", "karte", "weltkarte"], h: "Hilft bei der Navigation." },
+        { q: "Welcher Monat hat 28 Tage?", a: ["alle", "jeder", "alle monate"], h: "Nicht nur der Februar." },
+        { q: "Was sitzt auf dem Baum und winkt?", a: ["huhu", "ein huhu"], h: "Klingt wie ein Gruß." },
+        { q: "Was ist grün und klopft an die Tür?", a: ["klopfsalat", "ein klopfsalat"], h: "Eine Beilage." },
+        { q: "Was liegt am Strand und redet undeutlich?", a: ["nuschel", "eine nuschel"], h: "Reimt sich auf Muschel." },
+        { q: "Was ist weiß und stört beim Essen?", a: ["lawine", "eine lawine"], h: "Kommt im Winter vom Berg." },
+        { q: "Welches Obst ist immer beleidigt?", a: ["schmollbirne", "beleidigte leberwurst"], h: "Eine Birne." },
+        { q: "Was hat 13 Herzen, aber keine anderen Organe?", a: ["kartenspiel", "kartendeck", "pokerkarten"], h: "Herz-Ass bis Herz-König." }
     ];
 
-    // 100 rabenschwarze, derbe, rechtschreibgeprüfte Demotivationen
     const truthsPool = [
         "Du bist wie ein schwarzes Loch: Du ziehst allen um dich herum die Energie aus dem Körper und gibst nichts zurück.",
         "Selbst ein Regenwurm hat bessere Aufstiegschancen als du in deinem aktuellen Leben.",
-        "Dein Name fällt meistens nur dann, wenn jemand ein schlechtes Beispiel braucht.",
+        "Dein Name fällt meistens nur dann, wenn jemand ein abschreckendes Beispiel braucht.",
         "Deine Pläne sind wie ein zahnloser Tiger: Lautes Gebrüll, null Biss und am Ende lacht jeder darüber.",
         "Du trittst seit Jahren auf der Stelle und nennst es trotzdem stolz deine persönliche Entwicklung.",
         "Dein Lebenslauf hat mehr Löcher als ein Schwamm, saugt aber leider überhaupt keinen Erfolg auf.",
@@ -564,108 +730,52 @@
         "Manche Menschen haben einen Kopf, benutzen ihn aber seltener als eine leere Pfandflasche.",
         "Wenn es Pech regnet, stehst du garantiert ohne Schirm und mit offenem Mund draußen.",
         "Dein Gesicht spricht Bände – leider ist es ein langweiliger Roman ohne Happy End.",
-        "Ein alter Holztisch leistet an einem Tag mehr nützliche Arbeit als du in einer ganzen Arbeitswoche.",
+        "Ein alter Holztisch leistet an einem Tag mehr nützliche Arbeit als du in einer ganzen Woche.",
         "Du übersiehst das Offensichtliche selbst dann, wenn es dir direkt auf den Kopf fällt.",
         "Deine guten Vorsätze halten kürzer als ein Keks in der Kaffeepause.",
         "Du bist blind für deine eigenen Fehler, aber ein Adlerauge für den kleinsten Makel bei anderen.",
         "Auf deinem Kontostand herrscht mehr gähnende Leere als auf einer Parkbank im Schneesturm.",
         "Du wirst jedes Jahr älter, aber kein bisschen weiser – nur teurer in der Instandhaltung.",
         "Am Ende deines Regenbogens wartet kein Goldtopf, sondern nur die nächste Mahnung.",
-        "Alles, was du anfasst, geht kaputt – nur benutzen kann es danach niemand mehr.",
+        "Alles, was du anfasst, geht kaputt – nur reparieren kann es danach niemand mehr.",
         "Von dir erwartet sowieso niemand mehr, dass jemals etwas Produktives dabei herauskommt.",
         "Deine Geduld und dein Talent sind beide extrem kurz geraten.",
         "Die Zeit läuft gnadenlos gegen dich und du schaust einfach nur dabei zu.",
         "Deine Ausreden sind ein endloses Meer aus heißer Luft.",
-        "Du reichst anderen den kleinen Finger und merkst nicht, dass dich trotzdem keiner haben will.",
+        "Du reichst anderen den kleinen Finger und merkst nicht, dass dich trotzdem keiner will.",
         "Du rennst den ganzen Tag im Kreis und bist am Abend einfach nur komplett ausgelatscht.",
         "Im Boxring des Lebens liegst du schon nach drei Sekunden freiwillig auf den Brettern.",
         "Das Einzige, was du zuverlässig einfängst, sind Enttäuschungen und schlechte Laune.",
         "Deine Motivation glüht kurz auf und zerfällt sofort zu wertloser Asche.",
-        "Für den Erfolg fehlt dir schlichtweg der passende Schlüssel – und das richtige Haus.",
-        "Du bist ein offenes Buch – leider ein ziemlich langweiliges ohne Handlung.",
+        "Für den Erfolg fehlt dir schlichtweg der passende Schlüssel – und die Tür auch.",
+        "Du bist ein offenes Buch – leider ein ziemlich dünnes ohne Handlung.",
         "Du klickst dich durchs Leben, aber ein echter Fortschritt wird dabei nie heruntergeladen.",
         "Du hast weniger Rückgrat als ein billiger Klappstuhl.",
         "Über deinem Kopf hängt dauerhaft eine dunkle Gewitterwolke – und das völlig zu Recht.",
         "In deinem Stammbaum war offenbar schon länger niemand mehr besonders hell.",
-        "Egal wie du es drehst und wendest: Dein Leben bleibt ein Minusgeschäft.",
+        "Egal wie du es drehst und wendest: Es bleibt ein Minusgeschäft.",
         "Deine Aufmerksamkeitsspanne ist noch kürzer als dein Atem nach zwei Treppenstufen.",
         "Wie man sich bettet, so liegt man – und du liegst ganz tief unten.",
         "Jedes Ticken der Uhr erinnert dich daran, wie viel Zeit du schon verschwendet hast.",
-        "Was man nie besessen hat, kann man immerhin nicht verlieren – Glückwunsch zu deinem Verstand!",
-        "Jede Leiche auf dem Mount Everest war einmal eine extrem motivierte Person. Bleib lieber auf dem Sofa.",
-        "Gib niemals auf! Außer natürlich, es ist völlig aussichtslos. So wie bei dir jetzt.",
-        "Der Weg zum Erfolg ist bei dir nicht nur wegen Bauarbeiten gesperrt, sondern komplett abgerissen.",
-        "Teamwork ist wichtig: So hat man immer jemanden, dem man dein Versagen in die Schuhe schieben kann.",
-        "Es gibt immer jemanden, der es besser kann als du – eigentlich sogar fast jeder.",
-        "Das Licht am Ende des Tunnels ist bei deinem Glück garantiert der entgegenkommende Güterzug.",
-        "Du bist einzigartig. Genau wie die acht Milliarden anderen Menschen, die ebenfalls nichts reißen.",
-        "Wenn du denkst, es geht nicht mehr, kommt garantiert der nächste Rückschlag daher.",
-        "Dein Potenzial ist wie ein Einhorn: Alle reden davon, aber gesehen hat es noch niemand.",
-        "Manchmal bist du der Hund und manchmal bist du der Baum – du bist meistens der Hydrant.",
-        "Deine Komfortzone ist inzwischen so groß, dass sie eine eigene Postleitzahl braucht.",
-        "Wer nichts erwartet, wird nicht enttäuscht – deshalb bist du in deinem Umfeld so beliebt.",
-        "Du hast das Gesicht für das Radio und die Stimme für den Stummfilm.",
-        "Deine besten Jahre liegen hinter dir – und selbst die waren ziemlich mittelmäßig.",
-        "Wenn Dummheit wehtun würde, bräuchtest du rund um die Uhr eine Vollnarkose.",
-        "Du bist nicht faul, du befindest dich lediglich im dauerhaften Energiesparmodus ohne Neustart.",
-        "Schönheit liegt im Auge des Betrachters – bei dir müssen die Leute allerdings beide Augen zudrücken.",
-        "Dein Schutzengel hat längst gekündigt und arbeitet jetzt lieber in der Notaufnahme.",
-        "Du bist der lebende Beweis dafür, dass die Evolution manchmal auch eine Pause einlegt.",
-        "Wenn du einen Raum betrittst, steigt der durchschnittliche IQ erst dann wieder, wenn du gehst.",
-        "Deine Ziele sind so niedrig gesteckt, dass selbst eine Ameise darüber stolpert.",
-        "Du verwechselst ständige Beschäftigung schon seit Jahren mit echter Leistung.",
-        "Man kann nicht alles haben – in deinem Fall reicht es meistens nicht einmal für das Nötigste.",
-        "Deine Selbstüberschätzung ist das Einzige, was an dir wirklich großartig ist.",
-        "Selbst im Selbstgespräch widerspricht dir dein eigenes Gehirn aus Mitleid.",
-        "Du bist wie eine Wolke: Wenn du verschwindest, wird es ein richtig schöner Tag.",
-        "Dein Lebensmotto lautet: Erst mal abwarten, bis es endgültig zu spät ist.",
-        "Wenn das Leben dir Zitronen gibt, schaffst du es trotzdem, dir den Saft direkt ins Auge zu spritzen.",
-        "Du hast für jede Lösung das passende Problem parat.",
-        "Deine Erfolgsgeschichte passt locker auf die Rückseite einer Briefmarke – in Großschrift.",
-        "Andere lernen aus ihren Fehlern, du sammelst sie wie Treuepunkte im Supermarkt.",
-        "Du bist nicht das gelbe vom Ei, sondern eher die Schale im Biomüll.",
-        "Deine Energie reicht gerade so, um anderen auf die Nerven zu gehen.",
-        "Wenn Bescheidenheit eine Zier ist, bist du komplett nackt unterwegs.",
-        "Du bist so zuverlässig wie eine kaputte Uhr – zweimal am Tag stimmt zufällig etwas.",
-        "Dein Talent versteckt sich so gut, dass nicht einmal ein Spürhund es finden würde.",
-        "Du machst aus einer Mücke keinen Elefanten, sondern gleich eine ganze Katastrophe.",
-        "Dein Kalender ist voll, dein Konto ist leer und dein Kopf macht Feierabend.",
-        "Es ist nie zu spät, alles hinzuwerfen und sich ein neues Hobby zu suchen, in dem man auch scheitert.",
-        "Du bist der Hauptdarsteller in einer Tragikomödie, bei der das Publikum schon vor der Pause geht.",
-        "Deine Gedankengänge sind eine Sackgasse mit Halteverbot.",
-        "Wenn du anpackst, ist es so, als würden zwei andere loslassen.",
-        "Du hast das Charisma einer feuchten Kellertreppe im November.",
-        "Dein Plan B ist genauso schlecht durchdacht wie dein Plan A.",
-        "Du bist nicht gescheitert – du hast nur 365 Wege gefunden, wie es garantiert nicht funktioniert.",
-        "Deine Ansprüche an andere sind im fünften Stock, deine eigene Leistung wohnt im Keller.",
-        "Selbst Google findet auf die Frage nach deinem Sinn im Leben keine passenden Ergebnisse.",
-        "Du bist wie ein Software-Update am Freitagabend: Niemand will dich und danach läuft alles schlechter.",
-        "Deine Disziplin ist wie ein Geist – man hört davon, aber erlebt sie nie.",
-        "Du bist der Grund, warum auf Shampooflaschen eine Gebrauchsanweisung steht.",
-        "Dein innerer Schweinehund hat dich längst an der Leine und geht mit dir Gassi.",
-        "Wenn Pech olympisch wäre, würdest du trotzdem nur den undankbaren vierten Platz holen.",
-        "Du bist so tiefenentspannt, dass man regelmäßig deinen Puls überprüfen muss.",
-        "Deine Meinung ist wie ein kostenloses Werbeblatt: Jeder bekommt es, keiner liest es.",
-        "Du hast heute wieder alles gegeben – leider war das wieder einmal viel zu wenig.",
-        "Dein Bauchgefühl hat sich schon vor Jahren wegen Überlastung krankgemeldet.",
-        "Du bist nicht der Mittelpunkt des Universums, sondern eher ein Krümel auf der Tischdecke.",
-        "Deine Zukunft sieht so rosig aus wie ein verbrannter Toast.",
-        "Du schaffst es, selbst bei einem Münzwurf auf der Kante zu landen und zu verlieren.",
-        "Morgen ist auch noch ein Tag – den du höchstwahrscheinlich genauso vergeuden wirst wie heute."
+        "Was man nie besessen hat, kann man immerhin nicht verlieren – Glückwunsch!",
+        "Dein Schutzengel hat längst gekündigt und arbeitet jetzt bei jemandem mit Erfolgsaussichten.",
+        "Wenn Dummheit wehtun würde, bräuchtest du rund um die Uhr Schmerzmittel.",
+        "Du bist der Beweis dafür, dass die Evolution auch mal Rückwärtsgang fährt.",
+        "Deine beste Eigenschaft ist, dass du irgendwann wieder gehst.",
+        "Selbst deine Schatten verlassen dich, sobald es dunkel wird.",
+        "Du bringst so viel Freude in einen Raum, wie ein Steuerprüfer am Montagmorgen.",
+        "Dein Potenzial ist wie ein Einhorn: Alle reden davon, aber niemand hat es je gesehen.",
+        "Du bist nicht völlig nutzlos – als schlechtes Beispiel taugst du immer noch.",
+        "Deine Ziele sind so niedrig gesetzt, dass selbst eine Ameise darüber stolpert.",
+        "Wenn es um Lebensfreude geht, bist du das menschliche Äquivalent zu lauwarmem Leitungswasser."
     ];
 
-    // Erzeuge exakt 365 Tage mit versetzter Kombination aus 100 Fragen & 100 Sprüchen (365 einzigartige Kombinationen)
-    const totalDays = 365;
+    // 365 Tage deterministisch kombinieren
     const daysData = [];
-    for (let i = 0; i < totalDays; i++) {
-        const qObj = riddlesPool[i % riddlesPool.length];
-        const tIdx = (i * 7 + Math.floor(i / 100) * 13) % truthsPool.length;
-        daysData.push({
-            q: qObj.q,
-            a: qObj.a,
-            h: qObj.h,
-            t: truthsPool[tIdx]
-        });
+    for (let i = 0; i < 365; i++) {
+        const r = riddlesPool[i % riddlesPool.length];
+        const t = truthsPool[(i * 7 + Math.floor(i / riddlesPool.length)) % truthsPool.length];
+        daysData.push({ q: r.q, a: r.a, h: r.h, t: t });
     }
 
     function getTodayDayOfYear() {
@@ -681,13 +791,34 @@
 
     const todayDay = getTodayDayOfYear();
     let currentDay = todayDay;
-    let solvedDays = JSON.parse(localStorage.getItem("zuntner_solved_365") || "{}");
+    let solvedDays = JSON.parse(localStorage.getItem("zuntner_solved_v5") || "{}");
+    let failCount = parseInt(localStorage.getItem("zuntner_fails_v5") || "0", 10);
+
+    // Header Info setzen
+    const nowObj = new Date();
+    document.getElementById("today-date-label").textContent =
+        "DATUM: " + nowObj.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+    document.getElementById("header-demotivation").textContent =
+        headerQuotes[todayDay % headerQuotes.length];
+
+    function updateStats() {
+        const solvedCount = Object.keys(solvedDays).length;
+        document.getElementById("stat-solved").textContent = solvedCount + " / 365";
+        document.getElementById("stat-fails").textContent = failCount;
+    }
 
     function renderDay() {
         document.getElementById("day-number").textContent = currentDay;
+        document.getElementById("badge-day").textContent = currentDay;
+        document.getElementById("truth-day").textContent = currentDay;
         document.getElementById("feedback-text").textContent = "";
         document.getElementById("copy-feedback").textContent = "";
         document.getElementById("answer-input").value = "";
+
+        const statusSub = document.getElementById("day-status-text");
+        if (currentDay === todayDay) statusSub.textContent = "Heutiges Tagesrätsel";
+        else if (currentDay < todayDay) statusSub.textContent = "Vergangenes Elend (Archiv)";
+        else statusSub.textContent = "Zukunft (Gesperrt)";
 
         const riddleView = document.getElementById("riddle-view");
         const solvedView = document.getElementById("solved-view");
@@ -703,7 +834,6 @@
         }
 
         const entry = daysData[currentDay - 1];
-
         if (solvedDays[currentDay]) {
             showTruth(entry.t);
         } else {
@@ -718,23 +848,27 @@
         const feedback = document.getElementById("feedback-text");
 
         if (!userVal) {
-            feedback.textContent = "Nichts eingeben ist auch eine Art von Versagen.";
+            feedback.textContent = "Gar nichts einzugeben ist selbst für deine Verhältnisse schwach.";
             return;
         }
 
         const isCorrect = entry.a.some(ans => userVal === ans || userVal.includes(ans));
         if (isCorrect) {
             solvedDays[currentDay] = true;
-            localStorage.setItem("zuntner_solved_365", JSON.stringify(solvedDays));
+            localStorage.setItem("zuntner_solved_v5", JSON.stringify(solvedDays));
+            updateStats();
             showTruth(entry.t);
         } else {
-            feedback.textContent = "Falsch. Wie erwartet.";
+            failCount++;
+            localStorage.setItem("zuntner_fails_v5", String(failCount));
+            updateStats();
+            feedback.textContent = "Falsch. Wie erwartet. Versuch es gar nicht erst mit Denken.";
         }
     }
 
     function showHint() {
         const entry = daysData[currentDay - 1];
-        document.getElementById("feedback-text").textContent = "Hinweis: " + entry.h;
+        document.getElementById("feedback-text").textContent = "Hinweis (weil du es allein nicht schaffst): " + entry.h;
     }
 
     function showTruth(truthText) {
@@ -794,6 +928,7 @@
 
     setInterval(updateCountdown, 1000);
     updateCountdown();
+    updateStats();
     renderDay();
 </script>
 
