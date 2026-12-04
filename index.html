@@ -589,10 +589,10 @@
     <section class="protocol-card">
         <div class="protocol-title">System-Protokoll // Spielregeln ohne Mitleid</div>
         <ul class="protocol-list">
-            <li>Jeden Kalendertag wird exakt eine neue Scherzfrage samt gnadenloser Abrechnung freigeschaltet.</li>
+            <li>Vergangene Tage bleiben im Archiv abrufbar, falls du dir dein Versagen noch einmal durchlesen willst.</li>
             <li>Vorblättern in die Zukunft ist blockiert – deine Ungeduld interessiert hier niemanden.</li>
-            <li>Speichere deine Tages-Demütigung direkt als Grafik für deine Storys oder teile sie per Klick.</li>
-            <li>Nebenwirkungen: Platzende Illusionen, spontane Selbstzweifel und akuter Realitätsverlust.</li>
+            <li>Falsche Antworten bestätigen lediglich, was alle anderen ohnehin schon über dich denken.</li>
+            <li>Nach der Lösung erwartet dich kein Lob, kein Keks und keine Hoffnung – nur die ungeschönte Wahrheit.</li>
         </ul>
     </section>
 
@@ -833,7 +833,7 @@
 
     function triggerHint() {
         const item = schedule[selectedDay - 1];
-        document.getElementById("feedback-msg").textContent = "Almosen-Hinweis: " + item.h;
+        document.getElementById("feedback-msg").textContent = "Hinweis (weil du es allein nicht schaffst): " + item.h;
     }
 
     function openVerdict(text) {
