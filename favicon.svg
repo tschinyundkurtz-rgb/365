@@ -1,0 +1,16 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#080808"/>
+  <text x="256" y="255" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="185" fill="#ffffff" text-anchor="middle" letter-spacing="-4">365</text>
+  <!-- Risse in der Zahl -->
+  <path d="M125 115 L155 160 L135 190 L165 235 M255 110 L235 165 L270 195 L245 250 M380 120 L355 170 L390 205 L360 245" stroke="#080808" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <!-- Gekippte pinke Waage -->
+  <g transform="rotate(-14 256 340)">
+    <rect x="86" y="330" width="340" height="22" rx="6" fill="#ff007f"/>
+    <path d="M76 310 Q136 355 196 310 Z" fill="#ff007f"/>
+    <path d="M316 310 Q376 355 436 310 Z" fill="#ff007f"/>
+  </g>
+  <!-- Standfuss der Waage -->
+  <polygon points="256,320 205,435 307,435" fill="#ff007f"/>
+  <rect x="175" y="425" width="162" height="22" rx="6" fill="#ff007f"/>
+  <circle cx="256" cy="355" r="12" fill="#080808"/>
+</svg>
