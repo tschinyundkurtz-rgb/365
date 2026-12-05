@@ -1,29 +1,19 @@
 <svg xmlns="http://w3.org" width="512" height="512" viewBox="0 0 512 512">
-  <!-- Tiefschwarzer Hintergrund -->
-  <rect width="512" height="512" rx="85" fill="#050505"/>
-
-  <!-- Große weiße Zahl 365 -->
-  <text x="256" y="335" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="250" fill="#ffffff" text-anchor="middle" letter-spacing="-8">365</text>
-
-  <!-- Schwarze Risse durch die Zahl -->
-  <g stroke="#050505" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M105 135 L135 180 L115 225 L150 265 M135 180 L175 195 M115 225 L80 245 M110 295 L140 330"/>
-    <path d="M265 115 L235 170 L260 225 L225 270 L255 335 M235 170 L205 185 M260 225 L295 245"/>
-    <path d="M405 125 L370 175 L395 220 L365 270 L410 330 M370 175 L420 160 M395 220 L430 210"/>
-  </g>
-
-  <!-- Gekippte pinke Waage darunter -->
-  <g stroke="#ff007f" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Standfuß & Dreieck -->
-    <line x1="165" y1="470" x2="345" y2="470"/>
-    <path d="M210 470 L245 405 M300 470 L265 405"/>
-    <circle cx="255" cy="396" r="11" fill="#050505"/>
-
-    <!-- Schräger Balken + linke Platte + rechte Schale -->
-    <g transform="rotate(9 255 396)">
-      <line x1="45" y1="396" x2="465" y2="396"/>
-      <line x1="45" y1="380" x2="175" y2="380"/>
-      <path d="M335 360 L465 360 C465 398 335 398 335 360 Z"/>
-    </g>
+  <rect width="512" height="512" rx="80" fill="#050505"/>
+  <!-- 3 -->
+  <path d="M55 95 H170 V140 L125 190 H170 V320 H55 V275 H125 V230 H80 V190 L125 140 H55 Z" fill="#ffffff"/>
+  <!-- 6 -->
+  <path d="M200 95 H315 V140 H245 V185 H315 V320 H200 Z M245 225 V275 H270 V225 Z" fill="#ffffff"/>
+  <!-- 5 -->
+  <path d="M345 95 H460 V140 H390 V185 H460 V320 H345 V275 H415 V225 H345 Z" fill="#ffffff"/>
+  <!-- Schwarze Risse -->
+  <path d="M85 115 L115 155 L95 195 L135 245 M105 265 L130 305 M235 105 L215 165 L245 215 L215 285 M380 110 L355 170 L390 215 L360 295" stroke="#050505" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <!-- Pinke Waage -->
+  <line x1="160" y1="465" x2="350" y2="465" stroke="#ff007f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M210 465 L255 395 L300 465" stroke="#ff007f" stroke-width="14" fill="none" stroke-linejoin="round"/>
+  <g transform="rotate(9 255 395)">
+    <line x1="45" y1="395" x2="465" y2="395" stroke="#ff007f" stroke-width="14" stroke-linecap="round"/>
+    <line x1="45" y1="378" x2="175" y2="378" stroke="#ff007f" stroke-width="12" stroke-linecap="round"/>
+    <path d="M335 362 H465 C465 395 335 395 335 362 Z" stroke="#ff007f" stroke-width="11" fill="none"/>
   </g>
 </svg>
