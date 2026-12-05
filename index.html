@@ -684,7 +684,7 @@
         <div class="locked-view" id="locked-view">
           <div class="lock-icon">🔒</div>
           <div class="lock-title">Zukunft gesperrt</div>
-          <div class="lock-desc">Ungeduld macht dich auch nicht schlauer. Dieses Blatt öffnet sich erst um Mitternacht:</div>
+          <div class="lock-desc"><h2>Du kommst ja nicht mal mit dem heutigen Tag klar – was willst du dann schon in der Zukunft?</h2>                                                               Ungeduld macht dich auch nicht schlauer. Dieses Blatt öffnet sich erst um Mitternacht:</div>
           <div class="countdown-box" id="countdown-timer">00:00:00</div>
         </div>
       </div>
@@ -749,41 +749,41 @@
 
   // --- FRAGEN-DATENBANK (35 rabenschwarze Scherzfragen, rotierend für 365 Tage) ---
   var questions = [
-    { q: "Was ist der Unterschied zwischen einem Optimisten und einem Pessimisten auf der Intensivstation?", keys: ["blutgruppe", "positiv", "negativ"], hint: "Es geht um die Buchstaben und Vorzeichen auf dem Blutbeutel.", sol: "Der Optimist hat Blutgruppe A Positiv, der Pessimist A Negativ." },
-    { q: "Was haben schwarzer Humor und ein Bein gemeinsam?", keys: ["nicht jeder", "hat"], hint: "Manche Leute gehen leer aus.", sol: "Nicht jeder hat eins." },
-    { q: "Was steht auf dem Grabstein eines Mathematikers?", keys: ["rechnen", "gerechnet"], hint: "Ein typisches Berufsrisiko bei Zahlen.", sol: "Damit hat er nicht gerechnet." },
-    { q: "Was ist weiß und stört beim Essen?", keys: ["lawine"], hint: "Kommt im Winter schnell den Berg herunter.", sol: "Eine Lawine." },
-    { q: "Was liegt am Strand und redet völlig undeutlich?", keys: ["nuschel"], hint: "Ein Meeresbewohner mit Sprachfehler.", sol: "Eine Nuschel." },
-    { q: "Wie nennt man einen Bumerang, der nicht mehr zurückkommt?", keys: ["stock"], hint: "Ein ganz normales Stück Holz.", sol: "Einen Stock." },
-    { q: "Was ist grün und klopft an deine Haustür?", keys: ["klopfsalat"], hint: "Ein Gemüse mit Manieren.", sol: "Ein Klopfsalat." },
-    { q: "Was ist braun, klebrig und läuft durch die Wüste?", keys: ["karamell"], hint: "Klingt fast wie ein Wüstentier mit Höckern.", sol: "Ein Karamell." },
-    { q: "Was steht auf dem Grabstein eines Spanners?", keys: ["weg", "fenster"], hint: "Er schaut jetzt nicht mehr zu.", sol: "Der ist jetzt weg vom Fenster." },
-    { q: "Was ist der Unterschied zwischen einem schlechten Fallschirmspringer und einem guten?", keys: ["klatsch", "erst"], hint: "Es geht um die Reihenfolge von Geräusch und Aufprall.", sol: "Beim guten macht es erst 'Puff' und dann 'Klatsch', beim schlechten umgekehrt." },
-    { q: "Was ist orange und läuft durch den Wald?", keys: ["wanderine"], hint: "Eine Zitrusfrucht auf Wanderschaft.", sol: "Eine Wanderine." },
-    { q: "Was macht ein Clown im Büro?", keys: ["faxen"], hint: "Altes Bürogerät trifft auf Zirkus.", sol: "Faxen." },
-    { q: "Was ist rot und schlecht für die Zähne?", keys: ["backstein", "ziegelstein", "ziegel"], hint: "Baumaterial im Gesicht.", sol: "Ein Backstein." },
-    { q: "Wie nennt man einen Keks unter einem Baum?", keys: ["schattiges", "plätzchen"], hint: "Perfekt im Sommer, aber auch zu Weihnachten.", sol: "Ein schattiges Plätzchen." },
-    { q: "Was ist klein, grün und dreieckig?", keys: ["kleines", "grünes", "dreieck"], hint: "Denk nicht zu kompliziert.", sol: "Ein kleines grünes Dreieck." },
-    { q: "Was sitzt auf einem Baum und winkt?", keys: ["huhu"], hint: "Ein Nachtvogel sagt Hallo.", sol: "Ein Huhu." },
-    { q: "Was ist gelb und kann nicht schwimmen?", keys: ["bagger"], hint: "Ein schweres Baufahrzeug.", sol: "Ein Bagger." },
-    { q: "Was ist durchsichtig und stinkt nach Karotten?", keys: ["kaninchenfurz", "hasenfurz", "furz"], hint: "Verdauungsprodukt eines Langohrs.", sol: "Ein Kaninchenfurz." },
-    { q: "Was hat vier Beine und kann fliegen?", keys: ["müllwagen", "zwei vögel"], hint: "Entweder ein Fahrzeug mit Fliegen oder zwei Tiere.", sol: "Ein Müllwagen (oder zwei Vögel)." },
-    { q: "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", keys: ["springuin"], hint: "Ein sportlicher Vogel am Südpol.", sol: "Ein Springuin." },
-    { q: "Wie nennt man einen Mann ohne Arme und Beine im Pool?", keys: ["bob"], hint: "Englischer Vorname und ein Verb für treiben.", sol: "Bob." },
-    { q: "Was liegt im Sarg und ist total entspannt?", keys: ["relax", "leiche", "toter"], hint: "Totenruhe wörtlich genommen.", sol: "Eine tiefenentspannte Leiche." },
-    { q: "Was ist der Unterschied zwischen einer Pizza und deinem Verstand?", keys: ["belag", "pizza", "belegt"], hint: "Auf der Pizza ist wenigstens etwas drauf.", sol: "Eine Pizza ist wenigstens belegt." },
-    { q: "Warum dürfen Geister nicht lügen?", keys: ["durchschaut", "durchsichtig"], hint: "Man sieht sofort hindurch.", sol: "Weil man sie sofort durchschaut." },
-    { q: "Was ist grau und telefoniert aus Afrika?", keys: ["telefant"], hint: "Dickhäuter am Hörer.", sol: "Ein Telefant." },
-    { q: "Wie nennt man einen vegetarischen Dinosaurier?", keys: ["brokkolisaurus", "gemüse"], hint: "Klingt wie ein grünes Kohlgemüse.", sol: "Brokkolisaurus." },
-    { q: "Was ist süß und schwingt von Ast zu Ast?", keys: ["tarzipan"], hint: "Dschungelheld trifft auf Mandelmasse.", sol: "Tarzipan." },
-    { q: "Was hängt an der Wand, macht tick-tack und wenn es runterfällt ist die Uhr kaputt?", keys: ["uhr"], hint: "Es steht schon in der Frage.", sol: "Eine Uhr." },
-    { q: "Was ist weiß und schaut durchs Schlüsselloch?", keys: ["spannbettlaken"], hint: "Liegt eigentlich auf der Matratze.", sol: "Ein Spannbettlaken." },
-    { q: "Was sagt ein Hai, nachdem er einen Surfer gefressen hat?", keys: ["brett", "frühstück"], hint: "Nett serviert auf Holz oder Fiberglas.", sol: "Nett angerichtet, so mit Frühstücksbrettchen." },
-    { q: "Was ist blau und steht am Straßenrand?", keys: ["frostituierte"], hint: "Ziemlich unterkühltes Gewerbe.", sol: "Eine Frostituierte." },
-    { q: "Was ist klein, braun und klopft an die Scheibe?", keys: ["baby", "backofen"], hint: "Ganz rabenschwarzer Küchenhumor.", sol: "Ein Baby im Backofen." },
-    { q: "Was hat ein Mann ohne Beine auf dem Konto?", keys: ["stand", "kontostand"], hint: "Etwas, das er im echten Leben nicht hat.", sol: "Einen Kontostand." },
-    { q: "Was ist der Unterschied zwischen einem Ehemann und einem Kaffee?", keys: ["kaffee", "wach", "nervt"], hint: "Einer macht munter, der andere müde.", sol: "Kaffee macht wach, der Ehemann schläfert ein." },
-    { q: "Was steht auf dem Grabstein eines Elektrikers?", keys: ["spannung", "widerstand", "strom"], hint: "Er hatte keinen Widerstand mehr.", sol: "Er leistete keinen Widerstand mehr." }
+   { q: "Was ist der Unterschied zwischen deinem Gehirn und einer Autobahn?", keys: ["verkehr", "nichts los", "leer", "befahren"], hint: "Auf der Autobahn herrscht wenigstens ab und zu Betrieb.", sol: "Auf der Autobahn ist wenigstens ab und zu mal was los." },
+    { q: "Warum hast du mehr Ähnlichkeit mit einer Wolke als mit einem Genie?", keys: ["verziehst", "weg", "schöner", "verschwindest"], hint: "Sobald du weg bist, wird der Tag deutlich angenehmer.", sol: "Wenn du dich verziehst, wird es ein richtig schöner Tag." },
+    { q: "Was haben deine Ausreden und ein durchlöcherter Eimer gemeinsam?", keys: ["hält", "wasser", "nichts", "dicht"], hint: "Beides trägt absolut nichts.", sol: "Keins von beiden hält irgendwas." },
+    { q: "Warum ist dein Lebenslauf das beste Komödienbuch der Welt?", keys: ["witz", "lustig", "lachen", "erfunden"], hint: "Niemand nimmt den Inhalt ernst.", sol: "Weil jeder beim Lesen vor Lachen vom Stuhl fällt." },
+    { q: "Was ist der Unterschied zwischen deiner Meinung und einem Zehn-Euro-Schein?", keys: ["will", "braucht", "wert", "interessiert"], hint: "Nach dem Geld fragen die Leute tatsächlich.", sol: "Nach dem Zehn-Euro-Schein hat wenigstens jemand gefragt." },
+    { q: "Warum bist du wie das erste Stück Toastbrot im Beutel?", keys: ["jeder", "keiner", "will", "fasst"], hint: "Alle schieben dich beiseite, um an den Rest zu kommen.", sol: "Jeder fasst dich an, aber keiner will dich haben." },
+    { q: "Was passiert, wenn du einen Gedanken hast?", keys: ["einsam", "allein", "verirrt", "stirbt"], hint: "Er hat dort oben keinerlei Gesellschaft.", sol: "Er stirbt vor Einsamkeit." },
+    { q: "Was ist der Unterschied zwischen deinem Charisma und einem leeren Parkplatz?", keys: ["platz", "anziehung", "leer", "nichts"], hint: "Auf dem Parkplatz will wenigstens jemand stehen.", sol: "Auf den leeren Parkplatz freut man sich wenigstens." },
+    { q: "Warum solltest du dich niemals mit einem Spiegel streiten?", keys: ["verlierst", "anblick", "spiegelbild", "traurig"], hint: "Das Ergebnis tut schon beim Hinsehen weh.", sol: "Weil du schon beim Hinsehen verloren hast." },
+    { q: "Was haben dein Kontostand und deine Intelligenz gemeinsam?", keys: ["minus", "niedrig", "null", "rot", "keller"], hint: "Beides bewegt sich gefährlich nah am Boden.", sol: "Beides bewegt sich dauerhaft im Keller." },
+    { q: "Warum ist dein Spiegelbild der tapferste Mensch der Welt?", keys: ["jeden tag", "ansehen", "aushalten", "ertragen"], hint: "Es muss dich ohne Pause ertragen.", sol: "Weil es dich jeden Morgen ohne Kotzen ertragen muss." },
+    { q: "Was ist der Unterschied zwischen dir und einem Kalender?", keys: ["tage", "gezählt", "sinn", "termine", "datum"], hint: "Der Kalender hat wenigstens einen Nutzen.", sol: "Der Kalender hat wenigstens ein paar gute Tage." },
+    { q: "Warum bist du wie eine Wolke am Himmel?", keys: ["verpiss", "verziehst", "schöner", "verschwindest"], hint: "Ohne dich scheint sofort die Sonne.", sol: "Wenn du dich verpisst, wird der Tag gleich viel besser." },
+    { q: "Was haben deine Witze und ein kaputter Aufzug gemeinsam?", keys: ["ziehen", "gehen", "funktionieren", "unten", "stecken"], hint: "Beides bewegt niemanden.", sol: "Beides geht überhaupt nicht." },
+    { q: "Warum wäre dein Kopf der perfekte Tresor?", keys: ["nichts", "drin", "leer", "knackt"], hint: "Es lohnt sich nicht, ihn aufzubrechen.", sol: "Weil sowieso nichts drin ist, was man klauen könnte." },
+    { q: "Was ist der Unterschied zwischen dir und einer Schnecke?", keys: ["schleimspur", "schneller", "haus", "ziel"], hint: "Das Tier weiß wenigstens, wohin es will.", sol: "Die Schnecke weiß wenigstens, wo sie hinwill." },
+    { q: "Warum bist du der beste Beweis dafür, dass die Evolution auch mal Pause macht?", keys: ["rückschritt", "stehen", "entwicklung", "fehler"], hint: "Vorwärts ging es bei dir jedenfalls nicht.", sol: "Weil bei dir der Fortschritt komplett streikt." },
+    { q: "Was haben deine Ratschläge und ein abgelaufener Joghurt gemeinsam?", keys: ["ungenießbar", "müll", "schlecht", "abgelaufen"], hint: "Beides gehört direkt in die Tonne.", sol: "Beides ist ungenießbar und gehört in den Müll." },
+    { q: "Warum ist dein Gesicht wie ein gutes Rätsel?", keys: ["anschauen", "versteht", "lösung", "schwer"], hint: "Man will es möglichst schnell hinter sich bringen.", sol: "Keiner will es sich lange anschauen." },
+    { q: "Was ist der Unterschied zwischen dir und einem Blumentopf?", keys: ["erde", "wächst", "sinn", "nützlich"], hint: "Im Topf entwickelt sich wenigstens etwas.", sol: "Im Blumentopf wächst wenigstens etwas." },
+    { q: "Warum bist du wie ein Software-Update um 3 Uhr nachts?", keys: ["nervt", "braucht", "ungefragt", "stört"], hint: "Niemand hat dich eingeladen, aber du nervst trotzdem.", sol: "Keiner hat dich bestellt, aber du nervst alle." },
+    { q: "Was haben deine Ambitionen und ein Luftballon ohne Luft gemeinsam?", keys: ["platt", "boden", "fliegen", "schlaff"], hint: "Da hebt absolut nichts ab.", sol: "Beides liegt schlaff am Boden." },
+    { q: "Warum bist du der einzige Mensch, der beim Versteckspielen nicht gesucht wird?", keys: ["froh", "weg", "egal", "vermisst"], hint: "Alle genießen einfach die Ruhe.", sol: "Weil alle froh sind, dass du endlich weg bist." },
+    { q: "Was ist der Unterschied zwischen einer Pizza und deinem Verstand?", keys: ["belag", "pizza", "belegt", "drauf"], hint: "Auf der Pizza ist wenigstens etwas drauf.", sol: "Eine Pizza ist wenigstens belegt." },
+    { q: "Warum ist deine Aufmerksamkeitsspanne kürzer als ein TikTok-Video?", keys: ["überfordert", "konzentration", "hirn", "abschaltet"], hint: "Nach drei Sekunden ist bei dir Feierabend.", sol: "Weil dein Gehirn nach drei Sekunden wegen Überlastung abschaltet." },
+    { q: "Was haben dein Kleidungsstil und ein Verkehrsunfall gemeinsam?", keys: ["hinsehen", "schlimm", "wegschauen", "katastrophe"], hint: "Es tut weh, aber man starrt trotzdem fassungslos hin.", sol: "Man will nicht hinsehen, kann aber vor Schreck nicht wegschauen." },
+    { q: "Warum bist du wie ein leerer Akku bei einem Prozent?", keys: ["nutzlos", "gleich", "aus", "leistung"], hint: "Man kann nichts mehr mit dir anfangen.", sol: "Komplett nutzlos und kurz vorm Abschalten." },
+    { q: "Was ist der Unterschied zwischen dir und einem Stein?", keys: ["stein", "klug", "nützlich", "stört"], hint: "Der Stein redet wenigstens keinen Unsinn.", sol: "Der Stein labert wenigstens keinen Müll." },
+    { q: "Warum hast du so viel gemeinsam mit einem kaputten Regenschirm?", keys: ["schutz", "nutzlos", "versagst", "regen"], hint: "Sobald es ernst wird, versagst du komplett.", sol: "Sobald es ernst wird, lässt du jeden im Stich." },
+    { q: "Was passiert, wenn du in einen Raum kommst?", keys: ["iq", "niveau", "stimmung", "sinkt", "fällt"], hint: "Ein bestimmter Durchschnittswert stürzt sofort ab.", sol: "Der Durchschnitts-IQ sinkt schlagartig um die Hälfte." },
+    { q: "Warum ist dein Humor wie eine Wüste?", keys: ["trocken", "leer", "nichts", "wächst"], hint: "Dort gibt es weit und breit kein Leben.", sol: "Staubtrocken und komplett leblos." },
+    { q: "Was haben deine Pläne und ein Papierflieger im Sturm gemeinsam?", keys: ["absturz", "scheitern", "chancenlos", "boden"], hint: "Der Absturz ist von Sekunde eins an garantiert.", sol: "Der Absturz ist von Anfang an vorprogrammiert." },
+    { q: "Warum bist du der perfekte Statist für einen Stummfilm?", keys: ["mund", "reden", "klappe", "still"], hint: "Deine beste Leistung bringst du, wenn du nichts sagst.", sol: "Weil du nur dann erträglich bist, wenn du die Klappe hältst." },
+    { q: "Was ist der Unterschied zwischen deinem Ego und deinem Talent?", keys: ["groß", "klein", "nichts", "fehlt", "riesig"], hint: "Das eine ist riesig, das andere nicht vorhanden.", sol: "Dein Ego ist riesig, dein Talent existiert nicht." },
+    { q: "Warum solltest du dich bei den Bäumen entschuldigen?", keys: ["sauerstoff", "luft", "verschwendest", "atmest"], hint: "Sie arbeiten hart für etwas, das du sinnlos verbrauchst.", sol: "Weil du den Sauerstoff verschwendest, den sie hart produzieren." }
   ];
 
   // --- BELEIDIGUNGEN BEI FEHLERN ---
