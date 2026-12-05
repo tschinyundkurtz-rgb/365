@@ -1,1223 +1,888 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>365 Gnadenlose Abrechnungen – Abreißkalender</title>
-    <style>
-        :root {
-            --bg-black: #0a0a0c;
-            --card-dark: #141418;
-            --paper-bg: #18181d;
-            --neon-pink: #ff007f;
-            --pink-hover: #d6006b;
-            --pink-glow: rgba(255, 0, 127, 0.35);
-            --text-light: #f4f4f6;
-            --text-muted: #8e8e98;
-            --radius: 20px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-black);
-            color: var(--text-light);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px 15px 40px 15px;
-        }
-
-        .top-bar {
-            max-width: 580px;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .sound-btn, .today-btn {
-            background: var(--card-dark);
-            color: var(--text-light);
-            border: 1px solid #2e2e38;
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .sound-btn:hover, .today-btn:hover {
-            border-color: var(--neon-pink);
-            color: var(--neon-pink);
-        }
-
-        .stats-bar {
-            max-width: 580px;
-            width: 100%;
-            display: flex;
-            justify-content: space-around;
-            background: var(--card-dark);
-            border-radius: 18px;
-            padding: 14px;
-            margin-bottom: 22px;
-            border: 1px solid #2a2a32;
-        }
-
-        .stat-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .stat-number {
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: var(--neon-pink);
-        }
-
-        .stat-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-top: 3px;
-            letter-spacing: 0.5px;
-        }
-
-        .calendar-wrapper {
-            max-width: 580px;
-            width: 100%;
-            position: relative;
-            margin-bottom: 20px;
-        }
-
-        .calendar-stack-1, .calendar-stack-2 {
-            position: absolute;
-            left: 8px;
-            right: 8px;
-            bottom: -7px;
-            height: 20px;
-            background: #111115;
-            border: 1px solid #2e2e38;
-            border-radius: 0 0 var(--radius) var(--radius);
-            z-index: 1;
-        }
-
-        .calendar-stack-2 {
-            left: 16px;
-            right: 16px;
-            bottom: -14px;
-            background: #0d0d10;
-            z-index: 0;
-        }
-
-        .calendar-sheet {
-            position: relative;
-            z-index: 2;
-            background: var(--paper-bg);
-            border: 2px solid var(--neon-pink);
-            border-radius: var(--radius);
-            box-shadow: 0 10px 30px var(--pink-glow);
-            overflow: hidden;
-            transition: transform 0.35s ease, opacity 0.35s ease;
-        }
-
-        .sheet-tear-out {
-            transform: translateY(35px) rotate(3deg);
-            opacity: 0;
-        }
-
-        .calendar-header {
-            background: var(--neon-pink);
-            color: var(--bg-black);
-            padding: 16px 20px 14px 20px;
-            position: relative;
-        }
-
-        .spiral-rings {
-            display: flex;
-            justify-content: space-around;
-            margin-bottom: 10px;
-            padding: 0 15px;
-        }
-
-        .ring {
-            width: 12px;
-            height: 12px;
-            background: var(--bg-black);
-            border-radius: 50%;
-            box-shadow: inset 0 2px 3px rgba(0,0,0,0.8);
-        }
-
-        .nav-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-arrow {
-            background: var(--bg-black);
-            color: var(--neon-pink);
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: 900;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.15s;
-        }
-
-        .nav-arrow:hover:not(:disabled) {
-            transform: scale(1.08);
-        }
-
-        .nav-arrow:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-        }
-
-        .date-display {
-            text-align: center;
-        }
-
-        .date-day-num {
-            font-size: 2.3rem;
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -1px;
-        }
-
-        .date-month-year {
-            font-size: 0.85rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 2px;
-        }
-
-        .perforation {
-            height: 8px;
-            background-image: radial-gradient(circle, var(--bg-black) 3px, transparent 3.5px);
-            background-size: 14px 8px;
-            background-position: 0 -2px;
-            background-color: var(--paper-bg);
-        }
-
-        .sheet-body {
-            padding: 24px 25px 28px 25px;
-            text-align: center;
-        }
-
-        .logo-upload-area {
-            width: 90px;
-            height: 90px;
-            margin: 0 auto 14px auto;
-            border: 2px dashed var(--neon-pink);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--neon-pink);
-            font-weight: 800;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            cursor: pointer;
-            overflow: hidden;
-            background: rgba(255, 0, 127, 0.06);
-            transition: transform 0.2s;
-        }
-
-        .logo-upload-area:hover {
-            transform: scale(1.05);
-        }
-
-        .logo-upload-area img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .brand-title {
-            color: var(--neon-pink);
-            font-size: 1.35rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 18px;
-        }
-
-        .question-card {
-            background: var(--bg-black);
-            padding: 22px 18px;
-            border-radius: 16px;
-            border-left: 4px solid var(--neon-pink);
-            margin-bottom: 16px;
-        }
-
-        .day-counter-tag {
-            display: inline-block;
-            background: rgba(255, 0, 127, 0.18);
-            color: var(--neon-pink);
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .question-text {
-            font-size: 1.15rem;
-            font-weight: 600;
-            line-height: 1.45;
-        }
-
-        .hint-box {
-            display: none;
-            background: rgba(255, 0, 127, 0.1);
-            border: 1px dashed var(--neon-pink);
-            color: #ff85c2;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 0.88rem;
-            margin-bottom: 14px;
-        }
-
-        .attempts-row {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-        }
-
-        .input-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 14px;
-            border-radius: 14px;
-            border: 2px solid #2e2e38;
-            background: var(--bg-black);
-            color: var(--text-light);
-            font-size: 1rem;
-            text-align: center;
-            outline: none;
-        }
-
-        input[type="text"]:focus {
-            border-color: var(--neon-pink);
-        }
-
-        .btn-primary {
-            width: 100%;
-            padding: 14px;
-            border-radius: 14px;
-            border: none;
-            background: var(--neon-pink);
-            color: var(--text-light);
-            font-size: 0.98rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            background: var(--pink-hover);
-        }
-
-        .btn-primary:active:not(:disabled) {
-            transform: scale(0.98);
-        }
-
-        .btn-primary:disabled {
-            background: #2c2c34;
-            color: #666;
-            cursor: not-allowed;
-        }
-
-        .helper-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 4px;
-        }
-
-        .btn-secondary {
-            padding: 11px 10px;
-            border-radius: 12px;
-            border: 1px solid #353542;
-            background: #121216;
-            color: var(--text-muted);
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-secondary:hover:not(:disabled) {
-            border-color: var(--neon-pink);
-            color: var(--text-light);
-        }
-
-        .btn-secondary:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .feedback-box {
-            display: none;
-            margin-top: 18px;
-            padding: 18px;
-            border-radius: 15px;
-            font-weight: 600;
-            line-height: 1.5;
-            font-size: 0.95rem;
-        }
-
-        .feedback-insult {
-            background: rgba(255, 0, 127, 0.14);
-            border: 1px solid var(--neon-pink);
-            color: #ff70b8;
-        }
-
-        .feedback-diss {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid #ffffff;
-            color: #ffffff;
-        }
-
-        .action-bar {
-            display: none;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 16px;
-        }
-
-        .share-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .btn-action {
-            padding: 12px;
-            border-radius: 13px;
-            border: 1px solid var(--neon-pink);
-            background: rgba(255, 0, 127, 0.12);
-            color: var(--text-light);
-            font-size: 0.82rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-action:hover {
-            background: var(--neon-pink);
-            color: var(--bg-black);
-        }
-
-        /* Platzhalter für Text zum Bearbeiten (Contenteditable) */
-        .editable-placeholder-box {
-            margin-top: 16px;
-            text-align: left;
-            background: var(--bg-black);
-            border: 1.5px dashed #3d3d4a;
-            border-radius: 14px;
-            padding: 12px 14px;
-            transition: border-color 0.2s, background 0.2s;
-        }
-
-        .editable-placeholder-box:focus-within {
-            border-color: var(--neon-pink);
-            border-style: solid;
-            background: #0f0f13;
-        }
-
-        .editable-tag {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--neon-pink);
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-
-        .editable-text-slot {
-            min-height: 42px;
-            color: var(--text-light);
-            font-size: 0.9rem;
-            line-height: 1.45;
-            outline: none;
-            word-break: break-word;
-            cursor: text;
-        }
-
-        .editable-text-slot:empty:before {
-            content: attr(data-placeholder);
-            color: var(--text-muted);
-            font-style: italic;
-        }
-
-        /* Zukunfts-Sperre */
-        .locked-view {
-            display: none;
-            padding: 35px 15px;
-        }
-
-        .lock-icon {
-            font-size: 3rem;
-            margin-bottom: 12px;
-        }
-
-        .countdown-timer {
-            font-family: monospace;
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: var(--neon-pink);
-            background: var(--bg-black);
-            display: inline-block;
-            padding: 10px 20px;
-            border-radius: 14px;
-            border: 1px solid var(--neon-pink);
-            margin: 14px 0;
-        }
-
-        /* PayPal Schmerzensgeld Bereich */
-        .paypal-card {
-            max-width: 580px;
-            width: 100%;
-            background: var(--card-dark);
-            border: 1px solid #2e2e38;
-            border-radius: var(--radius);
-            padding: 20px;
-            text-align: center;
-            margin-top: 10px;
-        }
-
-        .paypal-placeholder-slot {
-            background: var(--bg-black);
-            border: 1.5px dashed #3d3d4a;
-            border-radius: 14px;
-            padding: 12px 15px;
-            margin-bottom: 14px;
-            color: var(--text-light);
-            font-size: 0.9rem;
-            line-height: 1.4;
-            outline: none;
-            cursor: text;
-            transition: border-color 0.2s;
-        }
-
-        .paypal-placeholder-slot:focus {
-            border-color: var(--neon-pink);
-            border-style: solid;
-        }
-
-        .paypal-placeholder-slot:empty:before {
-            content: attr(data-placeholder);
-            color: var(--text-muted);
-            font-style: italic;
-        }
-
-        .paypal-btn {
-            display: inline-block;
-            width: 100%;
-            background: transparent;
-            color: var(--neon-pink);
-            border: 2px solid var(--neon-pink);
-            padding: 13px 20px;
-            border-radius: 14px;
-            text-decoration: none;
-            font-weight: 900;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            transition: all 0.25s;
-        }
-
-        .paypal-btn:hover {
-            background: var(--neon-pink);
-            color: var(--bg-black);
-            box-shadow: 0 0 18px var(--pink-glow);
-        }
-
-        .paypal-config-link {
-            display: inline-block;
-            margin-top: 10px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            cursor: pointer;
-            text-decoration: underline;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>365 Gnadenlose Abrechnungen</title>
+<style>
+  :root {
+    --bg: #09090b;
+    --card: #131318;
+    --paper: #18181f;
+    --pink: #ff007f;
+    --pink-dark: #c90063;
+    --pink-glow: rgba(255, 0, 127, 0.35);
+    --text: #f4f4f6;
+    --muted: #8e8e9a;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .top-controls {
+    max-width: 560px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .pill-btn {
+    background: var(--card);
+    border: 1px solid #2b2b36;
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .pill-btn:hover { border-color: var(--pink); color: var(--pink); }
+
+  /* Kalender Wrapper */
+  .calendar-wrapper {
+    max-width: 560px;
+    width: 100%;
+    position: relative;
+  }
+  .rings {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 35px;
+    margin-bottom: -14px;
+    position: relative;
+    z-index: 5;
+  }
+  .ring {
+    width: 14px;
+    height: 28px;
+    background: linear-gradient(180deg, #ff66b2, var(--pink), #7a003c);
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.8);
+  }
+  .calendar-sheet {
+    background: var(--card);
+    border: 2px solid var(--pink);
+    border-radius: var(--radius);
+    padding: 28px 24px 24px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.85), 0 0 25px var(--pink-glow);
+    text-align: center;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .sheet-flip { transform: translateY(10px) rotate(-1deg); opacity: 0.5; }
+
+  /* Logo */
+  .logo-box {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 14px;
+    border: 2px dashed var(--pink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    overflow: hidden;
+    background: rgba(255,0,127,0.06);
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+  h1 {
+    color: var(--pink);
+    font-size: 1.55rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+  .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; }
+
+  /* Navigation */
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border: 1px solid #262630;
+    border-radius: 16px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+  }
+  .nav-arrow {
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .nav-arrow:disabled { background: #2a2a34; color: #555; cursor: not-allowed; }
+  .date-center { display: flex; flex-direction: column; align-items: center; }
+  .date-big { font-size: 1.35rem; font-weight: 900; color: var(--text); }
+  .date-meta { font-size: 0.75rem; color: var(--pink); font-weight: 700; text-transform: uppercase; }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #262630;
+  }
+  .stat-val { font-size: 1.35rem; font-weight: 900; color: var(--pink); display: block; }
+  .stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+
+  /* Frage / Inhalt */
+  .q-card {
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--pink);
+  }
+  .q-text { font-size: 1.12rem; font-weight: 600; line-height: 1.45; }
+  .hint-box {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(255,0,127,0.12);
+    color: #ff80bf;
+    font-size: 0.88rem;
+    display: none;
+  }
+  .attempts { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+
+  input[type="text"], textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 2px solid #2a2a35;
+    color: var(--text);
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 0.98rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="text"] { text-align: center; margin-bottom: 10px; }
+  input[type="text"]:focus, textarea:focus { border-color: var(--pink); }
+
+  .btn-main {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: var(--pink);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.98rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .btn-main:hover { background: var(--pink-dark); }
+  .btn-main:disabled { background: #2c2c36; color: #666; cursor: not-allowed; }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .btn-secondary {
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #353542;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-secondary:hover:not(:disabled) { border-color: var(--pink); color: var(--text); }
+  .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Ergebnis / Diss Box */
+  .result-box {
+    display: none;
+    margin-top: 14px;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(255, 0, 127, 0.14);
+    border: 1px solid var(--pink);
+    line-height: 1.5;
+  }
+  .result-title {
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  /* Editierbares Textfeld für Tages-Notiz / Bearbeitung */
+  .edit-block {
+    margin-top: 16px;
+    text-align: left;
+    background: var(--bg);
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid #262630;
+  }
+  .edit-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--pink);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  textarea {
+    min-height: 68px;
+    resize: vertical;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  /* Export & Share */
+  .share-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn-export {
+    padding: 11px;
+    border-radius: 12px;
+    border: 1px solid var(--pink);
+    background: rgba(255,0,127,0.1);
+    color: var(--pink);
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .btn-export:hover { background: var(--pink); color: #000; }
+
+  /* Gesperrter Zukunftstag */
+  .locked-view { padding: 25px 10px; }
+  .lock-icon { font-size: 2.6rem; margin-bottom: 8px; }
+  .countdown {
+    font-family: monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--pink);
+    margin: 10px 0;
+  }
+
+  /* PayPal Sektion */
+  .paypal-box {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #262630;
+  }
+  .paypal-editable-wrap {
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .paypal-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid var(--pink);
+    color: var(--pink);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.92rem;
+    transition: 0.2s;
+  }
+  .paypal-btn:hover { background: var(--pink); color: #000; box-shadow: 0 0 18px var(--pink-glow); }
+  .tiny-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+</style>
 </head>
 <body>
 
-    <div class="top-bar">
-        <button class="today-btn" onclick="jumpToToday()">📅 Heute</button>
-        <button class="sound-btn" id="sound-toggle" onclick="toggleSound()">🔊 Ton: AN</button>
+  <div class="top-controls">
+    <button class="pill-btn" onclick="goToday()">📅 Heute</button>
+    <button class="pill-btn" id="sound-btn" onclick="toggleSound()">🔊 Ton: AN</button>
+  </div>
+
+  <div class="calendar-wrapper">
+    <div class="rings">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
     </div>
 
-    <div class="stats-bar">
-        <div class="stat-box">
-            <span class="stat-number" id="stat-fails">0</span>
-            <span class="stat-label">Fehlversuche</span>
+    <div class="calendar-sheet" id="cal-sheet">
+      <div class="logo-box" id="logo-box" onclick="document.getElementById('logo-input').click()" title="Klicken zum Logo hochladen">
+        Logo<br>Platzhalter
+      </div>
+      <input type="file" id="logo-input" accept="image/*" style="display:none" onchange="uploadLogo(event)">
+
+      <h1>365 Gnadenlose Abrechnungen</h1>
+      <p class="sub">Abreißkalender für mentale Totalausfälle.</p>
+
+      <div class="cal-nav">
+        <button class="nav-arrow" id="prev-btn" onclick="changeDay(-1)">◀</button>
+        <div class="date-center">
+          <span class="date-big" id="date-title">5. Dezember</span>
+          <span class="date-meta" id="day-counter">Blatt 339 / 365</span>
         </div>
-        <div class="stat-box">
-            <span class="stat-number" id="stat-humiliated">0</span>
-            <span class="stat-label">Blamiert</span>
+        <button class="nav-arrow" id="next-btn" onclick="changeDay(1)">▶</button>
+      </div>
+
+      <div class="stats">
+        <div><span class="stat-val" id="st-fails">0</span><span class="stat-lbl">Fehlversuche</span></div>
+        <div><span class="stat-val" id="st-blamiert">0</span><span class="stat-lbl">Blamiert</span></div>
+        <div><span class="stat-val" id="st-dissed">0</span><span class="stat-lbl">Gelöst & Gedisst</span></div>
+      </div>
+
+      <!-- Aktiver Tagesbereich -->
+      <div id="active-area">
+        <div class="q-card">
+          <div class="q-text" id="q-text">Lade Scherzfrage...</div>
+          <div class="hint-box" id="hint-box"></div>
         </div>
-        <div class="stat-box">
-            <span class="stat-number" id="stat-wins">0</span>
-            <span class="stat-label">Gedisst (Gelöst)</span>
+
+        <div class="attempts">Gnadenfrist: <span id="hearts">🩷🩷🩷</span></div>
+
+        <input type="text" id="ans-input" placeholder="Tippe deine jämmerliche Antwort ein..." autocomplete="off">
+        <button class="btn-main" id="submit-btn" onclick="submitAnswer()">Antwort einloggen</button>
+
+        <div class="action-row">
+          <button class="btn-secondary" id="hint-btn" onclick="useHint()">💡 Hinweis (-1 Versuch)</button>
+          <button class="btn-secondary" id="giveup-btn" onclick="giveUp()">🏳️ Ich bin zu dumm zum Auflösen</button>
         </div>
-    </div>
 
-    <div class="calendar-wrapper">
-        <div class="calendar-sheet" id="calendar-sheet">
-            <div class="calendar-header">
-                <div class="spiral-rings">
-                    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
-                    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
-                </div>
-                <div class="nav-row">
-                    <button class="nav-arrow" id="prev-day-btn" onclick="changeDay(-1)">◀</button>
-                    <div class="date-display">
-                        <div class="date-day-num" id="cal-day-num">01</div>
-                        <div class="date-month-year" id="cal-month-year">JANUAR 2026</div>
-                    </div>
-                    <button class="nav-arrow" id="next-day-btn" onclick="changeDay(1)">▶</button>
-                </div>
-            </div>
-            <div class="perforation"></div>
-
-            <div class="sheet-body">
-                <input type="file" id="logo-input" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
-                <div class="logo-upload-area" id="logo-box" onclick="document.getElementById('logo-input').click()" title="Klicken zum Logo hochladen">
-                    Logo<br>Platzhalter
-                </div>
-
-                <div class="brand-title">365 Gnadenlose Abrechnungen</div>
-
-                <div id="active-day-view">
-                    <div class="question-card">
-                        <div class="day-counter-tag" id="day-of-year-tag">Blatt 1 von 365</div>
-                        <div class="question-text" id="question-text">Lade Tagesfrage...</div>
-                    </div>
-
-                    <div class="hint-box" id="hint-box"></div>
-
-                    <div class="attempts-row">
-                        Gnadenfrist: <span id="hearts-display">🩷🩷🩷</span>
-                    </div>
-
-                    <div class="input-stack" id="controls-area">
-                        <input type="text" id="answer-input" placeholder="Tippe deinen kläglichen Versuch ein..." autocomplete="off">
-                        <button class="btn-primary" id="submit-btn" onclick="submitAnswer()">Antwort einloggen</button>
-                        <div class="helper-buttons">
-                            <button class="btn-secondary" id="hint-btn" onclick="useHint()">💡 Hinweis (-1 Versuch)</button>
-                            <button class="btn-secondary" id="giveup-btn" onclick="giveUp()">🏳️ Ich bin zu dumm zum Auflösen</button>
-                        </div>
-                    </div>
-
-                    <div class="feedback-box" id="feedback-box"></div>
-
-                    <!-- Platzhalter für Text zum Bearbeiten (Tagesnotiz) -->
-                    <div class="editable-placeholder-box">
-                        <div class="editable-tag">
-                            <span>📝 Text-Platzhalter (Hier klicken zum Bearbeiten)</span>
-                            <span>Auto-Save</span>
-                        </div>
-                        <div class="editable-text-slot" id="day-text-placeholder" contenteditable="true" data-placeholder="[Platzhalter für deinen eigenen Text, Kommentar oder Diss – einfach hier hineinklicken und bearbeiten...]" oninput="saveDayPlaceholder()"></div>
-                    </div>
-
-                    <div class="action-bar" id="action-bar">
-                        <button class="btn-action" onclick="downloadResultJPEG()">🖼️ Ergebnis als JPEG speichern</button>
-                        <div class="share-row">
-                            <button class="btn-action" onclick="shareWhatsApp()">📲 WhatsApp Diss</button>
-                            <button class="btn-action" onclick="copyDissText()">📋 Text kopieren</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="locked-view" id="locked-day-view">
-                    <div class="lock-icon">🔒</div>
-                    <h3 style="color: var(--neon-pink); margin-bottom: 8px;">ZUKUNFT GESPERRT</h3>
-                    <p style="color: var(--text-muted); font-size: 0.92rem;">Ungeduld macht dich auch nicht schlauer. Dieses Kalenderblatt öffnet sich erst um Mitternacht:</p>
-                    <div class="countdown-timer" id="midnight-countdown">00:00:00</div>
-                </div>
-            </div>
+        <div class="result-box" id="result-box">
+          <div class="result-title" id="res-title"></div>
+          <div id="res-text"></div>
+          <div class="share-grid">
+            <button class="btn-export" onclick="downloadJPEG()">🖼️ Ergebnis als JPEG speichern</button>
+            <button class="btn-export" onclick="shareWhatsApp()">📲 Per WhatsApp teilen</button>
+          </div>
         </div>
-        <div class="calendar-stack-1"></div>
-        <div class="calendar-stack-2"></div>
-    </div>
 
-    <div class="paypal-card">
-        <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--neon-pink); font-weight: 800; margin-bottom: 6px;">
-            ✏️ PayPal-Text-Platzhalter (Hier klicken zum Bearbeiten)
+        <!-- Editierbares Textfeld zur späteren Bearbeitung -->
+        <div class="edit-block">
+          <div class="edit-label">
+            <span>✏️ Eigener Text / Diss-Notiz (bearbeitbar & im JPEG)</span>
+            <span id="note-saved" style="color:var(--muted);">Gespeichert</span>
+          </div>
+          <textarea id="day-note" placeholder="Hier eigenen Kommentar, Ausrede oder persönlichen Diss eintragen..." oninput="saveDayNote()"></textarea>
         </div>
-        <div class="paypal-placeholder-slot" id="paypal-text-placeholder" contenteditable="true" data-placeholder="[Platzhalter für deinen Schmerzensgeld-Text über dem PayPal-Button – hier klicken zum Bearbeiten...]" oninput="savePaypalPlaceholder()"></div>
+      </div>
+
+      <!-- Gesperrter Zukunftsbereich -->
+      <div id="locked-area" class="locked-view" style="display:none;">
+        <div class="lock-icon">🔒</div>
+        <h3 style="color:var(--pink); margin-bottom:6px;">ZUKUNFT GESPERRT</h3>
+        <p style="color:var(--muted); font-size:0.9rem;">Ungeduld macht dich auch nicht schlauer. Dieses Blatt öffnet sich erst um Mitternacht:</p>
+        <div class="countdown" id="countdown">00:00:00</div>
+      </div>
+
+      <!-- PayPal Bereich mit editierbarem Textfeld darüber -->
+      <div class="paypal-box">
+        <div class="paypal-editable-wrap">
+          <div class="edit-label">
+            <span>💬 Text über PayPal (frei bearbeitbar)</span>
+            <span style="color:var(--muted);">Auto-Save</span>
+          </div>
+          <textarea id="paypal-custom-text" oninput="savePayPalText()"></textarea>
+        </div>
 
         <a href="https://www.paypal.com/paypalme/DEINNAME" target="_blank" id="paypal-link" class="paypal-btn">
-            💸 PayPal Schmerzensgeld zahlen
+          💸 PayPal Schmerzensgeld zahlen
         </a>
-        <div>
-            <span class="paypal-config-link" onclick="configurePaypal()">PayPal.Me-Namen ändern</span>
-        </div>
+        <span class="tiny-link" onclick="configPayPal()">⚙️ PayPal.Me-Namen ändern</span>
+      </div>
     </div>
-
-    <canvas id="export-canvas" width="1080" height="1080" style="display:none;"></canvas>
-
-    <script>
-        const questionsDB = [
-            { q: "Was ist der Unterschied zwischen einem Optimisten und einem Pessimisten auf der Intensivstation?", keys: ["blutgruppe", "positiv", "negativ"], sol: "Der Optimist hat Blutgruppe A Positiv, der Pessimist A Negativ.", hint: "Es hat etwas mit dem Laborbefund und dem Vorzeichen zu tun." },
-            { q: "Was haben ein rabenschwarzer Humor und ein Bein gemeinsam?", keys: ["nicht jeder", "hat"], sol: "Nicht jeder hat eins.", hint: "Es geht um den Besitz." },
-            { q: "Was ist weiß und stört beim Essen?", keys: ["lawine"], sol: "Eine Lawine.", hint: "Kommt im Winter gerne mal den Berg herunter." },
-            { q: "Wie nennt man einen Bumerang, der nicht zurückkommt?", keys: ["stock"], sol: "Einen Stock.", hint: "Liegt im Wald auf dem Boden." },
-            { q: "Was liegt am Strand und redet völlig undeutlich?", keys: ["nuschel"], sol: "Eine Nuschel.", hint: "Reimt sich auf ein bekanntes Schalentier." },
-            { q: "Was ist grün und klopft an deine Haustür?", keys: ["klopfsalat"], sol: "Ein Klopfsalat.", hint: "Eine Mischung aus Gemüse und einer Tür-Bewegung." },
-            { q: "Was steht auf dem Grabstein eines Mathematikers?", keys: ["rechnen", "gerechnet"], sol: "Damit hat er nicht gerechnet.", hint: "Seine Lieblingsbeschäftigung hat ihn im Stich gelassen." },
-            { q: "Warum können Skelette so schlecht lügen?", keys: ["durchschauen", "durchsichtig"], sol: "Weil man sie sofort durchschaut.", hint: "Es fehlt ihnen an Haut und Fleisch." },
-            { q: "Was macht ein Clown im Büro?", keys: ["faxen"], sol: "Faxen.", hint: "Ein altmodisches Bürogerät." },
-            { q: "Welches Tier hat nur ein Auge und kann nicht fliegen?", keys: ["zyklop"], sol: "Ein Zyklop (oder ein halbes Hähnchen).", hint: "Ein Wesen aus der griechischen Mythologie." },
-            { q: "Was ist orange und läuft durch den Wald?", keys: ["wanderine"], sol: "Eine Wanderine.", hint: "Eine Zitrusfrucht auf Ausflug." },
-            { q: "Was sagt ein Hai, nachdem er einen Surfer gefressen hat?", keys: ["brett", "serviert", "frühstück"], sol: "Nett angerichtet, sogar mit Frühstücksbrettchen.", hint: "Das Sportgerät dient als Geschirr." },
-            { q: "Was ist der Unterschied zwischen einem Vulkan und einem Schleimer?", keys: ["schleimer", "arschkriecher", "speichelt"], sol: "Der Vulkan speit, der Schleimer kriecht.", hint: "Beide sind unangenehm, einer hat mit Lava zu tun." },
-            { q: "Wie nennt man einen Keks unter einem Baum?", keys: ["schattiges plätzchen"], sol: "Ein schattiges Plätzchen.", hint: "Ein Ort, den man im Sommer sucht." },
-            { q: "Was ist klein, grün und dreieckig?", keys: ["kleines grünes dreieck"], sol: "Ein kleines grünes Dreieck.", hint: "Denk nicht zu kompliziert, es ist exakt das, was da steht." },
-            { q: "Warum gehen Ameisen nicht in die Kirche?", keys: ["insekten", "in sekten"], sol: "Weil sie Insekten sind.", hint: "Ein Wortspiel mit einer religiösen Randgruppe." },
-            { q: "Was macht ein Pirat am Computer?", keys: ["enter"], sol: "Er drückt die Enter-Taste.", hint: "Ein Befehl beim Kapern von Schiffen." },
-            { q: "Was ist braun, klebrig und läuft durch die Wüste?", keys: ["karamell"], sol: "Ein Karamell.", hint: "Klingt fast wie ein Höckertier." },
-            { q: "Wie nennt man einen Spanier ohne Auto?", keys: ["carlos"], sol: "Carlos.", hint: "Englisches Wort für Auto + spanischer Vorname." },
-            { q: "Was sitzt auf einem Baum und winkt?", keys: ["huhu"], sol: "Ein Huhu.", hint: "Klingt wie ein Nachtvogel, der Hallo sagt." },
-            { q: "Was ist der Unterschied zwischen einem Zahnarzt und einem Sadisten?", keys: ["betäubung", "spritze", "narkose"], sol: "Der Zahnarzt gibt dir vorher eine Betäubung.", hint: "Beide bohren gerne, einer lindert vorher den Schmerz." },
-            { q: "Was hängt an der Wand, macht Tick-Tack und wenn es runterfällt, ist die Uhr kaputt?", keys: ["uhr"], sol: "Eine Uhr.", hint: "Die Antwort steckt schon in der Frage." },
-            { q: "Warum summen Bienen?", keys: ["text", "vergessen"], sol: "Weil sie den Text vergessen haben.", hint: "Sie kennen nur die Melodie." },
-            { q: "Was ist durchsichtig und stinkt nach Wurm?", keys: ["vogelfurz"], sol: "Ein Vogelfurz.", hint: "Das Verdauungsergebnis eines Piepmatzes." },
-            { q: "Wie nennt man einen Bären, der keine Zähne mehr hat?", keys: ["gummibär"], sol: "Einen Gummibären.", hint: "Gibt es in bunten Tüten zu kaufen." },
-            { q: "Was ist der Unterschied zwischen einem Eichhörnchen und einem Staubsauger?", keys: ["nüsse", "beutel"], sol: "Das Eichhörnchen sammelt Nüsse, der Staubsauger Staub.", hint: "Es geht um den Inhalt des Vorrats." },
-            { q: "Was sagt der große Stift zum kleinen Stift?", keys: ["wachs", "mal"], sol: "Wachs-mal-Stift!", hint: "Eine Aufforderung zum Größerwerden." },
-            { q: "Welcher Vogel kann keinen Baum hochklettern?", keys: ["brathendl", "brathähnchen", "grillhähnchen"], sol: "Ein Brathähnchen.", hint: "Dreht sich meistens auf einem Spieß." },
-            { q: "Was ist rot und schlecht für die Zähne?", keys: ["ziegelstein", "backstein"], sol: "Ein Ziegelstein.", hint: "Baumaterial, kein Süßkram." },
-            { q: "Warum haben Giraffen so einen langen Hals?", keys: ["kopf", "weit", "oben"], sol: "Weil der Kopf so weit oben ist.", hint: "Reine Anatomie." },
-            { q: "Was schwimmt auf dem Wasser und fängt mit Z an?", keys: ["zwei enten"], sol: "Zwei Enten.", hint: "Eine Zahl kombiniert mit einem Wasservogel." },
-            { q: "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", keys: ["pinguin", "nonne"], sol: "Ein Pinguin (oder eine Nonne auf Winterurlaub).", hint: "Trägt einen Frack im ewigen Eis." },
-            { q: "Wie nennt man einen Hund ohne Beine?", keys: ["egal", "kommt sowieso nicht"], sol: "Egal wie man ihn nennt, er kommt sowieso nicht.", hint: "Rufen bringt hier nichts." },
-            { q: "Was liegt unter dem Bett und schnarcht?", keys: ["staubsauger"], sol: "Ein Staubsauger nach der Nachtschicht.", hint: "Ein Haushaltsgerät." },
-            { q: "Was ist der Unterschied zwischen dir und einem Eimer voller Steine?", keys: ["eimer", "nützlich", "steine"], sol: "Der Eimer hat wenigstens einen Nutzen.", hint: "Es geht um deinen praktischen Wert." }
-        ];
-
-        const wrongInsults = [
-            "Falsch. Wenn Dummheit wehtun würde, müsstest du den ganzen Tag schreien.",
-            "Absolut erbärmlich. Deine zwei Gehirnzellen kämpfen wohl gerade um den dritten Platz.",
-            "Nein. Evolution ist an dir offensichtlich komplett vorbeigegangen.",
-            "Falsch! Ich würde dir ja recht geben, aber dann lägen wir beide falsch und wären auf deinem Niveau.",
-            "Kläglich gescheitert. Du bist der Grund, warum auf Shampoo-Flaschen eine Anleitung steht.",
-            "Wieder nichts. Dein IQ liegt knapp über der Zimmertemperatur eines Iglo-Zelts."
-        ];
-
-        const winDisses = [
-            "Richtig. Glückwunsch, selbst ein blindes, hirntotes Huhn findet mal ein Korn. Bild dir bloß nichts darauf ein.",
-            "Korrekt. Du hast gegoogelt, oder? Anders lässt sich dieser Zufallstreffer bei deinem Intellekt nicht erklären.",
-            "Stimmt. Beeindruckend, wie viel Platz in deinem Kopf für nutzloses Wissen ist, während dort oben sonst gähnende Leere herrscht.",
-            "Richtig. Du bist also doch nicht komplett lebensunfähig – nur fast. Applaus für das absolute Minimum."
-        ];
-
-        const giveUpInsults = [
-            "Kapituliert! Wenigstens kennst du deine geistigen Grenzen – die liegen direkt vor deiner Nasenspitze.",
-            "Aufgegeben. Deine weiße Fahne passt perfekt zu deinem leeren Oberstübchen.",
-            "Zu dumm zum Auflösen? Endlich gibst du es öffentlich zu. Einsicht ist der erste Schritt zur Besserung."
-        ];
-
-        const monthsDE = ["JANUAR", "FEBRUAR", "MÄRZ", "APRIL", "MAI", "JUNI", "JULI", "AUGUST", "SEPTEMBER", "OKTOBER", "NOVEMBER", "DEZEMBER"];
-
-        const realToday = new Date();
-        realToday.setHours(0, 0, 0, 0);
-        let selectedDate = new Date(realToday);
-
-        let soundEnabled = true;
-        let stats = JSON.parse(localStorage.getItem("abrechnung_stats_v3")) || { fails: 0, humiliated: 0, wins: 0 };
-        let dayRecords = JSON.parse(localStorage.getItem("abrechnung_days_v3")) || {};
-
-        let audioCtx = null;
-        function playTone(type) {
-            if (!soundEnabled) return;
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                const now = audioCtx.currentTime;
-
-                if (type === "tear") {
-                    osc.type = "triangle";
-                    osc.frequency.setValueAtTime(320, now);
-                    osc.frequency.exponentialRampToValueAtTime(90, now + 0.14);
-                    gain.gain.setValueAtTime(0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
-                    osc.start(now);
-                    osc.stop(now + 0.14);
-                } else if (type === "fail") {
-                    osc.type = "sawtooth";
-                    osc.frequency.setValueAtTime(140, now);
-                    osc.frequency.linearRampToValueAtTime(85, now + 0.35);
-                    gain.gain.setValueAtTime(0.2, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-                    osc.start(now);
-                    osc.stop(now + 0.35);
-                } else if (type === "diss") {
-                    osc.type = "square";
-                    osc.frequency.setValueAtTime(440, now);
-                    osc.frequency.setValueAtTime(330, now + 0.12);
-                    osc.frequency.setValueAtTime(220, now + 0.24);
-                    gain.gain.setValueAtTime(0.15, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.42);
-                    osc.start(now);
-                    osc.stop(now + 0.42);
-                }
-            } catch (e) {}
-        }
-
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            document.getElementById("sound-toggle").innerText = soundEnabled ? "🔊 Ton: AN" : "🔇 Ton: AUS";
-        }
-
-        function getDateKey(dateObj) {
-            return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
-        }
-
-        function getDayOfYear(dateObj) {
-            const start = new Date(dateObj.getFullYear(), 0, 0);
-            const diff = dateObj - start;
-            return Math.floor(diff / (1000 * 60 * 60 * 24));
-        }
-
-        function getQuestionForDate(dateObj) {
-            const doy = getDayOfYear(dateObj);
-            return questionsDB[(doy - 1) % questionsDB.length];
-        }
-
-        function ensureRecord(key) {
-            if (!dayRecords[key]) {
-                dayRecords[key] = {
-                    attempts: 3,
-                    status: "open",
-                    message: "",
-                    hintUsed: false,
-                    placeholderText: ""
-                };
-            }
-            return dayRecords[key];
-        }
-
-        function saveState() {
-            localStorage.setItem("abrechnung_stats_v3", JSON.stringify(stats));
-            localStorage.setItem("abrechnung_days_v3", JSON.stringify(dayRecords));
-            document.getElementById("stat-fails").innerText = stats.fails;
-            document.getElementById("stat-humiliated").innerText = stats.humiliated;
-            document.getElementById("stat-wins").innerText = stats.wins;
-        }
-
-        function renderCalendar() {
-            const dayNum = String(selectedDate.getDate()).padStart(2, '0');
-            const monthName = monthsDE[selectedDate.getMonth()];
-            const yearNum = selectedDate.getFullYear();
-
-            document.getElementById("cal-day-num").innerText = dayNum;
-            document.getElementById("cal-month-year").innerText = `${monthName} ${yearNum}`;
-
-            const maxFuture = new Date(realToday);
-            maxFuture.setDate(maxFuture.getDate() + 1);
-            document.getElementById("next-day-btn").disabled = selectedDate >= maxFuture;
-
-            const isFuture = selectedDate > realToday;
-            const activeView = document.getElementById("active-day-view");
-            const lockedView = document.getElementById("locked-day-view");
-
-            if (isFuture) {
-                activeView.style.display = "none";
-                lockedView.style.display = "block";
-                return;
-            }
-
-            activeView.style.display = "block";
-            lockedView.style.display = "none";
-
-            const key = getDateKey(selectedDate);
-            const rec = ensureRecord(key);
-            const qObj = getQuestionForDate(selectedDate);
-            const doy = getDayOfYear(selectedDate);
-
-            document.getElementById("day-of-year-tag").innerText = `Blatt ${doy} von 365`;
-            document.getElementById("question-text").innerText = qObj.q;
-
-            // Tages-Text-Platzhalter laden
-            document.getElementById("day-text-placeholder").innerText = rec.placeholderText || "";
-
-            // Hinweis-Box
-            const hintBox = document.getElementById("hint-box");
-            if (rec.hintUsed) {
-                hintBox.style.display = "block";
-                hintBox.innerText = "💡 Hinweis: " + qObj.hint;
-            } else {
-                hintBox.style.display = "none";
-            }
-
-            // Herzen
-            const fullHearts = "🩷".repeat(Math.max(0, rec.attempts));
-            const emptyHearts = "🖤".repeat(3 - Math.max(0, rec.attempts));
-            document.getElementById("hearts-display").innerText = fullHearts + emptyHearts;
-
-            const inputEl = document.getElementById("answer-input");
-            const submitBtn = document.getElementById("submit-btn");
-            const hintBtn = document.getElementById("hint-btn");
-            const giveupBtn = document.getElementById("giveup-btn");
-            const feedbackBox = document.getElementById("feedback-box");
-            const actionBar = document.getElementById("action-bar");
-
-            if (rec.status === "open") {
-                inputEl.disabled = false;
-                inputEl.value = "";
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Antwort einloggen";
-                hintBtn.disabled = rec.hintUsed || rec.attempts <= 0;
-                giveupBtn.disabled = false;
-                actionBar.style.display = "none";
-
-                if (rec.message) {
-                    feedbackBox.style.display = "block";
-                    feedbackBox.className = "feedback-box feedback-insult";
-                    feedbackBox.innerHTML = rec.message;
-                } else {
-                    feedbackBox.style.display = "none";
-                }
-            } else {
-                inputEl.disabled = true;
-                submitBtn.disabled = true;
-                submitBtn.innerText = rec.status === "won" ? "Gelöst & Gedisst" : "Offiziell Blamiert";
-                hintBtn.disabled = true;
-                giveupBtn.disabled = true;
-
-                feedbackBox.style.display = "block";
-                feedbackBox.className = "feedback-box " + (rec.status === "won" ? "feedback-diss" : "feedback-insult");
-                feedbackBox.innerHTML = rec.message;
-                actionBar.style.display = "flex";
-            }
-        }
-
-        function changeDay(offset) {
-            const nextDate = new Date(selectedDate);
-            nextDate.setDate(nextDate.getDate() + offset);
-            const maxFuture = new Date(realToday);
-            maxFuture.setDate(maxFuture.getDate() + 1);
-            if (nextDate > maxFuture) return;
-
-            playTone("tear");
-            const sheet = document.getElementById("calendar-sheet");
-            sheet.classList.add("sheet-tear-out");
-
-            setTimeout(() => {
-                selectedDate = nextDate;
-                renderCalendar();
-                sheet.classList.remove("sheet-tear-out");
-            }, 220);
-        }
-
-        function jumpToToday() {
-            if (getDateKey(selectedDate) === getDateKey(realToday)) return;
-            playTone("tear");
-            selectedDate = new Date(realToday);
-            renderCalendar();
-        }
-
-        function submitAnswer() {
-            const key = getDateKey(selectedDate);
-            const rec = ensureRecord(key);
-            if (rec.status !== "open") return;
-
-            const inputEl = document.getElementById("answer-input");
-            const val = inputEl.value.trim().toLowerCase();
-            if (!val) {
-                playTone("fail");
-                rec.message = "❌ Nichts einzutippen macht dich nicht geheimnisvoll, sondern nur noch dümmer.";
-                renderCalendar();
-                return;
-            }
-
-            const qObj = getQuestionForDate(selectedDate);
-            const isCorrect = qObj.keys.some(k => val.includes(k.toLowerCase()));
-
-            if (isCorrect) {
-                playTone("diss");
-                rec.status = "won";
-                stats.wins++;
-                const diss = winDisses[Math.floor(Math.random() * winDisses.length)];
-                rec.message = `✅ ${diss}<br><br><small>Lösung: <b>${qObj.sol}</b></small>`;
-            } else {
-                playTone("fail");
-                rec.attempts--;
-                stats.fails++;
-                const insult = wrongInsults[Math.floor(Math.random() * wrongInsults.length)];
-
-                if (rec.attempts > 0) {
-                    rec.message = `❌ ${insult}`;
-                } else {
-                    rec.status = "lost";
-                    stats.humiliated++;
-                    rec.message = `💀 TOTALVERSAGEN! ${insult}<br><br><small>Die Lösung wäre gewesen: <b>${qObj.sol}</b></small>`;
-                }
-            }
-            saveState();
-            renderCalendar();
-        }
-
-        function useHint() {
-            const key = getDateKey(selectedDate);
-            const rec = ensureRecord(key);
-            if (rec.status !== "open" || rec.hintUsed) return;
-
-            playTone("fail");
-            rec.hintUsed = true;
-            rec.attempts--;
-            stats.fails++;
-
-            const qObj = getQuestionForDate(selectedDate);
-            if (rec.attempts <= 0) {
-                rec.status = "lost";
-                stats.humiliated++;
-                rec.message = `💀 Der Hinweis hat deinen letzten Versuch gekostet! Du hast dich offiziell blamiert.<br><br><small>Lösung: <b>${qObj.sol}</b></small>`;
-            } else {
-                rec.message = "💡 Hinweis freigeschaltet – hat dich aber gnadenlos 1 Versuch gekostet.";
-            }
-            saveState();
-            renderCalendar();
-        }
-
-        function giveUp() {
-            const key = getDateKey(selectedDate);
-            const rec = ensureRecord(key);
-            if (rec.status !== "open") return;
-
-            playTone("fail");
-            const qObj = getQuestionForDate(selectedDate);
-            stats.fails += rec.attempts;
-            rec.attempts = 0;
-            rec.status = "lost";
-            stats.humiliated++;
-
-            const insult = giveUpInsults[Math.floor(Math.random() * giveUpInsults.length)];
-            rec.message = `🏳️ ${insult}<br><br><small>Lösung: <b>${qObj.sol}</b></small>`;
-            saveState();
-            renderCalendar();
-        }
-
-        function saveDayPlaceholder() {
-            const key = getDateKey(selectedDate);
-            const rec = ensureRecord(key);
-            rec.placeholderText = document.getElementById("day-text-placeholder").innerText;
-            localStorage.setItem("abrechnung_days_v3", JSON.stringify(dayRecords));
-        }
-
-        function savePaypalPlaceholder() {
-            const txt = document.getElementById("paypal-text-placeholder").innerText;
-            localStorage.setItem("abrechnung_paypal_placeholder", txt);
-        }
-
-        function configurePaypal() {
-            const current = localStorage.getItem("abrechnung_paypal_user") || "DEINNAME";
-            const user = prompt("Gib deinen PayPal.Me-Benutzernamen ein (ohne URL):", current);
-            if (user && user.trim()) {
-                localStorage.setItem("abrechnung_paypal_user", user.trim());
-                applyPaypalConfig();
-            }
-        }
-
-        function applyPaypalConfig() {
-            const user = localStorage.getItem("abrechnung_paypal_user") || "DEINNAME";
-            document.getElementById("paypal-link").href = `https://www.paypal.com/paypalme/${encodeURIComponent(user)}`;
-            const savedPlaceholder = localStorage.getItem("abrechnung_paypal_placeholder");
-            if (savedPlaceholder !== null) {
-                document.getElementById("paypal-text-placeholder").innerText = savedPlaceholder;
-            }
-        }
-
-        function handleLogoUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                localStorage.setItem("abrechnung_custom_logo", e.target.result);
-                applyLogo();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function applyLogo() {
-            const dataUrl = localStorage.getItem("abrechnung_custom_logo");
-            if (dataUrl) {
-                document.getElementById("logo-box").innerHTML = `<img src="${dataUrl}" alt="Logo">`;
-            }
-        }
-
-        function getPlainShareText() {
-            const key = getDateKey(selectedDate);
-            const rec = ensureRecord(key);
-            const qObj = getQuestionForDate(selectedDate);
-            const cleanFeedback = document.getElementById("feedback-box").innerText;
-            const customNote = rec.placeholderText ? `
-📝 ${rec.placeholderText}` : "";
-            return `📅 365 Gnadenlose Abrechnungen (${key})
-❓ ${qObj.q}
-
-${cleanFeedback}${customNote}`;
-        }
-
-        function shareWhatsApp() {
-            const text = encodeURIComponent(getPlainShareText());
-            window.open(`https://wa.me/?text=${text}`, "_blank");
-        }
-
-        function copyDissText() {
-            navigator.clipboard.writeText(getPlainShareText()).then(() => {
-                alert("Ergebnis & Diss in die Zwischenablage kopiert!");
-            });
-        }
-
-        // JPEG Export über HTML5 Canvas
-        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-            const words = text.split(' ');
-            let line = '';
-            let currentY = y;
-            for (let n = 0; n < words.length; n++) {
-                const testLine = line + words[n] + ' ';
-                const metrics = ctx.measureText(testLine);
-                if (metrics.width > maxWidth && n > 0) {
-                    ctx.fillText(line.trim(), x, currentY);
-                    line = words[n] + ' ';
-                    currentY += lineHeight;
-                } else {
-                    line = testLine;
-                }
-            }
-            ctx.fillText(line.trim(), x, currentY);
-            return currentY + lineHeight;
-        }
-
-        function downloadResultJPEG() {
-            const canvas = document.getElementById("export-canvas");
-            const ctx = canvas.getContext("2d");
-            const key = getDateKey(selectedDate);
-            const rec = ensureRecord(key);
-            const qObj = getQuestionForDate(selectedDate);
-
-            // Hintergrund
-            ctx.fillStyle = "#0a0a0c";
-            ctx.fillRect(0, 0, 1080, 1080);
-
-            // Pinker Rahmen
-            ctx.strokeStyle = "#ff007f";
-            ctx.lineWidth = 14;
-            ctx.strokeRect(40, 40, 1000, 1000);
-
-            // Header Balken
-            ctx.fillStyle = "#ff007f";
-            ctx.fillRect(40, 40, 1000, 130);
-
-            ctx.fillStyle = "#0a0a0c";
-            ctx.font = "900 44px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText("365 GNADENLOSE ABRECHNUNGEN", 540, 105);
-
-            ctx.font = "800 28px sans-serif";
-            ctx.fillText(`DATUM: ${key}  |  BLATT ${getDayOfYear(selectedDate)} / 365`, 540, 148);
-
-            // Status Badge
-            ctx.fillStyle = rec.status === "won" ? "#ffffff" : "#ff007f";
-            ctx.font = "900 38px sans-serif";
-            const statusText = rec.status === "won" ? "✅ GELÖST & GNADENLOS GEDISST" : "💀 OFFIZIELL BLAMIERT";
-            ctx.fillText(statusText, 540, 245);
-
-            // Frage
-            ctx.fillStyle = "#8e8e98";
-            ctx.font = "700 26px sans-serif";
-            ctx.fillText("TAGESFRAGE:", 540, 320);
-
-            ctx.fillStyle = "#f4f4f6";
-            ctx.font = "700 34px sans-serif";
-            let nextY = wrapCanvasText(ctx, qObj.q, 540, 370, 880, 44);
-
-            // Diss / Beleidigung
-            nextY += 35;
-            const plainFeedback = document.getElementById("feedback-box").innerText.replace(/
-+/g, " ");
-            ctx.fillStyle = "#ff70b8";
-            ctx.font = "800 32px sans-serif";
-            nextY = wrapCanvasText(ctx, plainFeedback, 540, nextY, 880, 42);
-
-            // Eigener Platzhalter-Text (falls ausgefüllt)
-            if (rec.placeholderText && rec.placeholderText.trim()) {
-                nextY += 30;
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "italic 28px sans-serif";
-                wrapCanvasText(ctx, `"${rec.placeholderText.trim()}"`, 540, nextY, 860, 38);
-            }
-
-            // Footer Statistik
-            ctx.fillStyle = "#18181d";
-            ctx.fillRect(80, 910, 920, 90);
-            ctx.fillStyle = "#ff007f";
-            ctx.font = "800 26px sans-serif";
-            ctx.fillText(`Fehlversuche: ${stats.fails}   •   Blamiert: ${stats.humiliated}   •   Gedisst: ${stats.wins}`, 540, 965);
-
-            const link = document.createElement("a");
-            link.download = `abrechnung-${key}.jpg`;
-            link.href = canvas.toDataURL("image/jpeg", 0.92);
-            link.click();
-        }
-
-        function updateCountdown() {
-            const now = new Date();
-            const midnight = new Date(now);
-            midnight.setHours(24, 0, 0, 0);
-            const diff = midnight - now;
-            const h = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0');
-            const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
-            const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-            document.getElementById("midnight-countdown").innerText = `${h}:${m}:${s}`;
-        }
-
-        document.getElementById("answer-input").addEventListener("keypress", function(e) {
-            if (e.key === "Enter") submitAnswer();
-        });
-
-        applyLogo();
-        applyPaypalConfig();
-        saveState();
-        renderCalendar();
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-    </script>
+  </div>
+
+  <!-- Unsichtbares Canvas für den JPEG-Download -->
+  <canvas id="export-canvas" width="1080" height="1080" style="display:none;"></canvas>
+
+<script>
+  // 35 rabenschwarze Scherzfragen (beliebig erweiterbar)
+  const questions = [
+    { q: "Was ist der Unterschied zwischen einem Optimisten und einem Pessimisten auf der Intensivstation?", k: ["blutgruppe", "positiv", "negativ"], h: "Es hat etwas mit Laborwerten zu tun.", s: "Der Optimist hat Blutgruppe A Positiv, der Pessimist A Negativ." },
+    { q: "Was haben schwarzer Humor und ein Bein gemeinsam?", k: ["nicht jeder", "hat"], h: "Denk an Piraten oder Amputationen.", s: "Nicht jeder hat eins." },
+    { q: "Was steht auf dem Grabstein eines Mathematikers?", k: ["damit", "rechnen", "gerechnet"], h: "Berufskrankheit beim Sterben.", s: "Damit hat er nicht gerechnet." },
+    { q: "Warum können Geister so schlecht lügen?", k: ["durchschauen", "durchsichtig"], h: "Man sieht sofort, was Sache ist.", s: "Weil man sie sofort durchschaut." },
+    { q: "Was liegt am Strand und redet völlig undeutlich?", k: ["nuschel"], h: "Ein Meeresbewohner mit Sprachfehler.", s: "Eine Nuschel." },
+    { q: "Wie nennt man einen Bumerang, der nicht mehr zurückkommt?", k: ["stock"], h: "Völlig nutzloses Holz.", s: "Einen Stock." },
+    { q: "Was ist weiß und stört extrem beim Essen?", k: ["lawine"], h: "Kommt im Winter den Berg runter.", s: "Eine Lawine." },
+    { q: "Was ist der Unterschied zwischen einem Arzt und einem Juristen?", k: ["leichen", "erben"], h: "Beide profitieren vom Tod.", s: "Der Arzt lebt von den Kranken, der Jurist von den Erben." },
+    { q: "Was ist rot und schlecht für die Zähne?", k: ["backstein", "ziegelstein", "ziegel"], h: "Baumaterial im Gesicht.", s: "Ein Backstein." },
+    { q: "Was macht ein Clown im Büro?", k: ["faxen"], h: "Ein veraltetes Kommunikationsgerät.", s: "Faxen." },
+    { q: "Warum gehen Pilze so gerne auf Partys?", k: ["glückspilze", "stimmung"], h: "Sie bringen gute Laune.", s: "Weil sie echte Glückspilze sind." },
+    { q: "Was ist grün, sauer und versteckt sich vor der Polizei?", k: ["essiggurke", "gurke"], h: "Liegt im Glas.", s: "Eine Essiggurke auf der Flucht." },
+    { q: "Was sagt ein Hai, nachdem er einen Surfer gefressen hat?", k: ["servierbrett", "brett"], h: "Das Besteck war gleich dabei.", s: "Nett angerichtet, sogar mit Servierbrett." },
+    { q: "Was ist der Unterschied zwischen einer Pizza und einem schlechten Witz?", k: ["liefer", "kommt"], h: "Eines davon kommt warm an.", s: "Eine Pizza wird geliefert." },
+    { q: "Wie nennt man einen Keks unter einem Baum?", k: ["schattiges plätzchen", "plätzchen"], h: "Weihnachtsgebäck im Sommer.", s: "Ein schattiges Plätzchen." },
+    { q: "Was sitzt auf einem Baum und ruft Aha?", k: ["uhu", "sprachfehler"], h: "Ein Nachtvogel mit Problem.", s: "Ein Uhu mit Sprachfehler." },
+    { q: "Was ist braun, klebrig und läuft durch die Wüste?", k: ["karamell", "kamel"], h: "Süßigkeit mit Höckern.", s: "Ein Karamell." },
+    { q: "Was sagt der große Stift zum kleinen Stift?", k: ["wachs", "mal"], h: "Buntstifte unter sich.", s: "Wachs-mal-Stift!" },
+    { q: "Warum dürfen Veganer kein Leitungswasser trinken?", k: ["kran", "hahn"], h: "Der Wasserhahn heißt auch anders.", s: "Weil es aus dem Hahn kommt." },
+    { q: "Was macht eine Bombe im Bordell?", k: ["puff"], h: "Ein kurzes Geräusch.", s: "Puff." },
+    { q: "Was ist klein, grün und dreieckig?", k: ["kleines grünes dreieck", "dreieck"], h: "Geometrie für Anfänger.", s: "Ein kleines grünes Dreieck." },
+    { q: "Was schwimmt auf dem Wasser und fängt mit Z an?", k: ["zwei enten", "zwei"], h: "Es ist nicht nur ein Vogel.", s: "Zwei Enten." },
+    { q: "Was ist der Unterschied zwischen einem Thermometer und einem Reagenzglas?", k: ["grad", "skala"], h: "Studium vs. Fieber.", s: "Das Thermometer hat einen Grad mehr." },
+    { q: "Warum stehen Flamingos beim Schlafen auf einem Bein?", k: ["umfallen", "hinfallen"], h: "Schwerkraft.", s: "Weil sie umfallen würden, wenn sie das andere auch hochziehen." },
+    { q: "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", k: ["pinguin"], h: "Frackträger am Südpol.", s: "Ein Pinguin." },
+    { q: "Was ist gelb und kann nicht schwimmen?", k: ["bagger"], h: "Baustellenfahrzeug.", s: "Ein Bagger." },
+    { q: "Und warum kann der Bagger nicht schwimmen?", k: ["ein arm", "einen arm"], h: "Anatomie einer Maschine.", s: "Weil er nur einen Arm hat." },
+    { q: "Was ist der Unterschied zwischen einem Eichhörnchen und einem Schalke-Fan?", k: ["schale", "meisterschaft"], h: "Fußball-Trauma.", s: "Das Eichhörnchen weiß, wie man an die Schale kommt." },
+    { q: "Wie nennt man einen Delfin in Unterhose?", k: ["slipper"], h: "Ein Schuhwerk.", s: "Slipper." },
+    { q: "Was ist durchsichtig und stinkt nach Karotten?", k: ["kaninchenfurz", "hasenfurz", "furz"], h: "Verdauung eines Nagetiers.", s: "Ein Kaninchenfurz." },
+    { q: "Was sagt ein Null-Euro-Schein zum Hundert-Euro-Schein?", k: ["nichts", "wertlos"], h: "Kein Wert.", s: "Gar nichts, er hat ja nichts zu sagen." },
+    { q: "Warum haben Fische Schuppen?", k: ["fahrrad", "unterstellen"], h: "Gartenhaus.", s: "Damit sie ihre Fahrräder unterstellen können." },
+    { q: "Was ist orange und wandert durch die Berge?", k: ["wanderine", "mandarine"], h: "Zitrusfrucht mit Stiefeln.", s: "Eine Wanderine." },
+    { q: "Was macht ein Pirat am Computer?", k: ["enter"], h: "Eine Taste auf der Tastatur.", s: "Er drückt die Enter-Taste." },
+    { q: "Wie nennt man einen Spanier ohne Auto?", k: ["carlos"], h: "Ein Vorname.", s: "Carlos." }
+  ];
+
+  const insults = [
+    "Falsch. Wenn Dummheit wehtun würde, bräuchtest du intravenös Morphium.",
+    "Kläglich. Deine zwei Gehirnzellen prügeln sich gerade um den dritten Platz.",
+    "Daneben. Evolution ist an dir offenbar im Sprint vorbeigelaufen.",
+    "Nein. Du bist der Grund, warum auf Mikrowellen steht, dass man keine Haustiere trocknen soll.",
+    "Erbärmlich. Selbst ein Toastbrot hat mehr geistige Kapazität als deine Eingabe."
+  ];
+
+  const winDisses = [
+    "Richtig. Glückwunsch, selbst ein hirntotes Huhn findet mal ein Korn. Bild dir bloß nichts ein.",
+    "Korrekt. Du hast garantiert gegoogelt – anders ist dieser Zufallstreffer bei deinem IQ nicht erklärbar.",
+    "Stimmt. Beeindruckend, wie viel Platz in deinem Schädel für völlig nutzloses Wissen ist.",
+    "Richtig. Deine Eltern wären fast stolz, wenn sie dich nicht schon vor Jahren aufgegeben hätten."
+  ];
+
+  const giveUpDisses = [
+    "Kapitulation akzeptiert. Wenigstens kennst du deine eigenen geistigen Grenzen.",
+    "Aufgegeben. Eine weise Entscheidung, bevor dein Gehirn noch komplett überhitzt.",
+    "Zu dumm zum Auflösen – immerhin bist du heute zum ersten Mal ehrlich zu dir selbst."
+  ];
+
+  // Datum & Speicher
+  const months = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  const now = new Date();
+  const currentYear = now.getFullYear();
+
+  function getDayOfYear(d) {
+    const start = new Date(d.getFullYear(), 0, 0);
+    return Math.floor((d - start) / 86400000);
+  }
+  function dateFromDay(dayNum) {
+    return new Date(currentYear, 0, dayNum);
+  }
+
+  const todayNum = Math.min(365, Math.max(1, getDayOfYear(now)));
+  let viewedDay = todayNum;
+
+  let store = JSON.parse(localStorage.getItem('abrechnung_v5')) || {
+    stats: { fails: 0, blamiert: 0, dissed: 0 },
+    days: {},
+    paypalUser: "DEINNAME",
+    paypalText: "Mein Verstand leidet unter deiner Dummheit. Zahle sofort Schmerzensgeld:",
+    logo: null,
+    sound: true
+  };
+
+  function saveStore() {
+    localStorage.setItem('abrechnung_v5', JSON.stringify(store));
+  }
+
+  function getDayState(day) {
+    if (!store.days[day]) {
+      store.days[day] = { attempts: 3, status: "open", message: "", hintUsed: false, note: "" };
+    }
+    return store.days[day];
+  }
+
+  // Web Audio Sound-Engine
+  let audioCtx = null;
+  function playTone(type) {
+    if (!store.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const t = audioCtx.currentTime;
+
+      if (type === 'flip') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, t);
+        osc.frequency.exponentialRampToValueAtTime(90, t + 0.12);
+        gain.gain.setValueAtTime(0.15, t);
+        gain.gain.exponentialRampToValueAtTime(0.01, t + 0.12);
+        osc.start(t); osc.stop(t + 0.12);
+      } else if (type === 'fail') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, t);
+        osc.frequency.linearRampToValueAtTime(65, t + 0.35);
+        gain.gain.setValueAtTime(0.2, t);
+        gain.gain.exponentialRampToValueAtTime(0.01, t + 0.35);
+        osc.start(t); osc.stop(t + 0.35);
+      } else if (type === 'diss') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(440, t);
+        osc.frequency.setValueAtTime(330, t + 0.12);
+        osc.frequency.setValueAtTime(220, t + 0.24);
+        gain.gain.setValueAtTime(0.14, t);
+        gain.gain.exponentialRampToValueAtTime(0.01, t + 0.4);
+        osc.start(t); osc.stop(t + 0.4);
+      }
+    } catch(e) {}
+  }
+
+  function toggleSound() {
+    store.sound = !store.sound;
+    document.getElementById('sound-btn').innerText = store.sound ? "🔊 Ton: AN" : "🔇 Ton: AUS";
+    saveStore();
+  }
+
+  // Logo & PayPal Config
+  function uploadLogo(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      store.logo = ev.target.result;
+      saveStore();
+      renderLogo();
+    };
+    reader.readAsDataURL(file);
+  }
+  function renderLogo() {
+    const box = document.getElementById('logo-box');
+    if (store.logo) {
+      box.innerHTML = `<img src="${store.logo}" alt="Logo">`;
+    }
+  }
+  function savePayPalText() {
+    store.paypalText = document.getElementById('paypal-custom-text').value;
+    saveStore();
+  }
+  function configPayPal() {
+    const name = prompt("Gib deinen PayPal.Me Benutzernamen ein:", store.paypalUser);
+    if (name && name.trim()) {
+      store.paypalUser = name.trim();
+      saveStore();
+      updatePayPalLink();
+    }
+  }
+  function updatePayPalLink() {
+    document.getElementById('paypal-link').href = `https://www.paypal.com/paypalme/${encodeURIComponent(store.paypalUser)}`;
+  }
+
+  // Kalender Navigation
+  function changeDay(delta) {
+    const target = viewedDay + delta;
+    if (target < 1 || target > 365) return;
+    if (target > todayNum + 1) return; // Maximal 1 Tag in die Zukunft für Sperr-Screen
+    viewedDay = target;
+    playTone('flip');
+    const sheet = document.getElementById('cal-sheet');
+    sheet.classList.add('sheet-flip');
+    setTimeout(() => { sheet.classList.remove('sheet-flip'); }, 180);
+    renderDay();
+  }
+  function goToday() {
+    viewedDay = todayNum;
+    playTone('flip');
+    renderDay();
+  }
+
+  // Rendering
+  function renderDay() {
+    const dObj = dateFromDay(viewedDay);
+    document.getElementById('date-title').innerText = `${dObj.getDate()}. ${months[dObj.getMonth()]}`;
+    document.getElementById('day-counter').innerText = `Blatt ${viewedDay} / 365` + (viewedDay === todayNum ? " • HEUTE" : "");
+
+    document.getElementById('prev-btn').disabled = (viewedDay <= 1);
+    document.getElementById('next-btn').disabled = (viewedDay > todayNum || viewedDay >= 365);
+
+    document.getElementById('st-fails').innerText = store.stats.fails;
+    document.getElementById('st-blamiert').innerText = store.stats.blamiert;
+    document.getElementById('st-dissed').innerText = store.stats.dissed;
+
+    const activeArea = document.getElementById('active-area');
+    const lockedArea = document.getElementById('locked-area');
+
+    if (viewedDay > todayNum) {
+      activeArea.style.display = "none";
+      lockedArea.style.display = "block";
+      return;
+    }
+
+    activeArea.style.display = "block";
+    lockedArea.style.display = "none";
+
+    const qObj = questions[(viewedDay - 1) % questions.length];
+    const state = getDayState(viewedDay);
+
+    document.getElementById('q-text').innerText = qObj.q;
+    const hintBox = document.getElementById('hint-box');
+    if (state.hintUsed) {
+      hintBox.style.display = "block";
+      hintBox.innerText = "💡 Hinweis: " + qObj.h;
+    } else {
+      hintBox.style.display = "none";
+    }
+
+    document.getElementById('hearts').innerText = "🩷".repeat(state.attempts) + "🖤".repeat(3 - state.attempts);
+    document.getElementById('day-note').value = state.note || "";
+
+    const inp = document.getElementById('ans-input');
+    const subBtn = document.getElementById('submit-btn');
+    const hintBtn = document.getElementById('hint-btn');
+    const giveBtn = document.getElementById('giveup-btn');
+    const resBox = document.getElementById('result-box');
+
+    if (state.status === "open") {
+      inp.disabled = false;
+      inp.value = "";
+      subBtn.disabled = false;
+      subBtn.innerText = "Antwort einloggen";
+      hintBtn.disabled = state.hintUsed || state.attempts <= 0;
+      giveBtn.disabled = false;
+      if (state.message) {
+        resBox.style.display = "block";
+        document.getElementById('res-title').innerText = "❌ Fehlversuch";
+        document.getElementById('res-text').innerHTML = state.message;
+      } else {
+        resBox.style.display = "none";
+      }
+    } else {
+      inp.disabled = true;
+      subBtn.disabled = true;
+      subBtn.innerText = "Abrechnung beendet";
+      hintBtn.disabled = true;
+      giveBtn.disabled = true;
+      resBox.style.display = "block";
+      document.getElementById('res-title').innerText = state.status === "won" ? "✅ Gelöst & Gedisst" : "💀 Gnadenlos Blamiert";
+      document.getElementById('res-text').innerHTML = state.message;
+    }
+  }
+
+  function submitAnswer() {
+    const state = getDayState(viewedDay);
+    if (state.status !== "open") return;
+    const qObj = questions[(viewedDay - 1) % questions.length];
+    const val = document.getElementById('ans-input').value.trim().toLowerCase();
+
+    if (!val) {
+      playTone('fail');
+      state.message = "Nichts einzutippen macht dich nicht geheimnisvoll, sondern nur noch dümmer.";
+      renderDay();
+      return;
+    }
+
+    const ok = qObj.k.some(kw => val.includes(kw.toLowerCase()));
+    if (ok) {
+      playTone('diss');
+      state.status = "won";
+      store.stats.dissed++;
+      const diss = winDisses[Math.floor(Math.random() * winDisses.length)];
+      state.message = `${diss}<br><br><small>Lösung: <b>${qObj.s}</b></small>`;
+    } else {
+      playTone('fail');
+      state.attempts--;
+      store.stats.fails++;
+      const ins = insults[Math.floor(Math.random() * insults.length)];
+      if (state.attempts > 0) {
+        state.message = ins;
+      } else {
+        state.status = "lost";
+        store.stats.blamiert++;
+        state.message = `${ins}<br><br>Alle Versuche verbrannt. Offiziell blamiert!<br><small>Lösung: <b>${qObj.s}</b></small>`;
+      }
+    }
+    saveStore();
+    renderDay();
+  }
+
+  function useHint() {
+    const state = getDayState(viewedDay);
+    if (state.status !== "open" || state.hintUsed) return;
+    const qObj = questions[(viewedDay - 1) % questions.length];
+    state.hintUsed = true;
+    state.attempts--;
+    store.stats.fails++;
+    playTone('fail');
+
+    if (state.attempts <= 0) {
+      state.status = "lost";
+      store.stats.blamiert++;
+      state.message = `Selbst mit Hinweis zu langsam: Dein letzter Versuch ist weg. Blamiert!<br><br><small>Lösung: <b>${qObj.s}</b></small>`;
+    } else {
+      state.message = "Hinweis freigeschaltet – hat dich aber gnadenlos einen Versuch gekostet.";
+    }
+    saveStore();
+    renderDay();
+  }
+
+  function giveUp() {
+    const state = getDayState(viewedDay);
+    if (state.status !== "open") return;
+    const qObj = questions[(viewedDay - 1) % questions.length];
+    playTone('fail');
+    store.stats.fails += state.attempts;
+    state.attempts = 0;
+    state.status = "lost";
+    store.stats.blamiert++;
+    const diss = giveUpDisses[Math.floor(Math.random() * giveUpDisses.length)];
+    state.message = `🏳️ ${diss}<br><br><small>Die Lösung wäre gewesen: <b>${qObj.s}</b></small>`;
+    saveStore();
+    renderDay();
+  }
+
+  function saveDayNote() {
+    const state = getDayState(viewedDay);
+    state.note = document.getElementById('day-note').value;
+    saveStore();
+    const badge = document.getElementById('note-saved');
+    badge.innerText = "Gespeichert ✓";
+    setTimeout(() => { badge.innerText = "Gespeichert"; }, 1200);
+  }
+
+  // JPEG-Export via HTML5 Canvas
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let line = '';
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + ' ';
+      if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+        ctx.fillText(line.trim(), x, y);
+        line = words[n] + ' ';
+        y += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, y);
+    return y + lineHeight;
+  }
+
+  function downloadJPEG() {
+    const canvas = document.getElementById('export-canvas');
+    const ctx = canvas.getContext('2d');
+    const state = getDayState(viewedDay);
+    const qObj = questions[(viewedDay - 1) % questions.length];
+    const dateStr = document.getElementById('date-title').innerText;
+
+    // Hintergrund
+    ctx.fillStyle = "#09090b";
+    ctx.fillRect(0, 0, 1080, 1080);
+
+    // Pinker Rahmen
+    ctx.strokeStyle = "#ff007f";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(45, 45, 990, 990);
+
+    // Header
+    ctx.fillStyle = "#ff007f";
+    ctx.font = "bold 46px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("365 GNADENLOSE ABRECHNUNGEN", 540, 135);
+
+    ctx.fillStyle = "#8e8e9a";
+    ctx.font = "bold 32px sans-serif";
+    ctx.fillText(`${dateStr} • Blatt ${viewedDay} / 365`, 540, 195);
+
+    // Status-Badge
+    ctx.fillStyle = state.status === "won" ? "#ffffff" : "#ff007f";
+    ctx.font = "900 42px sans-serif";
+    ctx.fillText(state.status === "won" ? "✅ GELÖST & GEDISST" : "💀 GNADENLOS BLAMIERT", 540, 285);
+
+    // Frage
+    ctx.fillStyle = "#f4f4f6";
+    ctx.font = "bold 34px sans-serif";
+    let nextY = wrapCanvasText(ctx, "Frage: " + qObj.q, 540, 375, 880, 46);
+
+    // Diss-Text (HTML-Tags entfernen)
+    const plainDiss = state.message.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+    ctx.fillStyle = "#ff80bf";
+    ctx.font = "32px sans-serif";
+    nextY = wrapCanvasText(ctx, plainDiss, 540, nextY + 35, 880, 44);
+
+    // Eigener bearbeiteter Text / Notiz
+    if (state.note && state.note.trim()) {
+      ctx.fillStyle = "#d4d4dc";
+      ctx.font = "italic 30px sans-serif";
+      wrapCanvasText(ctx, "Notiz: " + state.note.trim(), 540, nextY + 35, 880, 40);
+    }
+
+    // Footer
+    ctx.fillStyle = "#8e8e9a";
+    ctx.font = "26px sans-serif";
+    ctx.fillText(`Statistik: ${store.stats.fails} Fehlversuche | ${store.stats.blamiert}x Blamiert`, 540, 980);
+
+    // Download auslösen
+    const link = document.createElement('a');
+    link.download = `abrechnung-tag-${viewedDay}.jpg`;
+    link.href = canvas.toDataURL('image/jpeg', 0.92);
+    link.click();
+  }
+
+  function shareWhatsApp() {
+    const state = getDayState(viewedDay);
+    const dateStr = document.getElementById('date-title').innerText;
+    const plainDiss = state.message.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+    const notePart = state.note ? `
+Notiz: ${state.note}` : "";
+    const text = `365 Gnadenlose Abrechnungen (${dateStr}):
+${plainDiss}${notePart}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  // Mitternachts-Countdown für gesperrte Zukunfts-Blätter
+  setInterval(() => {
+    const n = new Date();
+    const midnight = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 0);
+    const diff = Math.max(0, midnight - n);
+    const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    const el = document.getElementById('countdown');
+    if (el) el.innerText = `${h}:${m}:${s}`;
+  }, 1000);
+
+  // Enter-Taste
+  document.getElementById('ans-input').addEventListener('keypress', e => {
+    if (e.key === 'Enter') submitAnswer();
+  });
+
+  // Init
+  renderLogo();
+  document.getElementById('paypal-custom-text').value = store.paypalText;
+  document.getElementById('sound-btn').innerText = store.sound ? "🔊 Ton: AN" : "🔇 Ton: AUS";
+  updatePayPalLink();
+  renderDay();
+</script>
 </body>
 </html>
