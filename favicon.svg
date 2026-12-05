@@ -1,46 +1,29 @@
-<svg xmlns="http://w3.org" viewBox="0 0 512 512">
-  <defs>
-    <!-- Pinker Neon-Glow für die Waage -->
-    <filter id="neon-pink" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-
+<svg xmlns="http://w3.org" width="512" height="512" viewBox="0 0 512 512">
   <!-- Tiefschwarzer Hintergrund -->
   <rect width="512" height="512" rx="85" fill="#050505"/>
 
   <!-- Große weiße Zahl 365 -->
-  <text x="256" y="340" font-family="Impact, 'Arial Black', sans-serif" font-weight="900" font-size="295" fill="#ffffff" text-anchor="middle" letter-spacing="-4">365</text>
+  <text x="256" y="335" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="250" fill="#ffffff" text-anchor="middle" letter-spacing="-8">365</text>
 
-  <!-- Schwarze Risse durch die 3, 6 und 5 -->
-  <g stroke="#050505" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Risse in der 3 -->
-    <path d="M95 115 L125 165 L110 210 L145 255 M125 165 L165 180 M110 210 L75 230 M105 295 L135 335"/>
-    <!-- Risse in der 6 -->
-    <path d="M265 95 L235 155 L260 215 L220 265 L255 340 M235 155 L205 170 M260 215 L295 235 M220 265 L195 290"/>
-    <!-- Risse in der 5 -->
-    <path d="M405 105 L370 160 L395 210 L365 265 L415 335 M370 160 L425 145 M395 210 L435 200 M365 265 L340 285"/>
+  <!-- Schwarze Risse durch die Zahl -->
+  <g stroke="#050505" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M105 135 L135 180 L115 225 L150 265 M135 180 L175 195 M115 225 L80 245 M110 295 L140 330"/>
+    <path d="M265 115 L235 170 L260 225 L225 270 L255 335 M235 170 L205 185 M260 225 L295 245"/>
+    <path d="M405 125 L370 175 L395 220 L365 270 L410 330 M370 175 L420 160 M395 220 L430 210"/>
   </g>
 
-  <!-- Gekippte pinke Neon-Waage darunter -->
-  <g filter="url(#neon-pink)" stroke="#ff007f" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Gekippte pinke Waage darunter -->
+  <g stroke="#ff007f" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <!-- Standfuß & Dreieck -->
-    <line x1="165" y1="472" x2="345" y2="472"/>
-    <path d="M210 472 L245 405 M300 472 L265 405"/>
+    <line x1="165" y1="470" x2="345" y2="470"/>
+    <path d="M210 470 L245 405 M300 470 L265 405"/>
     <circle cx="255" cy="396" r="11" fill="#050505"/>
 
     <!-- Schräger Balken + linke Platte + rechte Schale -->
     <g transform="rotate(9 255 396)">
-      <line x1="40" y1="396" x2="470" y2="396"/>
-      <!-- Linke obere Plattform -->
-      <line x1="40" y1="382" x2="175" y2="382"/>
-      <!-- Rechte tiefe Schale -->
-      <path d="M335 362 L470 362 C470 398 335 398 335 362 Z"/>
+      <line x1="45" y1="396" x2="465" y2="396"/>
+      <line x1="45" y1="380" x2="175" y2="380"/>
+      <path d="M335 360 L465 360 C465 398 335 398 335 360 Z"/>
     </g>
   </g>
 </svg>
-
