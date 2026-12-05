@@ -1,1 +1,1223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>365 Gnadenlose Abrechnungen – Abreißkalender</title>
+    <style>
+        :root {
+            --bg-black: #0a0a0c;
+            --card-dark: #141418;
+            --paper-bg: #18181d;
+            --neon-pink: #ff007f;
+            --pink-hover: #d6006b;
+            --pink-glow: rgba(255, 0, 127, 0.35);
+            --text-light: #f4f4f6;
+            --text-muted: #8e8e98;
+            --radius: 20px;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 15px 40px 15px;
+        }
+
+        .top-bar {
+            max-width: 580px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .sound-btn, .today-btn {
+            background: var(--card-dark);
+            color: var(--text-light);
+            border: 1px solid #2e2e38;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover, .today-btn:hover {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .stats-bar {
+            max-width: 580px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background: var(--card-dark);
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 22px;
+            border: 1px solid #2a2a32;
+        }
+
+        .stat-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-number {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--neon-pink);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 3px;
+            letter-spacing: 0.5px;
+        }
+
+        .calendar-wrapper {
+            max-width: 580px;
+            width: 100%;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .calendar-stack-1, .calendar-stack-2 {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: -7px;
+            height: 20px;
+            background: #111115;
+            border: 1px solid #2e2e38;
+            border-radius: 0 0 var(--radius) var(--radius);
+            z-index: 1;
+        }
+
+        .calendar-stack-2 {
+            left: 16px;
+            right: 16px;
+            bottom: -14px;
+            background: #0d0d10;
+            z-index: 0;
+        }
+
+        .calendar-sheet {
+            position: relative;
+            z-index: 2;
+            background: var(--paper-bg);
+            border: 2px solid var(--neon-pink);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px var(--pink-glow);
+            overflow: hidden;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .sheet-tear-out {
+            transform: translateY(35px) rotate(3deg);
+            opacity: 0;
+        }
+
+        .calendar-header {
+            background: var(--neon-pink);
+            color: var(--bg-black);
+            padding: 16px 20px 14px 20px;
+            position: relative;
+        }
+
+        .spiral-rings {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 10px;
+            padding: 0 15px;
+        }
+
+        .ring {
+            width: 12px;
+            height: 12px;
+            background: var(--bg-black);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 3px rgba(0,0,0,0.8);
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-arrow {
+            background: var(--bg-black);
+            color: var(--neon-pink);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s;
+        }
+
+        .nav-arrow:hover:not(:disabled) {
+            transform: scale(1.08);
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .date-display {
+            text-align: center;
+        }
+
+        .date-day-num {
+            font-size: 2.3rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+
+        .date-month-year {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .perforation {
+            height: 8px;
+            background-image: radial-gradient(circle, var(--bg-black) 3px, transparent 3.5px);
+            background-size: 14px 8px;
+            background-position: 0 -2px;
+            background-color: var(--paper-bg);
+        }
+
+        .sheet-body {
+            padding: 24px 25px 28px 25px;
+            text-align: center;
+        }
+
+        .logo-upload-area {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 14px auto;
+            border: 2px dashed var(--neon-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-pink);
+            font-weight: 800;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            overflow: hidden;
+            background: rgba(255, 0, 127, 0.06);
+            transition: transform 0.2s;
+        }
+
+        .logo-upload-area:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-upload-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-title {
+            color: var(--neon-pink);
+            font-size: 1.35rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .question-card {
+            background: var(--bg-black);
+            padding: 22px 18px;
+            border-radius: 16px;
+            border-left: 4px solid var(--neon-pink);
+            margin-bottom: 16px;
+        }
+
+        .day-counter-tag {
+            display: inline-block;
+            background: rgba(255, 0, 127, 0.18);
+            color: var(--neon-pink);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .hint-box {
+            display: none;
+            background: rgba(255, 0, 127, 0.1);
+            border: 1px dashed var(--neon-pink);
+            color: #ff85c2;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            margin-bottom: 14px;
+        }
+
+        .attempts-row {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .input-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 2px solid #2e2e38;
+            background: var(--bg-black);
+            color: var(--text-light);
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--neon-pink);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            background: var(--neon-pink);
+            color: var(--text-light);
+            font-size: 0.98rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--pink-hover);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            background: #2c2c34;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        .helper-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-secondary {
+            padding: 11px 10px;
+            border-radius: 12px;
+            border: 1px solid #353542;
+            background: #121216;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            border-color: var(--neon-pink);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .feedback-box {
+            display: none;
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: 600;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .feedback-insult {
+            background: rgba(255, 0, 127, 0.14);
+            border: 1px solid var(--neon-pink);
+            color: #ff70b8;
+        }
+
+        .feedback-diss {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid #ffffff;
+            color: #ffffff;
+        }
+
+        .action-bar {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .share-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 12px;
+            border-radius: 13px;
+            border: 1px solid var(--neon-pink);
+            background: rgba(255, 0, 127, 0.12);
+            color: var(--text-light);
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-action:hover {
+            background: var(--neon-pink);
+            color: var(--bg-black);
+        }
+
+        /* Platzhalter für Text zum Bearbeiten (Contenteditable) */
+        .editable-placeholder-box {
+            margin-top: 16px;
+            text-align: left;
+            background: var(--bg-black);
+            border: 1.5px dashed #3d3d4a;
+            border-radius: 14px;
+            padding: 12px 14px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .editable-placeholder-box:focus-within {
+            border-color: var(--neon-pink);
+            border-style: solid;
+            background: #0f0f13;
+        }
+
+        .editable-tag {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--neon-pink);
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .editable-text-slot {
+            min-height: 42px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.45;
+            outline: none;
+            word-break: break-word;
+            cursor: text;
+        }
+
+        .editable-text-slot:empty:before {
+            content: attr(data-placeholder);
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Zukunfts-Sperre */
+        .locked-view {
+            display: none;
+            padding: 35px 15px;
+        }
+
+        .lock-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .countdown-timer {
+            font-family: monospace;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--neon-pink);
+            background: var(--bg-black);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 14px;
+            border: 1px solid var(--neon-pink);
+            margin: 14px 0;
+        }
+
+        /* PayPal Schmerzensgeld Bereich */
+        .paypal-card {
+            max-width: 580px;
+            width: 100%;
+            background: var(--card-dark);
+            border: 1px solid #2e2e38;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .paypal-placeholder-slot {
+            background: var(--bg-black);
+            border: 1.5px dashed #3d3d4a;
+            border-radius: 14px;
+            padding: 12px 15px;
+            margin-bottom: 14px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            outline: none;
+            cursor: text;
+            transition: border-color 0.2s;
+        }
+
+        .paypal-placeholder-slot:focus {
+            border-color: var(--neon-pink);
+            border-style: solid;
+        }
+
+        .paypal-placeholder-slot:empty:before {
+            content: attr(data-placeholder);
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .paypal-btn {
+            display: inline-block;
+            width: 100%;
+            background: transparent;
+            color: var(--neon-pink);
+            border: 2px solid var(--neon-pink);
+            padding: 13px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.25s;
+        }
+
+        .paypal-btn:hover {
+            background: var(--neon-pink);
+            color: var(--bg-black);
+            box-shadow: 0 0 18px var(--pink-glow);
+        }
+
+        .paypal-config-link {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <button class="today-btn" onclick="jumpToToday()">📅 Heute</button>
+        <button class="sound-btn" id="sound-toggle" onclick="toggleSound()">🔊 Ton: AN</button>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-box">
+            <span class="stat-number" id="stat-fails">0</span>
+            <span class="stat-label">Fehlversuche</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number" id="stat-humiliated">0</span>
+            <span class="stat-label">Blamiert</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number" id="stat-wins">0</span>
+            <span class="stat-label">Gedisst (Gelöst)</span>
+        </div>
+    </div>
+
+    <div class="calendar-wrapper">
+        <div class="calendar-sheet" id="calendar-sheet">
+            <div class="calendar-header">
+                <div class="spiral-rings">
+                    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+                    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+                </div>
+                <div class="nav-row">
+                    <button class="nav-arrow" id="prev-day-btn" onclick="changeDay(-1)">◀</button>
+                    <div class="date-display">
+                        <div class="date-day-num" id="cal-day-num">01</div>
+                        <div class="date-month-year" id="cal-month-year">JANUAR 2026</div>
+                    </div>
+                    <button class="nav-arrow" id="next-day-btn" onclick="changeDay(1)">▶</button>
+                </div>
+            </div>
+            <div class="perforation"></div>
+
+            <div class="sheet-body">
+                <input type="file" id="logo-input" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+                <div class="logo-upload-area" id="logo-box" onclick="document.getElementById('logo-input').click()" title="Klicken zum Logo hochladen">
+                    Logo<br>Platzhalter
+                </div>
+
+                <div class="brand-title">365 Gnadenlose Abrechnungen</div>
+
+                <div id="active-day-view">
+                    <div class="question-card">
+                        <div class="day-counter-tag" id="day-of-year-tag">Blatt 1 von 365</div>
+                        <div class="question-text" id="question-text">Lade Tagesfrage...</div>
+                    </div>
+
+                    <div class="hint-box" id="hint-box"></div>
+
+                    <div class="attempts-row">
+                        Gnadenfrist: <span id="hearts-display">🩷🩷🩷</span>
+                    </div>
+
+                    <div class="input-stack" id="controls-area">
+                        <input type="text" id="answer-input" placeholder="Tippe deinen kläglichen Versuch ein..." autocomplete="off">
+                        <button class="btn-primary" id="submit-btn" onclick="submitAnswer()">Antwort einloggen</button>
+                        <div class="helper-buttons">
+                            <button class="btn-secondary" id="hint-btn" onclick="useHint()">💡 Hinweis (-1 Versuch)</button>
+                            <button class="btn-secondary" id="giveup-btn" onclick="giveUp()">🏳️ Ich bin zu dumm zum Auflösen</button>
+                        </div>
+                    </div>
+
+                    <div class="feedback-box" id="feedback-box"></div>
+
+                    <!-- Platzhalter für Text zum Bearbeiten (Tagesnotiz) -->
+                    <div class="editable-placeholder-box">
+                        <div class="editable-tag">
+                            <span>📝 Text-Platzhalter (Hier klicken zum Bearbeiten)</span>
+                            <span>Auto-Save</span>
+                        </div>
+                        <div class="editable-text-slot" id="day-text-placeholder" contenteditable="true" data-placeholder="[Platzhalter für deinen eigenen Text, Kommentar oder Diss – einfach hier hineinklicken und bearbeiten...]" oninput="saveDayPlaceholder()"></div>
+                    </div>
+
+                    <div class="action-bar" id="action-bar">
+                        <button class="btn-action" onclick="downloadResultJPEG()">🖼️ Ergebnis als JPEG speichern</button>
+                        <div class="share-row">
+                            <button class="btn-action" onclick="shareWhatsApp()">📲 WhatsApp Diss</button>
+                            <button class="btn-action" onclick="copyDissText()">📋 Text kopieren</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="locked-view" id="locked-day-view">
+                    <div class="lock-icon">🔒</div>
+                    <h3 style="color: var(--neon-pink); margin-bottom: 8px;">ZUKUNFT GESPERRT</h3>
+                    <p style="color: var(--text-muted); font-size: 0.92rem;">Ungeduld macht dich auch nicht schlauer. Dieses Kalenderblatt öffnet sich erst um Mitternacht:</p>
+                    <div class="countdown-timer" id="midnight-countdown">00:00:00</div>
+                </div>
+            </div>
+        </div>
+        <div class="calendar-stack-1"></div>
+        <div class="calendar-stack-2"></div>
+    </div>
+
+    <div class="paypal-card">
+        <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--neon-pink); font-weight: 800; margin-bottom: 6px;">
+            ✏️ PayPal-Text-Platzhalter (Hier klicken zum Bearbeiten)
+        </div>
+        <div class="paypal-placeholder-slot" id="paypal-text-placeholder" contenteditable="true" data-placeholder="[Platzhalter für deinen Schmerzensgeld-Text über dem PayPal-Button – hier klicken zum Bearbeiten...]" oninput="savePaypalPlaceholder()"></div>
+
+        <a href="https://www.paypal.com/paypalme/DEINNAME" target="_blank" id="paypal-link" class="paypal-btn">
+            💸 PayPal Schmerzensgeld zahlen
+        </a>
+        <div>
+            <span class="paypal-config-link" onclick="configurePaypal()">PayPal.Me-Namen ändern</span>
+        </div>
+    </div>
+
+    <canvas id="export-canvas" width="1080" height="1080" style="display:none;"></canvas>
+
+    <script>
+        const questionsDB = [
+            { q: "Was ist der Unterschied zwischen einem Optimisten und einem Pessimisten auf der Intensivstation?", keys: ["blutgruppe", "positiv", "negativ"], sol: "Der Optimist hat Blutgruppe A Positiv, der Pessimist A Negativ.", hint: "Es hat etwas mit dem Laborbefund und dem Vorzeichen zu tun." },
+            { q: "Was haben ein rabenschwarzer Humor und ein Bein gemeinsam?", keys: ["nicht jeder", "hat"], sol: "Nicht jeder hat eins.", hint: "Es geht um den Besitz." },
+            { q: "Was ist weiß und stört beim Essen?", keys: ["lawine"], sol: "Eine Lawine.", hint: "Kommt im Winter gerne mal den Berg herunter." },
+            { q: "Wie nennt man einen Bumerang, der nicht zurückkommt?", keys: ["stock"], sol: "Einen Stock.", hint: "Liegt im Wald auf dem Boden." },
+            { q: "Was liegt am Strand und redet völlig undeutlich?", keys: ["nuschel"], sol: "Eine Nuschel.", hint: "Reimt sich auf ein bekanntes Schalentier." },
+            { q: "Was ist grün und klopft an deine Haustür?", keys: ["klopfsalat"], sol: "Ein Klopfsalat.", hint: "Eine Mischung aus Gemüse und einer Tür-Bewegung." },
+            { q: "Was steht auf dem Grabstein eines Mathematikers?", keys: ["rechnen", "gerechnet"], sol: "Damit hat er nicht gerechnet.", hint: "Seine Lieblingsbeschäftigung hat ihn im Stich gelassen." },
+            { q: "Warum können Skelette so schlecht lügen?", keys: ["durchschauen", "durchsichtig"], sol: "Weil man sie sofort durchschaut.", hint: "Es fehlt ihnen an Haut und Fleisch." },
+            { q: "Was macht ein Clown im Büro?", keys: ["faxen"], sol: "Faxen.", hint: "Ein altmodisches Bürogerät." },
+            { q: "Welches Tier hat nur ein Auge und kann nicht fliegen?", keys: ["zyklop"], sol: "Ein Zyklop (oder ein halbes Hähnchen).", hint: "Ein Wesen aus der griechischen Mythologie." },
+            { q: "Was ist orange und läuft durch den Wald?", keys: ["wanderine"], sol: "Eine Wanderine.", hint: "Eine Zitrusfrucht auf Ausflug." },
+            { q: "Was sagt ein Hai, nachdem er einen Surfer gefressen hat?", keys: ["brett", "serviert", "frühstück"], sol: "Nett angerichtet, sogar mit Frühstücksbrettchen.", hint: "Das Sportgerät dient als Geschirr." },
+            { q: "Was ist der Unterschied zwischen einem Vulkan und einem Schleimer?", keys: ["schleimer", "arschkriecher", "speichelt"], sol: "Der Vulkan speit, der Schleimer kriecht.", hint: "Beide sind unangenehm, einer hat mit Lava zu tun." },
+            { q: "Wie nennt man einen Keks unter einem Baum?", keys: ["schattiges plätzchen"], sol: "Ein schattiges Plätzchen.", hint: "Ein Ort, den man im Sommer sucht." },
+            { q: "Was ist klein, grün und dreieckig?", keys: ["kleines grünes dreieck"], sol: "Ein kleines grünes Dreieck.", hint: "Denk nicht zu kompliziert, es ist exakt das, was da steht." },
+            { q: "Warum gehen Ameisen nicht in die Kirche?", keys: ["insekten", "in sekten"], sol: "Weil sie Insekten sind.", hint: "Ein Wortspiel mit einer religiösen Randgruppe." },
+            { q: "Was macht ein Pirat am Computer?", keys: ["enter"], sol: "Er drückt die Enter-Taste.", hint: "Ein Befehl beim Kapern von Schiffen." },
+            { q: "Was ist braun, klebrig und läuft durch die Wüste?", keys: ["karamell"], sol: "Ein Karamell.", hint: "Klingt fast wie ein Höckertier." },
+            { q: "Wie nennt man einen Spanier ohne Auto?", keys: ["carlos"], sol: "Carlos.", hint: "Englisches Wort für Auto + spanischer Vorname." },
+            { q: "Was sitzt auf einem Baum und winkt?", keys: ["huhu"], sol: "Ein Huhu.", hint: "Klingt wie ein Nachtvogel, der Hallo sagt." },
+            { q: "Was ist der Unterschied zwischen einem Zahnarzt und einem Sadisten?", keys: ["betäubung", "spritze", "narkose"], sol: "Der Zahnarzt gibt dir vorher eine Betäubung.", hint: "Beide bohren gerne, einer lindert vorher den Schmerz." },
+            { q: "Was hängt an der Wand, macht Tick-Tack und wenn es runterfällt, ist die Uhr kaputt?", keys: ["uhr"], sol: "Eine Uhr.", hint: "Die Antwort steckt schon in der Frage." },
+            { q: "Warum summen Bienen?", keys: ["text", "vergessen"], sol: "Weil sie den Text vergessen haben.", hint: "Sie kennen nur die Melodie." },
+            { q: "Was ist durchsichtig und stinkt nach Wurm?", keys: ["vogelfurz"], sol: "Ein Vogelfurz.", hint: "Das Verdauungsergebnis eines Piepmatzes." },
+            { q: "Wie nennt man einen Bären, der keine Zähne mehr hat?", keys: ["gummibär"], sol: "Einen Gummibären.", hint: "Gibt es in bunten Tüten zu kaufen." },
+            { q: "Was ist der Unterschied zwischen einem Eichhörnchen und einem Staubsauger?", keys: ["nüsse", "beutel"], sol: "Das Eichhörnchen sammelt Nüsse, der Staubsauger Staub.", hint: "Es geht um den Inhalt des Vorrats." },
+            { q: "Was sagt der große Stift zum kleinen Stift?", keys: ["wachs", "mal"], sol: "Wachs-mal-Stift!", hint: "Eine Aufforderung zum Größerwerden." },
+            { q: "Welcher Vogel kann keinen Baum hochklettern?", keys: ["brathendl", "brathähnchen", "grillhähnchen"], sol: "Ein Brathähnchen.", hint: "Dreht sich meistens auf einem Spieß." },
+            { q: "Was ist rot und schlecht für die Zähne?", keys: ["ziegelstein", "backstein"], sol: "Ein Ziegelstein.", hint: "Baumaterial, kein Süßkram." },
+            { q: "Warum haben Giraffen so einen langen Hals?", keys: ["kopf", "weit", "oben"], sol: "Weil der Kopf so weit oben ist.", hint: "Reine Anatomie." },
+            { q: "Was schwimmt auf dem Wasser und fängt mit Z an?", keys: ["zwei enten"], sol: "Zwei Enten.", hint: "Eine Zahl kombiniert mit einem Wasservogel." },
+            { q: "Was ist schwarz-weiß und hüpft von Eisscholle zu Eisscholle?", keys: ["pinguin", "nonne"], sol: "Ein Pinguin (oder eine Nonne auf Winterurlaub).", hint: "Trägt einen Frack im ewigen Eis." },
+            { q: "Wie nennt man einen Hund ohne Beine?", keys: ["egal", "kommt sowieso nicht"], sol: "Egal wie man ihn nennt, er kommt sowieso nicht.", hint: "Rufen bringt hier nichts." },
+            { q: "Was liegt unter dem Bett und schnarcht?", keys: ["staubsauger"], sol: "Ein Staubsauger nach der Nachtschicht.", hint: "Ein Haushaltsgerät." },
+            { q: "Was ist der Unterschied zwischen dir und einem Eimer voller Steine?", keys: ["eimer", "nützlich", "steine"], sol: "Der Eimer hat wenigstens einen Nutzen.", hint: "Es geht um deinen praktischen Wert." }
+        ];
+
+        const wrongInsults = [
+            "Falsch. Wenn Dummheit wehtun würde, müsstest du den ganzen Tag schreien.",
+            "Absolut erbärmlich. Deine zwei Gehirnzellen kämpfen wohl gerade um den dritten Platz.",
+            "Nein. Evolution ist an dir offensichtlich komplett vorbeigegangen.",
+            "Falsch! Ich würde dir ja recht geben, aber dann lägen wir beide falsch und wären auf deinem Niveau.",
+            "Kläglich gescheitert. Du bist der Grund, warum auf Shampoo-Flaschen eine Anleitung steht.",
+            "Wieder nichts. Dein IQ liegt knapp über der Zimmertemperatur eines Iglo-Zelts."
+        ];
+
+        const winDisses = [
+            "Richtig. Glückwunsch, selbst ein blindes, hirntotes Huhn findet mal ein Korn. Bild dir bloß nichts darauf ein.",
+            "Korrekt. Du hast gegoogelt, oder? Anders lässt sich dieser Zufallstreffer bei deinem Intellekt nicht erklären.",
+            "Stimmt. Beeindruckend, wie viel Platz in deinem Kopf für nutzloses Wissen ist, während dort oben sonst gähnende Leere herrscht.",
+            "Richtig. Du bist also doch nicht komplett lebensunfähig – nur fast. Applaus für das absolute Minimum."
+        ];
+
+        const giveUpInsults = [
+            "Kapituliert! Wenigstens kennst du deine geistigen Grenzen – die liegen direkt vor deiner Nasenspitze.",
+            "Aufgegeben. Deine weiße Fahne passt perfekt zu deinem leeren Oberstübchen.",
+            "Zu dumm zum Auflösen? Endlich gibst du es öffentlich zu. Einsicht ist der erste Schritt zur Besserung."
+        ];
+
+        const monthsDE = ["JANUAR", "FEBRUAR", "MÄRZ", "APRIL", "MAI", "JUNI", "JULI", "AUGUST", "SEPTEMBER", "OKTOBER", "NOVEMBER", "DEZEMBER"];
+
+        const realToday = new Date();
+        realToday.setHours(0, 0, 0, 0);
+        let selectedDate = new Date(realToday);
+
+        let soundEnabled = true;
+        let stats = JSON.parse(localStorage.getItem("abrechnung_stats_v3")) || { fails: 0, humiliated: 0, wins: 0 };
+        let dayRecords = JSON.parse(localStorage.getItem("abrechnung_days_v3")) || {};
+
+        let audioCtx = null;
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === "tear") {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(90, now + 0.14);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                } else if (type === "fail") {
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(140, now);
+                    osc.frequency.linearRampToValueAtTime(85, now + 0.35);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === "diss") {
+                    osc.type = "square";
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(330, now + 0.12);
+                    osc.frequency.setValueAtTime(220, now + 0.24);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.42);
+                    osc.start(now);
+                    osc.stop(now + 0.42);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById("sound-toggle").innerText = soundEnabled ? "🔊 Ton: AN" : "🔇 Ton: AUS";
+        }
+
+        function getDateKey(dateObj) {
+            return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+        }
+
+        function getDayOfYear(dateObj) {
+            const start = new Date(dateObj.getFullYear(), 0, 0);
+            const diff = dateObj - start;
+            return Math.floor(diff / (1000 * 60 * 60 * 24));
+        }
+
+        function getQuestionForDate(dateObj) {
+            const doy = getDayOfYear(dateObj);
+            return questionsDB[(doy - 1) % questionsDB.length];
+        }
+
+        function ensureRecord(key) {
+            if (!dayRecords[key]) {
+                dayRecords[key] = {
+                    attempts: 3,
+                    status: "open",
+                    message: "",
+                    hintUsed: false,
+                    placeholderText: ""
+                };
+            }
+            return dayRecords[key];
+        }
+
+        function saveState() {
+            localStorage.setItem("abrechnung_stats_v3", JSON.stringify(stats));
+            localStorage.setItem("abrechnung_days_v3", JSON.stringify(dayRecords));
+            document.getElementById("stat-fails").innerText = stats.fails;
+            document.getElementById("stat-humiliated").innerText = stats.humiliated;
+            document.getElementById("stat-wins").innerText = stats.wins;
+        }
+
+        function renderCalendar() {
+            const dayNum = String(selectedDate.getDate()).padStart(2, '0');
+            const monthName = monthsDE[selectedDate.getMonth()];
+            const yearNum = selectedDate.getFullYear();
+
+            document.getElementById("cal-day-num").innerText = dayNum;
+            document.getElementById("cal-month-year").innerText = `${monthName} ${yearNum}`;
+
+            const maxFuture = new Date(realToday);
+            maxFuture.setDate(maxFuture.getDate() + 1);
+            document.getElementById("next-day-btn").disabled = selectedDate >= maxFuture;
+
+            const isFuture = selectedDate > realToday;
+            const activeView = document.getElementById("active-day-view");
+            const lockedView = document.getElementById("locked-day-view");
+
+            if (isFuture) {
+                activeView.style.display = "none";
+                lockedView.style.display = "block";
+                return;
+            }
+
+            activeView.style.display = "block";
+            lockedView.style.display = "none";
+
+            const key = getDateKey(selectedDate);
+            const rec = ensureRecord(key);
+            const qObj = getQuestionForDate(selectedDate);
+            const doy = getDayOfYear(selectedDate);
+
+            document.getElementById("day-of-year-tag").innerText = `Blatt ${doy} von 365`;
+            document.getElementById("question-text").innerText = qObj.q;
+
+            // Tages-Text-Platzhalter laden
+            document.getElementById("day-text-placeholder").innerText = rec.placeholderText || "";
+
+            // Hinweis-Box
+            const hintBox = document.getElementById("hint-box");
+            if (rec.hintUsed) {
+                hintBox.style.display = "block";
+                hintBox.innerText = "💡 Hinweis: " + qObj.hint;
+            } else {
+                hintBox.style.display = "none";
+            }
+
+            // Herzen
+            const fullHearts = "🩷".repeat(Math.max(0, rec.attempts));
+            const emptyHearts = "🖤".repeat(3 - Math.max(0, rec.attempts));
+            document.getElementById("hearts-display").innerText = fullHearts + emptyHearts;
+
+            const inputEl = document.getElementById("answer-input");
+            const submitBtn = document.getElementById("submit-btn");
+            const hintBtn = document.getElementById("hint-btn");
+            const giveupBtn = document.getElementById("giveup-btn");
+            const feedbackBox = document.getElementById("feedback-box");
+            const actionBar = document.getElementById("action-bar");
+
+            if (rec.status === "open") {
+                inputEl.disabled = false;
+                inputEl.value = "";
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Antwort einloggen";
+                hintBtn.disabled = rec.hintUsed || rec.attempts <= 0;
+                giveupBtn.disabled = false;
+                actionBar.style.display = "none";
+
+                if (rec.message) {
+                    feedbackBox.style.display = "block";
+                    feedbackBox.className = "feedback-box feedback-insult";
+                    feedbackBox.innerHTML = rec.message;
+                } else {
+                    feedbackBox.style.display = "none";
+                }
+            } else {
+                inputEl.disabled = true;
+                submitBtn.disabled = true;
+                submitBtn.innerText = rec.status === "won" ? "Gelöst & Gedisst" : "Offiziell Blamiert";
+                hintBtn.disabled = true;
+                giveupBtn.disabled = true;
+
+                feedbackBox.style.display = "block";
+                feedbackBox.className = "feedback-box " + (rec.status === "won" ? "feedback-diss" : "feedback-insult");
+                feedbackBox.innerHTML = rec.message;
+                actionBar.style.display = "flex";
+            }
+        }
+
+        function changeDay(offset) {
+            const nextDate = new Date(selectedDate);
+            nextDate.setDate(nextDate.getDate() + offset);
+            const maxFuture = new Date(realToday);
+            maxFuture.setDate(maxFuture.getDate() + 1);
+            if (nextDate > maxFuture) return;
+
+            playTone("tear");
+            const sheet = document.getElementById("calendar-sheet");
+            sheet.classList.add("sheet-tear-out");
+
+            setTimeout(() => {
+                selectedDate = nextDate;
+                renderCalendar();
+                sheet.classList.remove("sheet-tear-out");
+            }, 220);
+        }
+
+        function jumpToToday() {
+            if (getDateKey(selectedDate) === getDateKey(realToday)) return;
+            playTone("tear");
+            selectedDate = new Date(realToday);
+            renderCalendar();
+        }
+
+        function submitAnswer() {
+            const key = getDateKey(selectedDate);
+            const rec = ensureRecord(key);
+            if (rec.status !== "open") return;
+
+            const inputEl = document.getElementById("answer-input");
+            const val = inputEl.value.trim().toLowerCase();
+            if (!val) {
+                playTone("fail");
+                rec.message = "❌ Nichts einzutippen macht dich nicht geheimnisvoll, sondern nur noch dümmer.";
+                renderCalendar();
+                return;
+            }
+
+            const qObj = getQuestionForDate(selectedDate);
+            const isCorrect = qObj.keys.some(k => val.includes(k.toLowerCase()));
+
+            if (isCorrect) {
+                playTone("diss");
+                rec.status = "won";
+                stats.wins++;
+                const diss = winDisses[Math.floor(Math.random() * winDisses.length)];
+                rec.message = `✅ ${diss}<br><br><small>Lösung: <b>${qObj.sol}</b></small>`;
+            } else {
+                playTone("fail");
+                rec.attempts--;
+                stats.fails++;
+                const insult = wrongInsults[Math.floor(Math.random() * wrongInsults.length)];
+
+                if (rec.attempts > 0) {
+                    rec.message = `❌ ${insult}`;
+                } else {
+                    rec.status = "lost";
+                    stats.humiliated++;
+                    rec.message = `💀 TOTALVERSAGEN! ${insult}<br><br><small>Die Lösung wäre gewesen: <b>${qObj.sol}</b></small>`;
+                }
+            }
+            saveState();
+            renderCalendar();
+        }
+
+        function useHint() {
+            const key = getDateKey(selectedDate);
+            const rec = ensureRecord(key);
+            if (rec.status !== "open" || rec.hintUsed) return;
+
+            playTone("fail");
+            rec.hintUsed = true;
+            rec.attempts--;
+            stats.fails++;
+
+            const qObj = getQuestionForDate(selectedDate);
+            if (rec.attempts <= 0) {
+                rec.status = "lost";
+                stats.humiliated++;
+                rec.message = `💀 Der Hinweis hat deinen letzten Versuch gekostet! Du hast dich offiziell blamiert.<br><br><small>Lösung: <b>${qObj.sol}</b></small>`;
+            } else {
+                rec.message = "💡 Hinweis freigeschaltet – hat dich aber gnadenlos 1 Versuch gekostet.";
+            }
+            saveState();
+            renderCalendar();
+        }
+
+        function giveUp() {
+            const key = getDateKey(selectedDate);
+            const rec = ensureRecord(key);
+            if (rec.status !== "open") return;
+
+            playTone("fail");
+            const qObj = getQuestionForDate(selectedDate);
+            stats.fails += rec.attempts;
+            rec.attempts = 0;
+            rec.status = "lost";
+            stats.humiliated++;
+
+            const insult = giveUpInsults[Math.floor(Math.random() * giveUpInsults.length)];
+            rec.message = `🏳️ ${insult}<br><br><small>Lösung: <b>${qObj.sol}</b></small>`;
+            saveState();
+            renderCalendar();
+        }
+
+        function saveDayPlaceholder() {
+            const key = getDateKey(selectedDate);
+            const rec = ensureRecord(key);
+            rec.placeholderText = document.getElementById("day-text-placeholder").innerText;
+            localStorage.setItem("abrechnung_days_v3", JSON.stringify(dayRecords));
+        }
+
+        function savePaypalPlaceholder() {
+            const txt = document.getElementById("paypal-text-placeholder").innerText;
+            localStorage.setItem("abrechnung_paypal_placeholder", txt);
+        }
+
+        function configurePaypal() {
+            const current = localStorage.getItem("abrechnung_paypal_user") || "DEINNAME";
+            const user = prompt("Gib deinen PayPal.Me-Benutzernamen ein (ohne URL):", current);
+            if (user && user.trim()) {
+                localStorage.setItem("abrechnung_paypal_user", user.trim());
+                applyPaypalConfig();
+            }
+        }
+
+        function applyPaypalConfig() {
+            const user = localStorage.getItem("abrechnung_paypal_user") || "DEINNAME";
+            document.getElementById("paypal-link").href = `https://www.paypal.com/paypalme/${encodeURIComponent(user)}`;
+            const savedPlaceholder = localStorage.getItem("abrechnung_paypal_placeholder");
+            if (savedPlaceholder !== null) {
+                document.getElementById("paypal-text-placeholder").innerText = savedPlaceholder;
+            }
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                localStorage.setItem("abrechnung_custom_logo", e.target.result);
+                applyLogo();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyLogo() {
+            const dataUrl = localStorage.getItem("abrechnung_custom_logo");
+            if (dataUrl) {
+                document.getElementById("logo-box").innerHTML = `<img src="${dataUrl}" alt="Logo">`;
+            }
+        }
+
+        function getPlainShareText() {
+            const key = getDateKey(selectedDate);
+            const rec = ensureRecord(key);
+            const qObj = getQuestionForDate(selectedDate);
+            const cleanFeedback = document.getElementById("feedback-box").innerText;
+            const customNote = rec.placeholderText ? `
+📝 ${rec.placeholderText}` : "";
+            return `📅 365 Gnadenlose Abrechnungen (${key})
+❓ ${qObj.q}
+
+${cleanFeedback}${customNote}`;
+        }
+
+        function shareWhatsApp() {
+            const text = encodeURIComponent(getPlainShareText());
+            window.open(`https://wa.me/?text=${text}`, "_blank");
+        }
+
+        function copyDissText() {
+            navigator.clipboard.writeText(getPlainShareText()).then(() => {
+                alert("Ergebnis & Diss in die Zwischenablage kopiert!");
+            });
+        }
+
+        // JPEG Export über HTML5 Canvas
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let currentY = y;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, currentY);
+                    line = words[n] + ' ';
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), x, currentY);
+            return currentY + lineHeight;
+        }
+
+        function downloadResultJPEG() {
+            const canvas = document.getElementById("export-canvas");
+            const ctx = canvas.getContext("2d");
+            const key = getDateKey(selectedDate);
+            const rec = ensureRecord(key);
+            const qObj = getQuestionForDate(selectedDate);
+
+            // Hintergrund
+            ctx.fillStyle = "#0a0a0c";
+            ctx.fillRect(0, 0, 1080, 1080);
+
+            // Pinker Rahmen
+            ctx.strokeStyle = "#ff007f";
+            ctx.lineWidth = 14;
+            ctx.strokeRect(40, 40, 1000, 1000);
+
+            // Header Balken
+            ctx.fillStyle = "#ff007f";
+            ctx.fillRect(40, 40, 1000, 130);
+
+            ctx.fillStyle = "#0a0a0c";
+            ctx.font = "900 44px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("365 GNADENLOSE ABRECHNUNGEN", 540, 105);
+
+            ctx.font = "800 28px sans-serif";
+            ctx.fillText(`DATUM: ${key}  |  BLATT ${getDayOfYear(selectedDate)} / 365`, 540, 148);
+
+            // Status Badge
+            ctx.fillStyle = rec.status === "won" ? "#ffffff" : "#ff007f";
+            ctx.font = "900 38px sans-serif";
+            const statusText = rec.status === "won" ? "✅ GELÖST & GNADENLOS GEDISST" : "💀 OFFIZIELL BLAMIERT";
+            ctx.fillText(statusText, 540, 245);
+
+            // Frage
+            ctx.fillStyle = "#8e8e98";
+            ctx.font = "700 26px sans-serif";
+            ctx.fillText("TAGESFRAGE:", 540, 320);
+
+            ctx.fillStyle = "#f4f4f6";
+            ctx.font = "700 34px sans-serif";
+            let nextY = wrapCanvasText(ctx, qObj.q, 540, 370, 880, 44);
+
+            // Diss / Beleidigung
+            nextY += 35;
+            const plainFeedback = document.getElementById("feedback-box").innerText.replace(/
++/g, " ");
+            ctx.fillStyle = "#ff70b8";
+            ctx.font = "800 32px sans-serif";
+            nextY = wrapCanvasText(ctx, plainFeedback, 540, nextY, 880, 42);
+
+            // Eigener Platzhalter-Text (falls ausgefüllt)
+            if (rec.placeholderText && rec.placeholderText.trim()) {
+                nextY += 30;
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "italic 28px sans-serif";
+                wrapCanvasText(ctx, `"${rec.placeholderText.trim()}"`, 540, nextY, 860, 38);
+            }
+
+            // Footer Statistik
+            ctx.fillStyle = "#18181d";
+            ctx.fillRect(80, 910, 920, 90);
+            ctx.fillStyle = "#ff007f";
+            ctx.font = "800 26px sans-serif";
+            ctx.fillText(`Fehlversuche: ${stats.fails}   •   Blamiert: ${stats.humiliated}   •   Gedisst: ${stats.wins}`, 540, 965);
+
+            const link = document.createElement("a");
+            link.download = `abrechnung-${key}.jpg`;
+            link.href = canvas.toDataURL("image/jpeg", 0.92);
+            link.click();
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const midnight = new Date(now);
+            midnight.setHours(24, 0, 0, 0);
+            const diff = midnight - now;
+            const h = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0');
+            const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+            const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+            document.getElementById("midnight-countdown").innerText = `${h}:${m}:${s}`;
+        }
+
+        document.getElementById("answer-input").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") submitAnswer();
+        });
+
+        applyLogo();
+        applyPaypalConfig();
+        saveState();
+        renderCalendar();
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
