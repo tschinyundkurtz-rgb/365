@@ -1,1 +1,7 @@
-
+<svg xmlns="http://w3.org" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="90" fill="#080808"/>
+  <text x="256" y="335" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="225" fill="#ff007f" text-anchor="middle" letter-spacing="-6">365</text>
+  <!-- Weiße Risse durch die Zahl -->
+  <path d="M95 160 L145 215 L120 265 L165 340 M260 155 L235 225 L275 270 L245 345 M405 165 L365 230 L395 280 L355 340" stroke="#ffffff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M180 190 L215 245 M310 185 L340 240" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>
