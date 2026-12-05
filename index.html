@@ -5,6 +5,120 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>365 GNADENLOSE ABRECHNUNGEN – Keine Gnade</title>
     <meta name="google-site-verification" content="05vgVBIZXGmNx-E3edOD2qOAeQ-LRZ5brDWEEm2SbJY" />
+<script src="fragen.js"></script>
+<script>
+    const ROASTS = [
+        "3 FEHLVERSUCHE! Dein Gehirn befindet sich offiziell im Energiesparmodus.",
+        "ERBÄRMLICH! Selbst ein Toastbrot mit Schimmel hätte das schneller gelöst.",
+        "HERZLICHEN GLÜCKWUNSCH: Du hast den IQ-Test erfolgreich nach unten durchbrochen.",
+        "PEINLICH! War das ein Rateversuch oder hast du mit der Stirn auf die Tastatur gehauen?",
+        "KEINE GNADE: Dein Denkapparat läuft heute wohl auf einem verrosteten Hamsterrad.",
+        "TOTALAUSFALL! Wenn Dummheit wehtun würde, bräuchtest du jetzt eine Vollnarkose.",
+        "BLAMIERT! Google schämt sich gerade fremd, dass du denselben Browser benutzt.",
+        "UNFASSBAR! Evolution hat Millionen Jahre gedauert – und bei dir hat sie kurz Pause gemacht."
+    ];
+
+    function getTodayIndex() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now - start;
+        const oneDay = 1000 * 60 * 60 * 24;
+        return (Math.floor(diff / oneDay) - 1) % SCHERZFRAGEN.length;
+    }
+
+    let currentIndex = getTodayIndex();
+    let attempts = 0;
+    let solvedCount = parseInt(localStorage.getItem('zuntner_solved') || '0');
+    let failedCount = parseInt(localStorage.getItem('zuntner_failed') || '0');
+
+    function updateStats() {
+        document.getElementById('stat-day').innerText = `${currentIndex + 1}/${SCHERZFRAGEN.length}`;
+        document.getElementById('stat-attempts').innerText = `${attempts} / 3`;
+        document.getElementById('stat-solved').innerText = solvedCount;
+        document.getElementById('stat-failed').innerText = failedCount;
+    }
+
+    function loadQuestion() {
+        attempts = 0;
+        const item = SCHERZFRAGEN[currentIndex];
+        
+        document.getElementById('nav-day-num').innerText = currentIndex + 1;
+        document.getElementById('nav-day-status').innerText = "OFFENE ABRECHNUNG";
+        document.getElementById('terminal-badge').innerText = `ABRECHNUNG #${currentIndex + 1}`;
+        document.getElementById('question-text').innerText = item.q;
+        
+        const inputEl = document.getElementById('answer-input');
+        inputEl.value = "";
+        document.getElementById('input-area').classList.remove('hidden');
+        document.getElementById('feedback-msg').innerText = "";
+        document.getElementById('verdict-box').classList.add('hidden');
+        
+        updateStats();
+        inputEl.focus();
+    }
+
+    function checkAnswer() {
+        const inputEl = document.getElementById('answer-input');
+        const userVal = inputEl.value.trim().toLowerCase();
+        if (!userVal) return;
+
+        const item = SCHERZFRAGEN[currentIndex];
+        const isCorrect = item.k.some(keyword => userVal.includes(keyword.toLowerCase()));
+
+        if (isCorrect) {
+            solvedCount++;
+            localStorage.setItem('zuntner_solved', solvedCount);
+            showVerdict(true, "AUSNAHMSWEISE RICHTIG. EIN BLINDES HUHN FINDET AUCH MAL EIN KORN.", item.a);
+        } else {
+            attempts++;
+            updateStats();
+            if (attempts < 3) {
+                const left = 3 - attempts;
+                document.getElementById('feedback-msg').innerText = `FALSCH! NOCH ${left} ${left === 1 ? 'VERSUCH' : 'VERSUCHE'}, BEVOR ES PEINLICH WIRD.`;
+                inputEl.value = "";
+                inputEl.focus();
+            } else {
+                failedCount++;
+                localStorage.setItem('zuntner_failed', failedCount);
+                const randomRoast = ROASTS[Math.floor(Math.random() * ROASTS.length)];
+                showVerdict(false, randomRoast, `DIE WAHRHEIT: ${item.a}`);
+            }
+        }
+    }
+
+    function giveUp() {
+        failedCount++;
+        localStorage.setItem('zuntner_failed', failedCount);
+        const item = SCHERZFRAGEN[currentIndex];
+        showVerdict(false, "FEIGLING! DU HAST KAPITULIERT, BEVOR ES RICHTIG WEHTAT.", `DIE WAHRHEIT: ${item.a}`);
+    }
+
+    function showVerdict(success, headline, answerText) {
+        updateStats();
+        document.getElementById('input-area').classList.add('hidden');
+        document.getElementById('feedback-msg').innerText = "";
+        document.getElementById('nav-day-status').innerText = success ? "ÜBERLEBT" : "ABGERECHNET";
+        
+        const verdictBox = document.getElementById('verdict-box');
+        verdictBox.classList.remove('hidden');
+        document.getElementById('verdict-insult').innerText = headline;
+        document.getElementById('verdict-text').innerText = answerText;
+    }
+
+    function changeDay(step) {
+        currentIndex = (currentIndex + step + SCHERZFRAGEN.length) % SCHERZFRAGEN.length;
+        loadQuestion();
+    }
+
+    document.getElementById('answer-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            checkAnswer();
+        }
+    });
+
+    window.onload = loadQuestion;
+</script>
 
     <!-- SEO & Social Media Vorschau -->
     <meta name="description" content="365 gnadenlose Abrechnungen: Jeden Tag ein neues Rätsel, keine Gnade und kein Mitleid. Bist du bereit für die tägliche Abrechnung?">
@@ -492,120 +606,6 @@
     <div class="top-alert" id="top-alert"><p>WARNUNG: HIER WIRD NICHT GESTREICHELT. HIER WIRD ABGERECHNET.</p>
 <p>Jeden Tag ein neues Rätsel & ein neuer Rückschlag (365 Tage Edition).</p></div>
 
-<script src="fragen.js"></script>
-<script>
-    const ROASTS = [
-        "3 FEHLVERSUCHE! Dein Gehirn befindet sich offiziell im Energiesparmodus.",
-        "ERBÄRMLICH! Selbst ein Toastbrot mit Schimmel hätte das schneller gelöst.",
-        "HERZLICHEN GLÜCKWUNSCH: Du hast den IQ-Test erfolgreich nach unten durchbrochen.",
-        "PEINLICH! War das ein Rateversuch oder hast du mit der Stirn auf die Tastatur gehauen?",
-        "KEINE GNADE: Dein Denkapparat läuft heute wohl auf einem verrosteten Hamsterrad.",
-        "TOTALAUSFALL! Wenn Dummheit wehtun würde, bräuchtest du jetzt eine Vollnarkose.",
-        "BLAMIERT! Google schämt sich gerade fremd, dass du denselben Browser benutzt.",
-        "UNFASSBAR! Evolution hat Millionen Jahre gedauert – und bei dir hat sie kurz Pause gemacht."
-    ];
-
-    function getTodayIndex() {
-        const now = new Date();
-        const start = new Date(now.getFullYear(), 0, 0);
-        const diff = now - start;
-        const oneDay = 1000 * 60 * 60 * 24;
-        return (Math.floor(diff / oneDay) - 1) % SCHERZFRAGEN.length;
-    }
-
-    let currentIndex = getTodayIndex();
-    let attempts = 0;
-    let solvedCount = parseInt(localStorage.getItem('zuntner_solved') || '0');
-    let failedCount = parseInt(localStorage.getItem('zuntner_failed') || '0');
-
-    function updateStats() {
-        document.getElementById('stat-day').innerText = `${currentIndex + 1}/${SCHERZFRAGEN.length}`;
-        document.getElementById('stat-attempts').innerText = `${attempts} / 3`;
-        document.getElementById('stat-solved').innerText = solvedCount;
-        document.getElementById('stat-failed').innerText = failedCount;
-    }
-
-    function loadQuestion() {
-        attempts = 0;
-        const item = SCHERZFRAGEN[currentIndex];
-        
-        document.getElementById('nav-day-num').innerText = currentIndex + 1;
-        document.getElementById('nav-day-status').innerText = "OFFENE ABRECHNUNG";
-        document.getElementById('terminal-badge').innerText = `ABRECHNUNG #${currentIndex + 1}`;
-        document.getElementById('question-text').innerText = item.q;
-        
-        const inputEl = document.getElementById('answer-input');
-        inputEl.value = "";
-        document.getElementById('input-area').classList.remove('hidden');
-        document.getElementById('feedback-msg').innerText = "";
-        document.getElementById('verdict-box').classList.add('hidden');
-        
-        updateStats();
-        inputEl.focus();
-    }
-
-    function checkAnswer() {
-        const inputEl = document.getElementById('answer-input');
-        const userVal = inputEl.value.trim().toLowerCase();
-        if (!userVal) return;
-
-        const item = SCHERZFRAGEN[currentIndex];
-        const isCorrect = item.k.some(keyword => userVal.includes(keyword.toLowerCase()));
-
-        if (isCorrect) {
-            solvedCount++;
-            localStorage.setItem('zuntner_solved', solvedCount);
-            showVerdict(true, "AUSNAHMSWEISE RICHTIG. EIN BLINDES HUHN FINDET AUCH MAL EIN KORN.", item.a);
-        } else {
-            attempts++;
-            updateStats();
-            if (attempts < 3) {
-                const left = 3 - attempts;
-                document.getElementById('feedback-msg').innerText = `FALSCH! NOCH ${left} ${left === 1 ? 'VERSUCH' : 'VERSUCHE'}, BEVOR ES PEINLICH WIRD.`;
-                inputEl.value = "";
-                inputEl.focus();
-            } else {
-                failedCount++;
-                localStorage.setItem('zuntner_failed', failedCount);
-                const randomRoast = ROASTS[Math.floor(Math.random() * ROASTS.length)];
-                showVerdict(false, randomRoast, `DIE WAHRHEIT: ${item.a}`);
-            }
-        }
-    }
-
-    function giveUp() {
-        failedCount++;
-        localStorage.setItem('zuntner_failed', failedCount);
-        const item = SCHERZFRAGEN[currentIndex];
-        showVerdict(false, "FEIGLING! DU HAST KAPITULIERT, BEVOR ES RICHTIG WEHTAT.", `DIE WAHRHEIT: ${item.a}`);
-    }
-
-    function showVerdict(success, headline, answerText) {
-        updateStats();
-        document.getElementById('input-area').classList.add('hidden');
-        document.getElementById('feedback-msg').innerText = "";
-        document.getElementById('nav-day-status').innerText = success ? "ÜBERLEBT" : "ABGERECHNET";
-        
-        const verdictBox = document.getElementById('verdict-box');
-        verdictBox.classList.remove('hidden');
-        document.getElementById('verdict-insult').innerText = headline;
-        document.getElementById('verdict-text').innerText = answerText;
-    }
-
-    function changeDay(step) {
-        currentIndex = (currentIndex + step + SCHERZFRAGEN.length) % SCHERZFRAGEN.length;
-        loadQuestion();
-    }
-
-    document.getElementById('answer-input').addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            checkAnswer();
-        }
-    });
-
-    window.onload = loadQuestion;
-</script>
 
 </body>
 </html>
