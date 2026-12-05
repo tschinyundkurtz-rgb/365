@@ -5,22 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>365 GNADENLOSE ABRECHNUNGEN – Keine Gnade</title>
     <meta name="google-site-verification" content="05vgVBIZXGmNx-E3edOD2qOAeQ-LRZ5brDWEEm2SbJY" />
-
-    <!-- SEO & Social Media Vorschau -->
     <meta name="description" content="365 gnadenlose Abrechnungen: Jeden Tag ein neues Rätsel, keine Gnade und kein Mitleid. Bist du bereit für die tägliche Abrechnung?">
     <meta name="theme-color" content="#ff007f">
-    <link rel="canonical" href="https://github.io">
-
-    <!-- Favicon (PNG aus deinem Repository) -->
     <link rel="icon" type="image/png" href="favicon.png?v=5">
     <link rel="apple-touch-icon" href="favicon.png?v=5">
-
-    <!-- Open Graph für WhatsApp, Facebook, Telegram -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://github.io">
-    <meta property="og:title" content="ZUNTNER // 365 GNADENLOSE ABRECHNUNGEN">
-    <meta property="og:description" content="HIER WIRD NICHT GESTREICHELT. HIER WIRD ABGERECHNET. Jeden Tag ein neues Rätsel.">
-    <meta property="og:image" content="https://github.io">
 
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -70,7 +58,6 @@
             gap: 18px;
         }
 
-        /* Top Warning Ticker */
         .top-alert {
             background-color: var(--neon-pink);
             color: var(--bg-black);
@@ -83,7 +70,6 @@
             border: 2px solid var(--text-white);
         }
 
-        /* Header with exact ZUNTNER Logo */
         .header {
             background-color: var(--panel-black);
             background-image: radial-gradient(circle at 50% 0%, #1f0c18 0%, #070609 70%);
@@ -122,7 +108,6 @@
             color: var(--text-white);
         }
 
-        /* Stats Dashboard */
         .stats-bar {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -157,7 +142,6 @@
             margin-top: 3px;
         }
 
-        /* Day Navigation */
         .day-nav {
             display: flex;
             justify-content: space-between;
@@ -205,7 +189,6 @@
             color: var(--bg-black);
         }
 
-        /* Main Terminal Card */
         .terminal-card {
             background-color: var(--panel-black);
             border: 3px solid var(--neon-pink);
@@ -239,10 +222,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 28px;
+            gap: 20px;
         }
 
-        input[type="text"], input[type="number"] {
+        input[type="text"] {
             width: 100%;
             max-width: 460px;
             background-color: var(--bg-black);
@@ -310,87 +293,35 @@
         .feedback-msg {
             margin-top: 15px;
             font-family: 'Oswald', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             color: var(--neon-pink);
-            min-height: 28px;
+            min-height: 32px;
         }
 
-        /* Solved Truth Box */
         .verdict-box {
             background-color: #120009;
             border: 3px solid var(--text-white);
             padding: 26px 20px;
-            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        .verdict-insult {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--neon-pink);
+            margin-bottom: 14px;
+            text-transform: uppercase;
         }
 
         .verdict-text {
             font-family: 'Oswald', sans-serif;
-            font-size: 1.95rem;
+            font-size: 1.85rem;
             font-weight: 700;
             line-height: 1.35;
             color: var(--text-white);
         }
 
-        /* Save PNG Button */
-        .png-action {
-            margin-bottom: 22px;
-        }
-
-        /* Social Share Buttons with SVGs */
-        .share-block {
-            border-top: 2px solid var(--neon-pink);
-            padding-top: 18px;
-        }
-
-        .share-heading {
-            font-size: 1.3rem;
-            color: var(--neon-pink);
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .share-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-        }
-
-        .share-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--bg-black);
-            color: var(--text-white);
-            border: 2px solid var(--neon-pink);
-            padding: 9px 14px;
-            font-family: 'Oswald', sans-serif;
-            font-size: 1rem;
-            text-decoration: none;
-            cursor: pointer;
-            transition: 0.15s;
-        }
-
-        .share-btn:hover {
-            background-color: var(--neon-pink);
-            color: var(--bg-black);
-        }
-
-        .share-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-        }
-
-        /* Locked Future View */
-        .countdown-display {
-            font-size: 3rem;
-            color: var(--neon-pink);
-            margin: 18px 0;
-            letter-spacing: 3px;
-        }
-
-        /* System Rules / Protocol Box */
         .protocol-card {
             background-color: var(--panel-black);
             border: 2px solid var(--neon-pink);
@@ -412,582 +343,148 @@
             flex-direction: column;
             gap: 6px;
             font-size: 1.05rem;
-            color: var(--text-gray);
-        }
 
-        .protocol-list li::before {
-            content: "✖ ";
-            color: var(--neon-pink);
-            font-weight: bold;
-        }
-
-        /* PayPal Box */
-        .paypal-box {
-            background-color: var(--panel-black);
-            border: 3px solid var(--neon-pink);
-            padding: 22px 18px;
-            text-align: center;
-        }
-
-        .paypal-head {
-            font-size: 1.7rem;
-            color: var(--text-white);
-            margin-bottom: 4px;
-        }
-
-        .paypal-desc {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.1rem;
-            color: var(--text-gray);
-            margin-bottom: 16px;
-        }
-
-        .pp-preset-row {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
-        }
-
-        .pp-link {
-            background-color: var(--neon-pink);
-            color: var(--bg-black);
-            border: 2px solid var(--neon-pink);
-            padding: 10px 24px;
-            font-family: inherit;
-            font-size: 1.45rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: 0.15s;
-        }
-
-        .pp-link:hover {
-            background-color: var(--text-white);
-            border-color: var(--text-white);
-        }
-
-        .pp-custom-row {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .pp-custom-row input {
-            width: 150px;
-            padding: 10px;
-            font-size: 1.25rem;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <div class="top-alert" id="top-alert"><p>WARNUNG: HIER WIRD NICHT GESTREICHELT. HIER WIRD ABGERECHNET.</p>
-<p>Jeden Tag ein neues Rätsel & ein neuer Rückschlag (365 Tage Edition).</p></div>
+color: var(--text-gray);
+}
+.protocol-list li::before {
+content: "✖ ";
+color: var(--neon-pink);
+font-weight: bold;
+}
+.hidden {
+display: none !important;
+}
 
 
-    <!-- Header mit dem frisch hochgeladenen ZUNTNER Logo -->
-    <header class="header">
-        <img id="zuntner-logo" class="logo-img" src="data:image/png;base64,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" alt="ZUNTNER Logo">
-        <h1 class="main-title">365 Gnadenlose Abrechnungen</h1>
-        <div class="roast-banner" id="roast-banner">Lade Realitätscheck...</div>
-    </header>
+WARNUNG: HIER WIRD NICHT GESTREICHELT. HIER WIRD ABGERECHNET.
+Jeden Tag ein neues Rätsel & ein neuer Rückschlag (365 Tage Edition).
+ZUNTNER // 365 GNADENLOSE ABRECHNUNGEN
+3 VERSUCHE. DANACH GIBT ES DIE WAHRHEIT SAMT BELEIDIGUNG INS GESICHT.
+1/365
+AKTUELLER TAG
 
-    <!-- Live Statistik Dashboard -->
-    <section class="stats-bar">
-        <div class="stat-box">
-        <div class="stat-val" id="stat-solved">0</div>
-            <div class="stat-lbl">Ohrfeigen kassiert</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-val" id="stat-fails">0</div>
-            <div class="stat-lbl">Peinliche Fails</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-val">0,0 %</div>
-            <div class="stat-lbl">Rest-Motivation</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-val" id="stat-left">365</div>
-            <div class="stat-lbl">Tage Rest-Elend</div>
-        </div>
-    </section>
 
-    <!-- Tages-Navigation -->
-    <nav class="day-nav">
-        <button class="nav-btn" onclick="stepDay(-1)">&#9664; Gestern</button>
-        <div class="day-info">
-            <div class="day-title">TAG <span id="day-num">1</span> / 365</div>
-            <div class="day-date" id="day-date-str">Datum</div>
-        </div>
-        <button class="nav-btn" onclick="stepDay(1)">Morgen &#9654;</button>
-    </nav>
+0 / 3
+FEHLVERSUCHE
 
-    <!-- Haupt-Terminal -->
-    <main class="terminal-card">
-        <!-- Ansicht 1: Scherzfrage -->
-        <div id="view-question">
-            <div class="badge">Eintrittskarte ins Elend</div>
-            <div class="question-box" id="question-text">Lade Frage...</div>
-            <div class="input-area">
-                <input type="text" id="answer-field" placeholder="Lösung (falls dein Hirn reicht)..." onkeypress="if(event.key==='Enter') submitAnswer()">
-                <div class="action-row">
-                    <button class="btn-pink" onclick="submitAnswer()">Abrechnung abholen</button>
-                    <button class="btn-outline" onclick="triggerHint()">Almosen-Hinweis</button>
-                </div>
-            </div>
-            <div class="feedback-msg" id="feedback-msg"></div>
-        </div>
 
-        <!-- Ansicht 2: Gnadenlose Abrechnung + PNG Download + Social Media -->
-        <div id="view-verdict" class="hidden">
-            <div class="badge">Deine Abrechnung des Tages</div>
-            <div class="verdict-box">
-                <div class="verdict-text" id="verdict-text"></div>
-            </div>
+0
+ÜBERLEBT
 
-            <!-- PNG Download Button -->
-            <div class="png-action">
-                <button class="btn-pink" onclick="downloadTruthPNG()">&#11015; Demütigung speichern</button>
-            </div>
 
-            <!-- Social Media Buttons mit Logos -->
-            <div class="share-block">
-                <div class="share-heading">Demütigung öffentlich teilen:</div>
-                <div class="share-grid">
-                    <a id="link-wa" class="share-btn" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24"><path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.77.46 3.49 1.34 5.01L2 22l5.13-1.34c1.47.8 3.13 1.22 4.9 1.22 5.52 0 10-4.48 10-10S17.55 2 12.03 2zm5.83 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-                        WhatsApp
-                    </a>
-                    <a id="link-tg" class="share-btn" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24"><path d="M11.94 2C6.45 2 2 6.45 2 11.94c0 5.49 4.45 9.94 9.94 9.94 5.49 0 9.94-4.45 9.94-9.94C21.88 6.45 17.43 2 11.94 2zm4.88 6.8l-1.67 7.87c-.12.56-.45.7-.92.43l-2.54-1.87-1.22 1.18c-.14.14-.25.25-.51.25l.18-2.58 4.7-4.25c.2-.18-.05-.28-.32-.1l-5.81 3.66-2.5-.78c-.54-.17-.55-.54.11-.8l9.78-3.77c.45-.17.85.1.72.76z"/></svg>
-                        Telegram
-                    </a>
-                    <a id="link-x" class="share-btn" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
-                        X
-                    </a>
-                    <a id="link-fb" class="share-btn" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-                        Facebook
-                    </a>
-                    <button class="share-btn" onclick="copyText('Instagram')">
-                        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-                        Instagram
-                    </button>
-                    <button class="share-btn" onclick="copyText('TikTok')">
-                        <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
-                        TikTok
-                    </button>
-                    <a id="link-mail" class="share-btn">
-                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                        E-Mail
-                    </a>
-                </div>
-                <div class="feedback-msg" id="share-feedback"></div>
-            </div>
-        </div>
+0
+BLAMIERT
 
-        <!-- Ansicht 3: Zukunftssperre -->
-        <div id="view-locked" class="hidden">
-            <div class="badge">Zukunft gesperrt</div>
-            <div class="question-box">Du kommst ja nicht mal mit dem heutigen Tag klar – was willst du dann schon in der Zukunft?</div>
-            <div class="countdown-display" id="countdown">00:00:00</div>
-            <button class="btn-pink" onclick="goToday()">Zurück zum heutigen Elend</button>
-        </div>
-    </main>
+◄ VORHERIGER
 
-    <!-- System Protokoll & Regeln -->
-    <section class="protocol-card">
-        <div class="protocol-title">System-Protokoll // Spielregeln ohne Mitleid</div>
-        <ul class="protocol-list">
-            <li>Vergangene Tage bleiben im Archiv abrufbar, falls du dir dein Versagen noch einmal durchlesen willst.</li>
-            <li>Vorblättern in die Zukunft ist blockiert – deine Ungeduld interessiert hier niemanden.</li>
-            <li>Falsche Antworten bestätigen lediglich, was alle anderen ohnehin schon über dich denken.</li>
-            <li>Nach der Lösung erwartet dich kein Lob, kein Keks und keine Hoffnung – nur die ungeschönte Wahrheit.</li>
-        </ul>
-    </section>
+TAG 1
+OFFENE ABRECHNUNG
 
-    <!-- PayPal Schmerzensgeld Box -->
-    <section class="paypal-box">
-        <div class="paypal-head">Schmerzensgeld via PayPal</div>
-        <div class="paypal-desc"><p>Hat dir die Wahrheit heute richtig wehgetan? Dann zahl gefälligst freiwillig dafür</p>Wenn dir der Tag ohnehin schon verdorben wurde, kannst du hier wenigstens Geld dalassen::</p></div>
-        <div class="pp-preset-row">
-            <a class="pp-link" href="https://www.paypal.com/paypalme/fussballwm2018/1EUR" target="_blank" rel="noopener">1 €</a>
-            <a class="pp-link" href="https://www.paypal.com/paypalme/fussballwm2018/3EUR" target="_blank" rel="noopener">3 €</a>
-            <a class="pp-link" href="https://www.paypal.com/paypalme/fussballwm2018/5EUR" target="_blank" rel="noopener">5 €</a>
-        </div>
-        <div class="pp-custom-row">
-            <input type="number" id="pp-custom-val" min="1" step="1" placeholder="Betrag €">
-            <button class="btn-outline" onclick="openCustomPayPal()">Freier Betrag</button>
-        </div>
-    </section>
-</div>
+NÄCHSTER ►
+ABRECHNUNG #1
+Lade Folterinstrument...
+ABRECHNUNG PRÜFEN
+ICH BIN ZU DUMM (AUFLÖSEN)
 
-<!-- Unsichtbares Canvas für den PNG-Generator -->
-<canvas id="png-canvas" width="1080" height="1080" class="hidden"></canvas>
-
-<script>
-    const openingRoasts = [
-        "Schön, dass du da bist. Nicht. Aber irgendjemand muss ja den Durchschnitt nach unten ziehen.",
-        "Dein Spiegelbild hat heute Morgen schon gekündigt – jetzt übernehmen wir den Rest.",
-        "Motivation ist wie dein Kontostand: Beides existiert nur in deiner Fantasie.",
-        "Atme tief durch. Es wird heute nicht besser, aber wenigstens weißt du jetzt, warum.",
-        "Wenn Dummheit wehtun würde, bräuchtest du für diese Seite eine Vollnarkose."
-    ];
-
-    const failInsults = [
-        "Falsch. Dein Gehirn hat heute wohl frei genommen.",
-        "Daneben. Selbst eine Scheibe Toastbrot hätte das gewusst.",
-        "Peinlich. Versuch es nochmal, bevor es jemand sieht.",
-        "Falsch. Aber hey, Mitmachen ist alles – sagen zumindest Verlierer.",
-        "Komplett falsch. Willst du wirklich den Hinweis drücken oder gleich aufgeben?"
-    ];
-
-    // 75 scharfe Scherzfragen (inkl. Hinweis)
-    const riddles = [
-        { q: "Was wird immer größer, je mehr man davon wegnimmt?", a: ["loch"], h: "Man gräbt es in die Erde." },
-        { q: "Welches Tier kann höher springen als ein Haus?", a: ["alle", "jedes"], h: "Häuser können nicht springen." },
-        { q: "Was gehört dir, wird aber von anderen viel öfter benutzt als von dir?", a: ["name"], h: "Man ruft dich damit." },
-        { q: "Was hat viele Zähne, kann aber nicht beißen?", a: ["kamm", "säge", "reißverschluss"], h: "Liegt im Badezimmer." },
-        { q: "Was geht durch die ganze Stadt, bewegt sich aber keinen Millimeter?", a: ["straße", "strasse"], h: "Autos fahren darauf." },
-        { q: "Was ist voll mit Löchern und hält trotzdem Wasser?", a: ["schwamm"], h: "Liegt an der Spüle." },
-        { q: "Welcher Hut passt auf keinen Kopf?", a: ["fingerhut"], h: "Hilft beim Nähen." },
-        { q: "Was wird nass, während es trocknet?", a: ["handtuch", "badetuch"], h: "Hängt im Bad." },
-        { q: "Welche Feige hat keine Kerne und wächst nicht auf Bäumen?", a: ["ohrfeige"], h: "Tut im Gesicht weh." },
-        { q: "Was hat einen Hals, aber keinen Kopf?", a: ["flasche"], h: "Man trinkt daraus." },
-        { q: "Was läuft ohne Beine und fällt ohne Flügel?", a: ["regen", "wasser", "schnee"], h: "Kommt aus den Wolken." },
-        { q: "Welche Sprache spricht jeder Mensch auf der Welt?", a: ["körpersprache", "lächeln", "weinen"], h: "Ohne Worte." },
-        { q: "Was hat vier Beine, kann aber nicht laufen?", a: ["tisch", "stuhl", "bett"], h: "Steht im Zimmer." },
-        { q: "Welcher Berg war vor der Entdeckung des Mount Everest der höchste der Welt?", a: ["mount everest", "everest"], h: "Er war schon immer da." },
-        { q: "Was kann man brechen, ohne es anzufassen?", a: ["versprechen", "herz", "schweigen"], h: "Man gibt es jemandem." },
-        { q: "Was hat ein Auge, kann aber nichts sehen?", a: ["nadel", "nähnadel", "sturm", "hurrikan"], h: "Man fädelt Garn ein." },
-        { q: "Welche Bank hat kein Geld?", a: ["sandbank", "parkbank", "sitzbank"], h: "Steht im Park oder Meer." },
-        { q: "Was steigt immer hoch, kommt aber niemals wieder herunter?", a: ["alter"], h: "Passiert an jedem Geburtstag." },
-        { q: "Was steht am Ende jedes Regenbogens?", a: ["n", "s"], h: "Schau auf das Wort selbst." },
-        { q: "Was muss man erst kaputtmachen, bevor man es benutzen kann?", a: ["ei"], h: "Kommt vom Huhn." },
-        { q: "Welcher Vogel legt keine Eier?", a: ["männchen", "hahn", "männliche"], h: "Biologie-Grundwissen." },
-        { q: "Was wird kürzer, je länger man daran zieht?", a: ["zigarette", "zigarre"], h: "Raucher wissen es." },
-        { q: "Was hat Hände, kann aber nicht klatschen?", a: ["uhr"], h: "Zeigt die Zeit." },
-        { q: "Welches Meer hat kein Wasser?", a: ["häusermere", "blütenmeer", "lichtermeer", "steinmeer"], h: "Kein echtes Gewässer." },
-        { q: "Was gehört dir, aber du reichst es trotzdem ständig anderen?", a: ["hand"], h: "Zur Begrüßung." },
-        { q: "Was läuft den ganzen Tag und liegt nachts mit herausgestreckter Zunge im Flur?", a: ["schuh", "schuhe"], h: "Trägst du an den Füßen." },
-        { q: "Welcher Ring ist nicht rund?", a: ["boxring", "ringkampf"], h: "Dort wird gekämpft." },
-        { q: "Was kann man fangen, aber nicht werfen?", a: ["erkältung", "schnupfen", "grippe"], h: "Passiert im Winter." },
-        { q: "Was ist schwarz, wenn man es kauft, rot, wenn man es benutzt, und grau, wenn man es wegwirft?", a: ["kohle", "holzkohle", "grillkohle"], h: "Braucht man beim Grillen." },
-        { q: "Welcher Schlüssel öffnet kein Schloss?", a: ["notenschlüssel", "schraubenschlüssel"], h: "Musik oder Werkstatt." },
-        { q: "Was hat viele Blätter, ist aber kein Baum?", a: ["buch", "heft"], h: "Man liest darin." },
-        { q: "Welche Maus frisst keinen Käse?", a: ["computermaus"], h: "Liegt auf dem Schreibtisch." },
-        { q: "Was fliegt ohne Flügel und weint ohne Augen?", a: ["wolke"], h: "Schwebt am Himmel." },
-        { q: "Welcher Baum hat keine Blätter und keine Wurzeln?", a: ["stammbaum", "purzelbaum"], h: "Turnen oder Familie." },
-        { q: "Was wird größer, wenn man es auf den Kopf stellt?", a: ["6", "sechs"], h: "Eine Zahl." },
-        { q: "Was ist leicht wie eine Feder, aber selbst der Stärkste kann es nicht lange halten?", a: ["atem", "luft"], h: "Braucht man zum Leben." },
-        { q: "Welches Bett hat keine Matratze?", a: ["flussbett", "blumenbett", "nagelbett"], h: "Wasser fließt darin." },
-        { q: "Was kann man nicht sehen, nicht hören und nicht anfassen, aber trotzdem verlieren?", a: ["verstand", "zeit", "geduld"], h: "Passiert, wenn man durchdreht." },
-        { q: "Welcher Tag ist der schlimmste für ein Huhn?", a: ["freitag", "fryday"], h: "Klingt wie Braten." },
-        { q: "Was hat Städte ohne Häuser, Wälder ohne Bäume und Flüsse ohne Wasser?", a: ["landkarte", "karte"], h: "Hilft beim Navigieren." },
-        { q: "Welches Wort wird kürzer, wenn man zwei Buchstaben anhängt?", a: ["kurz"], h: "Steht schon in der Frage." },
-        { q: "Was geht morgens auf vier Beinen, mittags auf zwei und abends auf drei?", a: ["mensch"], h: "Rätsel der Sphinx." },
-        { q: "Welche Schere schneidet nicht?", a: ["krebsschere", "hummer"], h: "Lebt im Wasser." },
-        { q: "Was ist schwerer: Ein Kilo Federn oder ein Kilo Blei?", a: ["gleich", "beides", "keins"], h: "Beides wiegt 1000 Gramm." },
-        { q: "Was hat ein Bett, schläft aber nie, und hat einen Mund, spricht aber nie?", a: ["fluss"], h: "Fließt ins Meer." },
-        { q: "Welcher Geist hat keine Angst vor Geisterjägern?", a: ["himbeergeist", "weingeist", "teamgeist"], h: "Kann man trinken." },
-        { q: "Was hat 88 Tasten, öffnet aber keine einzige Tür?", a: ["klavier", "flügel"], h: "Musikinstrument." },
-        { q: "Welche Kette kann man nicht um den Hals tragen?", a: ["gebirgskette", "fahrradkette", "menschenkette"], h: "Besteht aus Bergen oder Metall." },
-        { q: "Was kommt einmal in einer Minute, zweimal in einem Moment, aber nie in tausend Jahren vor?", a: ["m"], h: "Ein Buchstabe." },
-        { q: "Welcher Stuhl hat keine Beine?", a: ["dachstuhl", "fahrstuhl", "rollstuhl"], h: "Ganz oben im Haus." }
-    ];
-
-    // 75 gnadenlose Abrechnungen unter der Gürtellinie (rechtschreibgeprüft)
-    const brutalTruths = [
-        "Du bist der lebende Beweis dafür, dass die Evolution manchmal auch den Rückwärtsgang einlegt.",
-        "Wenn man deine Lebensleistung auf einen Bierdeckel schreibt, bleibt noch Platz für die Getränkekarte.",
-        "Selbst deine imaginären Freunde haben mittlerweile eine einstweilige Verfügung gegen dich erwirkt.",
-        "Du strahlst so viel Kompetenz aus wie ein brennender Müllcontainer auf einem Schrottplatz.",
-        "Dein Stammbaum ist kein Baum, sondern ein Kreisverkehr ohne Ausfahrt.",
-        "Manche Menschen bringen Freude, wenn sie einen Raum betreten – du bringst sie, wenn du ihn verlässt.",
-        "Dein Gehirn ist wie das Bermuda-Dreieck: Informationen gehen rein und verschwinden spurlos für immer.",
-        "Du bist nicht komplett nutzlos – als schlechtes Beispiel taugst du noch hervorragend.",
-        "Deine Ausstrahlung hat die Anziehungskraft einer abgelaufenen Leberwurst im Hochsommer.",
-        "Wenn Dummheit leuchten würde, bräuchte dein Viertel keine Straßenlaternen mehr.",
-        "Deine Eltern wollten damals eigentlich ein Haustier, aber das Tierheim hatte geschlossen.",
-        "Du bist wie eine Wolke: Wenn du endlich verschwindest, wird es ein richtig schöner Tag.",
-        "Dein Selbstbewusstsein steht in keinem gesunden Verhältnis zu deinen tatsächlichen Fähigkeiten.",
-        "Selbst Google findet bei dir keine Treffer unter dem Suchbegriff ‚Talent‘.",
-        "Du hast ein Gesicht wie ein Lexikon: Aufschlagen, zuschlagen, immer wieder nachschlagen.",
-        "Deine Lebensgeschichte ist das beste Schlafmittel ohne Rezeptpflicht.",
-        "Wenn du dir selbst ein Bein stellst, verfehlst du wahrscheinlich noch den Boden.",
-        "Du bist der Grund, warum auf Shampoo-Flaschen eine Bedienungsanleitung steht.",
-        "Dein Kontostand und dein IQ liefern sich ein Kopf-an-Kopf-Rennen im einstelligen Bereich.",
-        "Du bist wie ein kaputter Bleistift: Völlig sinnlos und ohne jede Spitze.",
-        "Niemand erwartet viel von dir – und trotzdem schaffst du es jeden Tag, alle zu enttäuschen.",
-        "Dein Charme wirkt ungefähr so anziehend wie eine Wurzelbehandlung ohne Betäubung.",
-        "Du bist der menschliche Equivalent zu einem feuchten Händedruck auf der Toilette.",
-        "Wenn es ein Stipendium für Peinlichkeit gäbe, wärst du der Dekan der Universität.",
-        "Deine Zukunftsplanung hat weniger Substanz als ein Seifenblasen-Automat im Orkan.",
-        "Du bist so scharfsinnig wie ein Gummihammer in der Wattefabrik.",
-        "Selbst dein Schatten verlässt dich, sobald es ein bisschen dunkel wird.",
-        "Dein Charakter ist wie ein Überraschungsei – nur dass statt Spielzeug immer nur Enttäuschung drin ist.",
-        "Du bist der lebende Beweis, dass man auch ohne funktionierende Synapsen aufrecht gehen kann.",
-        "Wenn du einen Raum betrittst, sinkt der durchschnittliche IQ sofort unter Raumtemperatur.",
-        "Deine Ausreden sind so durchsichtig wie frisch geputztes Panzerglas.",
-        "Du hast genau zwei Gehirnzellen, und beide kämpfen gerade um den dritten Platz.",
-        "Dein Lebenslauf liest sich wie ein Unfallbericht mit Totalschaden.",
-        "Selbst ein Toastbrot hat mehr Tiefe und Persönlichkeit als deine gesamten bisherigen Lebensentscheidungen.",
-        "Du bist wie ein Montagmorgen: Keiner will dich, aber irgendwie muss man dich ertragen.",
-        "Deine Ansprüche sind First Class, deine Leistungen leider nicht mal Gepäckraum.",
-        "Wenn Selbstüberschätzung eine Olympische Disziplin wäre, hättest du bereits zwölf Goldmedaillen.",
-        "Du bist das menschliche Pop-up-Fenster, das jeder sofort wegklicken will.",
-        "Dein Humor ist so trocken wie deine Chancen auf ein erfolgreiches Leben.",
-        "Du bringst so viel Energie in ein Team wie ein eingeschlafener Fuß.",
-        "Deine Meinung ist wie ein gratis Kugelschreiber: Niemand hat danach gefragt und nach zwei Zeilen ist Schluss.",
-        "Du bist der Grund, warum Aliens auf der Suche nach intelligentem Leben an der Erde vorbeifliegen.",
-        "Für jemanden ohne Leben läuft es eigentlich ziemlich gut.",
-        "Wenn du in den Spiegel schaust, verlangt der Spiegel Schmerzensgeld.",
-        "Du bist wie ein WLAN ohne Internet: Du bist zwar da, aber zu nichts zu gebrauchen.",
-        "Deine Gedankengänge sind so kurz, dass sie nicht mal um die eigene Ecke kommen.",
-        "Du hast das Talent, aus jeder einfachen Aufgabe eine historische Katastrophe zu machen.",
-        "Selbst deine Ausreden schämen sich mittlerweile dafür, aus deinem Mund zu kommen.",
-        "Du bist so beliebt wie ein Steuerbescheid an Heiligabend.",
-        "Dein Leben ist keine Achterbahn, sondern eine Rolltreppe, die ausschließlich nach unten fährt."
-    ];
-
-    // 365 Tage kombinieren
-    const totalDays = 365;
-    const schedule = [];
-    for (let i = 0; i < totalDays; i++) {
-        const r = riddles[i % riddles.length];
-        const t = brutalTruths[(i * 3 + Math.floor(i / riddles.length)) % brutalTruths.length];
-        schedule.push({ q: r.q, a: r.a, h: r.h, t: t });
-    }
-
-    function getDayOfYear() {
-        const now = new Date();
-        const start = new Date(now.getFullYear(), 0, 0);
-        const diff = now - start;
-        let d = Math.floor(diff / (1000 * 60 * 60 * 24));
-        return Math.min(365, Math.max(1, d));
-    }
-
-    function getDateStringForDay(dayNum) {
-        const year = new Date().getFullYear();
-        const d = new Date(year, 0, dayNum);
-        return d.toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
-    }
-
-    const todayNum = getDayOfYear();
-    let selectedDay = todayNum;
-    let solvedMap = JSON.parse(localStorage.getItem("zuntner_abrechnung_solved") || "{}");
-    let failCount = parseInt(localStorage.getItem("zuntner_abrechnung_fails") || "0", 10);
-
-    function updateStats() {
-        const solvedTotal = Object.keys(solvedMap).length;
-        document.getElementById("stat-solved").textContent = solvedTotal;
-        document.getElementById("stat-fails").textContent = failCount;
-        document.getElementById("stat-left").textContent = Math.max(0, 365 - solvedTotal);
-    }
-
-    function render() {
-        document.getElementById("day-num").textContent = selectedDay;
-        document.getElementById("day-date-str").textContent = getDateStringForDay(selectedDay);
-        document.getElementById("feedback-msg").textContent = "";
-        document.getElementById("share-feedback").textContent = "";
-        document.getElementById("answer-field").value = "";
-
-        const vQ = document.getElementById("view-question");
-        const vV = document.getElementById("view-verdict");
-        const vL = document.getElementById("view-locked");
-
-        vQ.classList.add("hidden");
-        vV.classList.add("hidden");
-        vL.classList.add("hidden");
-
-        if (selectedDay > todayNum) {
-            vL.classList.remove("hidden");
-            return;
-        }
-
-        const item = schedule[selectedDay - 1];
-        if (solvedMap[selectedDay]) {
-            openVerdict(item.t);
-        } else {
-            document.getElementById("question-text").textContent = item.q;
-            vQ.classList.remove("hidden");
-        }
-    }
-
-    function submitAnswer() {
-        const val = document.getElementById("answer-field").value.trim().toLowerCase();
-        const item = schedule[selectedDay - 1];
-        const fb = document.getElementById("feedback-msg");
-
-        if (!val) {
-            failCount++;
-            localStorage.setItem("zuntner_abrechnung_fails", failCount);
-            updateStats();
-            fb.textContent = "Nichts eingeben und auf ein Wunder hoffen? Typisch für dich.";
-            return;
-        }
-
-        const ok = item.a.some(ans => val === ans || val.includes(ans));
-        if (ok) {
-            solvedMap[selectedDay] = true;
-            localStorage.setItem("zuntner_abrechnung_solved", JSON.stringify(solvedMap));
-            updateStats();
-            openVerdict(item.t);
-        } else {
-            failCount++;
-            localStorage.setItem("zuntner_abrechnung_fails", failCount);
-            updateStats();
-            fb.textContent = failInsults[Math.floor(Math.random() * failInsults.length)];
-        }
-    }
-
-    function triggerHint() {
-        const item = schedule[selectedDay - 1];
-        document.getElementById("feedback-msg").textContent = "Hinweis (weil du es allein nicht schaffst): " + item.h;
-    }
-
-    function openVerdict(text) {
-        document.getElementById("view-question").classList.add("hidden");
-        document.getElementById("view-verdict").classList.remove("hidden");
-        document.getElementById("verdict-text").textContent = "„" + text + "“";
-
-        const msg = encodeURIComponent("Gnadenlose Abrechnung (Tag " + selectedDay + "/365): „" + text + "“");
-        document.getElementById("link-wa").href = "https://api.whatsapp.com/send?text=" + msg;
-        document.getElementById("link-tg").href = "https://t.me/share/url?url=&text=" + msg;
-        document.getElementById("link-x").href = "https://twitter.com/intent/tweet?text=" + msg;
-        document.getElementById("link-fb").href = "https://www.facebook.com/sharer/sharer.php?quote=" + msg;
-        document.getElementById("link-mail").href = "mailto:?subject=" + encodeURIComponent("Gnadenlose Abrechnung") + "&body=" + msg;
-    }
-
-    function copyText(platform) {
-        const txt = document.getElementById("verdict-text").textContent;
-        const full = "Gnadenlose Abrechnung (Tag " + selectedDay + "/365): " + txt;
-        navigator.clipboard.writeText(full).then(() => {
-            document.getElementById("share-feedback").textContent = "Text kopiert! Jetzt direkt in " + platform + " einfügen.";
-        });
-    }
-
-    // PNG Generator mit Logo, Pink-Rahmen und dem Spruch
-    function downloadTruthPNG() {
-        const canvas = document.getElementById("png-canvas");
-        const ctx = canvas.getContext("2d");
-        const W = canvas.width;
-        const H = canvas.height;
-
-        // Schwarzer Hintergrund
-        ctx.fillStyle = "#000000";
-        ctx.fillRect(0, 0, W, H);
-
-        // Pinker Neon-Rahmen
-        ctx.strokeStyle = "#ff007f";
-        ctx.lineWidth = 24;
-        ctx.strokeRect(36, 36, W - 72, H - 72);
-
-        // Innerer weißer Rahmen
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(64, 64, W - 128, H - 128);
-
-        // Tag-Header
-        ctx.fillStyle = "#ff007f";
-        ctx.font = "bold 46px Oswald, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("ABRECHNUNG TAG " + selectedDay + " / 365", W / 2, 340);
-
-        // Spruch mit Zeilenumbruch
-        const rawText = document.getElementById("verdict-text").textContent;
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 54px Oswald, sans-serif";
-
-        const words = rawText.split(" ");
-        const lines = [];
-        let currentLine = "";
-        const maxWidth = W - 200;
-
-        for (let i = 0; i < words.length; i++) {
-            const testLine = currentLine + words[i] + " ";
-            if (ctx.measureText(testLine).width > maxWidth && i > 0) {
-                lines.push(currentLine.trim());
-                currentLine = words[i] + " ";
-            } else {
-                currentLine = testLine;
-            }
-        }
-        lines.push(currentLine.trim());
-
-        const lineHeight = 74;
-        const startY = 470 - ((lines.length - 1) * lineHeight) / 2;
-        lines.forEach((line, idx) => {
-            ctx.fillText(line, W / 2, startY + idx * lineHeight);
-        });
-
-        // Footer
-        ctx.fillStyle = "#ff007f";
-        ctx.font = "bold 36px Oswald, sans-serif";
-        ctx.fillText("KEIN MITLEID. KEINE AUSREDEN.", W / 2, H - 115);
-
-        // Logo oben einzeichnen
-        const logoImg = document.getElementById("zuntner-logo");
-        const targetW = 180;
-        const ratio = logoImg.naturalHeight / logoImg.naturalWidth || 1;
-        const targetH = targetW * ratio;
-        ctx.drawImage(logoImg, (W - targetW) / 2, 95, targetW, targetH);
-
-        // Download auslösen
-        const link = document.createElement("a");
-        link.download = "Abrechnung-Tag-" + selectedDay + ".png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-    }
-
-    function stepDay(delta) {
-        let next = selectedDay + delta;
-        if (next < 1) next = 365;
-        if (next > 365) next = 1;
-        selectedDay = next;
-        render();
-    }
-
-    function goToday() {
-        selectedDay = todayNum;
-        render();
-    }
-
-    function tickCountdown() {
-        const now = new Date();
-        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-        const diff = midnight - now;
-        const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-        const m = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-        const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-        document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
-    }
-
-    function openCustomPayPal() {
-        const v = document.getElementById("pp-custom-val").value;
-        if (!v || v <= 0) {
-            alert("Gib einen Betrag ab 1 € ein – geizig sein kannst du woanders.");
-            return;
-        }
-        window.open("https://www.paypal.com/paypalme/fussballwm2018/" + v + "EUR", "_blank", "noopener");
-    }
-
-    // Init
-    document.getElementById("roast-banner").textContent = openingRoasts[Math.floor(Math.random() * openingRoasts.length)];
-    updateStats();
-    setInterval(tickCountdown, 1000);
-    tickCountdown();
-    render();
-</script>
-
-</body>
-</html>
+DAS ZUNTNER-PROTOKOLL
+• Du hast exakt 3 Versuche pro Tages-Rätsel.
+• Nach 3 Fehlversuchen wird das System gnadenlos aufgelöst und dein Intellekt kommentiert.
+• Einzelne Schlüsselwörter reichen als Antwort – Rechtschreibschwäche wird ausnahmsweise toleriert.
+// Gnadenlose Beleidigungen nach 3 Fehlversuchen
+const ROASTS = [
+"3 FEHLVERSUCHE! Dein Gehirn befindet sich offiziell im Energiesparmodus.",
+"ERBÄRMLICH! Selbst ein Toastbrot mit Schimmel hätte das schneller gelöst.",
+"HERZLICHEN GLÜCKWUNSCH: Du hast den IQ-Test erfolgreich nach unten durchbrochen.",
+"PEINLICH! War das ein Rateversuch oder hast du mit der Stirn auf die Tastatur gehauen?",
+"KEINE GNADE: Dein Denkapparat läuft heute wohl auf einem verrosteten Hamsterrad.",
+"TOTALAUSFALL! Wenn Dummheit wehtun würde, bräuchtest du jetzt eine Vollnarkose.",
+"BLAMIERT! Google schämt sich gerade fremd, dass du denselben Browser benutzt.",
+"UNFASSBAR! Evolution hat Millionen Jahre gedauert – und bei dir hat sie kurz Pause gemacht."
+];
+// Ermittelt den heutigen Tag des Jahres (0 - 364)
+function getTodayIndex() {
+const now = new Date();
+const start = new Date(now.getFullYear(), 0, 0);
+const diff = now - start;
+const oneDay = 1000 * 60 * 60 * 24;
+return (Math.floor(diff / oneDay) - 1) % SCHERZFRAGEN.length;
+}
+let currentIndex = getTodayIndex();
+let attempts = 0;
+let solvedCount = parseInt(localStorage.getItem('zuntner_solved') || '0');
+let failedCount = parseInt(localStorage.getItem('zuntner_failed') || '0');
+function updateStats() {
+document.getElementById('stat-day').innerText = ${currentIndex + 1}/${SCHERZFRAGEN.length};
+document.getElementById('stat-attempts').innerText = ${attempts} / 3;
+document.getElementById('stat-solved').innerText = solvedCount;
+document.getElementById('stat-failed').innerText = failedCount;
+}
+function loadQuestion() {
+attempts = 0;
+const item = SCHERZFRAGEN[currentIndex];
+document.getElementById('nav-day-num').innerText = currentIndex + 1;
+document.getElementById('nav-day-status').innerText = "OFFENE ABRECHNUNG";
+document.getElementById('terminal-badge').innerText = ABRECHNUNG #${currentIndex + 1};
+document.getElementById('question-text').innerText = item.q;
+const inputEl = document.getElementById('answer-input');
+inputEl.value = "";
+document.getElementById('input-area').classList.remove('hidden');
+document.getElementById('feedback-msg').innerText = "";
+document.getElementById('verdict-box').classList.add('hidden');
+updateStats();
+inputEl.focus();
+}
+function checkAnswer() {
+const inputEl = document.getElementById('answer-input');
+const userVal = inputEl.value.trim().toLowerCase();
+if (!userVal) return;
+const item = SCHERZFRAGEN[currentIndex];
+const isCorrect = item.k.some(keyword => userVal.includes(keyword.toLowerCase()));
+if (isCorrect) {
+solvedCount++;
+localStorage.setItem('zuntner_solved', solvedCount);
+showVerdict(true, "AUSNAHMSWEISE RICHTIG. EIN BLINDES HUHN FINDET AUCH MAL EIN KORN.", item.a);
+} else {
+attempts++;
+updateStats();
+if (attempts < 3) {
+const left = 3 - attempts;
+document.getElementById('feedback-msg').innerText = FALSCH! NOCH ${left} ${left === 1 ? 'VERSUCH' : 'VERSUCHE'}, BEVOR ES PEINLICH WIRD.;
+inputEl.value = "";
+inputEl.focus();
+} else {
+failedCount++;
+localStorage.setItem('zuntner_failed', failedCount);
+const randomRoast = ROASTS[Math.floor(Math.random() * ROASTS.length)];
+showVerdict(false, randomRoast, DIE WAHRHEIT: ${item.a});
+}
+}
+}
+function giveUp() {
+failedCount++;
+localStorage.setItem('zuntner_failed', failedCount);
+const item = SCHERZFRAGEN[currentIndex];
+showVerdict(false, "FEIGLING! DU HAST KAPITULIERT, BEVOR ES RICHTIG WEHTAT.", DIE WAHRHEIT: ${item.a});
+}
+function showVerdict(success, headline, answerText) {
+updateStats();
+document.getElementById('input-area').classList.add('hidden');
+document.getElementById('feedback-msg').innerText = "";
+document.getElementById('nav-day-status').innerText = success ? "ÜBERLEBT" : "ABGERECHNET";
+const verdictBox = document.getElementById('verdict-box');
+verdictBox.classList.remove('hidden');
+document.getElementById('verdict-insult').innerText = headline;
+document.getElementById('verdict-text').innerText = answerText;
+}
+function changeDay(step) {
+currentIndex = (currentIndex + step + SCHERZFRAGEN.length) % SCHERZFRAGEN.length;
+loadQuestion();
+}
+document.getElementById('answer-input').addEventListener('keypress', function(e) {
+if (e.key === 'Enter') {
+e.preventDefault();
+checkAnswer();
+}
+});
+// Initialisieren
+window.onload = loadQuestion;
