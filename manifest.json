@@ -1,0 +1,15 @@
+{
+  "name": "365 Gnadenlose Abrechnungen",
+  "short_name": "Zuntner 365",
+  "start_url": "/RKZuntner/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ff007f",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
