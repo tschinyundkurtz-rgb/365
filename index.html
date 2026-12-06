@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="favicon.png?v=10">
 
 <link rel="manifest" href="manifest.json">
+
     
 <style>html
 {
@@ -618,6 +619,25 @@
   .paypal-custom-btn:hover {
     background: var(--pink-dark);
   }
+         @keyframes pink-blink {
+            0%, 100% {
+                border-color: #ff007f;
+                box-shadow: 0 0 18px #ff007f, inset 0 0 10px rgba(255, 0, 127, 0.5);
+            }
+            50% {
+                border-color: #ffffff;
+                box-shadow: 0 0 4px rgba(255, 0, 127, 0.2);
+            }
+        }
+
+        .subtitle h3 {
+            background-color: #080808;
+            color: #ffffff;
+            border: 3px solid #ff007f;
+            padding: 10px 14px;
+            margin: 12px 0;
+            animation: pink-blink 1.2s infinite ease-in-out;
+        }
 </style>
 </head>
 <body>
