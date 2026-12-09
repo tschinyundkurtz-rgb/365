@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>365 Gnadenlose Abrechnungen</title>
- <meta name="google-site-verification" content="05vgVBIZXGmNx-E3edOD2qOAeQ-LRZ5brDWEEm2SbJY" />   
+    
 <link rel="icon" type="image/png" href="favicon.png?v=10">
 <link rel="apple-touch-icon" href="favicon.png?v=10">
 
@@ -1522,13 +1522,65 @@
     }
   });
 
-  // --- START ---
+    // --- START ---
   updateStatsUI();
   updateSoundUI();
   renderDay(false);
   updateCountdown();
   setInterval(updateCountdown, 1000);
+
+  // --- TÄGLICHES POP-UP ---
+  (function initDailyPopup() {
+    var overlay = document.getElementById("daily-popup-overlay");
+    var btnClose = document.getElementById("daily-popup-btn");
+    if (!overlay || !btnClose) return;
+
+    var messages = [
+      { title: "Wieder nichts gerissen?", text: "Sonntagabend und deine To-do-Liste lacht dich aus. Hol dir wenigstens hier noch deine Abrechnung ab, bevor morgen das Gejammer losgeht.", btn: "Ich schäme mich ja schon" },
+      { title: "Montag und schon am Limit?", text: "Kaum aus dem Bett gekrochen und schon überfordert. Keine Gnade: Stell dich sofort deinem täglichen Realitätscheck.", btn: "Klappe, zeig her" },
+      { title: "Dein Ernst heute?", text: "Wenn dein Ehrgeiz so klein ist wie deine Ausdauer, wird das heute nichts. Kassier deine Abrechnung – ohne Ausreden.", btn: "Ich halte das aus" },
+      { title: "Halbzeit-Versager?", text: "Die halbe Woche ist rum und du tust immer noch so, als hättest du alles im Griff. Mach heute wenigstens eine Sache richtig.", btn: "Na gut, los" },
+      { title: "‚Mach ich morgen‘ – klar.", text: "Selbstbetrug ist wohl deine einzige Konstante. Die heutige Abrechnung wartet nicht, bis du endlich in die Gänge kommst.", btn: "Bin ja schon da" },
+      { title: "Wochenende? Wofür denn?", text: "Du willst feiern, als hättest du diese Woche irgendwas geleistet? Erst gibt’s die gnadenlose Abrechnung, dann darfst du weiterträumen.", btn: "Gib mir den Rest" },
+      { title: "Kein echtes Leben?", text: "Samstag und du hängst trotzdem am Handy. Wenigstens klickst du hier rein – jetzt nimm deine Abrechnung wie ein Erwachsener.", btn: "Erwischt, weiter" }
+    ];
+
+    var now = new Date();
+    var today = now.toLocaleDateString("de-AT");
+    var lastShown = localStorage.getItem("365_daily_popup_v1");
+
+    if (lastShown !== today) {
+      var msg = messages[now.getDay()];
+      document.getElementById("daily-popup-title").textContent = msg.title;
+      document.getElementById("daily-popup-text").textContent = msg.text;
+      btnClose.textContent = msg.btn;
+
+      overlay.style.display = "flex";
+      localStorage.setItem("365_daily_popup_v1", today);
+    }
+
+    btnClose.addEventListener("click", function() {
+      playTone("flip");
+      overlay.style.display = "none";
+    });
+  })();
 })();
 </script>
+
+<!-- Tägliches Pop-up HTML -->
+<div id="daily-popup-overlay" style="display: none; position: fixed; inset: 0; background: rgba(9, 9, 11, 0.88); backdrop-filter: blur(5px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+  <div style="background: var(--card-paper); border: 3px solid var(--pink); border-radius: var(--radius); animation: pink-blink 1.5s infinite ease-in-out; max-width: 420px; width: 100%; padding: 24px 20px; text-align: center; color: var(--text);">
+    <h2 id="daily-popup-title" style="color: var(--pink); font-size: 1.3rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px;">
+      Zeit für die Wahrheit
+    </h2>
+    <p id="daily-popup-text" style="color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px;">
+      Ein neuer Tag, eine neue Abrechnung.
+    </p>
+    <button id="daily-popup-btn" style="background: var(--pink); color: #fff; border: none; border-radius: 999px; padding: 10px 24px; font-size: 0.9rem; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px;">
+      Her damit
+    </button>
+  </div>
+</div>
+
 </body>
 </html>
